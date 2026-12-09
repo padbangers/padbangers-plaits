@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Padbangers Plaits 1.2 – Manual</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; background: #ecebe6; }
+  :root { --bg:#ecebe6; --bg-2:#e3e1da; --panel:#f4f3ef; --edge:#c4c2ba; --edge-dark:#a6a49c; --display:#161616; --display-2:#232323; --text:#2a2a28; --text-dim:#5f6061; --cyan:#1ec8e6; --cyan-dim:#15a6c0; --orange:#ff7a00; --red:#e30613; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: var(--bg); }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: var(--text); margin: 0; background: var(--bg); }
+  h1 { font-size: 26pt; margin: 0 0 4pt; letter-spacing: -0.5pt; }
+  h2 { font-size: 15pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 2pt solid var(--red); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  h4 { font-size: 10pt; margin: 8pt 0 2pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9pt; break-inside: auto; }
+  th, td { border: 0.6pt solid var(--edge); background: var(--panel); padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: var(--bg-2); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: flex-start; }
+  .brandband { background: linear-gradient(var(--display-2), var(--display)); border-bottom: 2pt solid #000; border-radius: 6pt; padding: 16pt 20pt; margin: 2mm 0 16pt; }
+  .brandband img { width: 72%; display: block; }
+  .cover h1 { font-size: 30pt; }
+  .cover h1 .ver { color: var(--orange); }
+  .cover .sub { font-size: 13pt; color: var(--text-dim); margin-bottom: 18pt; }
+  .cover .meta { font-size: 9.5pt; color: var(--text-dim); margin-top: 12pt; border-left: 3pt solid var(--cyan); padding-left: 8pt; }
+  .box { border: 1pt solid var(--edge); border-left: 3pt solid var(--cyan); border-radius: 4pt; padding: 6pt 8pt; margin: 6pt 0 8pt; background: var(--panel); break-inside: avoid; }
+  .warn { border-color: var(--red); background: #f7d9dc; }
+  .tip { border-color: var(--orange); border-left-color: var(--orange); background: #f6efe4; }
+  .pb { break-before: page; }
+  .dot { display: inline-block; width: 8pt; height: 8pt; border-radius: 50%; vertical-align: -0.5pt; margin-right: 2pt; border: 0.5pt solid #555; }
+  .g { background: #34c759; } .r { background: #ff3b30; } .y { background: #ffcc00; } .o { background: #fff; }
+  .g.blink { background: repeating-linear-gradient(90deg, #34c759 0 2pt, #fff 2pt 3.2pt); }
+  .r.blink { background: repeating-linear-gradient(90deg, #ff3b30 0 2pt, #fff 2pt 3.2pt); }
+  .y.blink { background: repeating-linear-gradient(90deg, #ffcc00 0 2pt, #fff 2pt 3.2pt); }
+  .gb { color: #34c759; } .rb { color: #ff3b30; } .yb { color: #ffcc00; }
+  .model { border: 0.8pt solid var(--edge); background: var(--panel); border-radius: 4pt; padding: 5pt 8pt 4pt; margin: 0 0 7pt; break-inside: avoid; }
+  .model h4 { margin: 0 0 2pt; font-size: 10.5pt; }
+  .model .desc { color: var(--text-dim); margin-bottom: 3pt; font-style: italic; }
+  .model table { margin: 2pt 0 2pt; font-size: 8.8pt; }
+  .model td:first-child { width: 22%; font-weight: 600; background: var(--bg-2); }
+  .bank { display: inline-block; padding: 1pt 6pt; border-radius: 3pt; font-weight: 600; font-size: 9pt; }
+  .bank.y { background: #ffcc00; } .bank.g { background: #34c759; color: #fff; } .bank.r { background: #ff3b30; color: #fff; } .bank.or { background: #ff8c1a; color: #fff; }
+  .toc li { margin-bottom: 1pt; }
+  code, .k { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--bg-2); padding: 0 2pt; border-radius: 2pt; }
+  .small { font-size: 8.5pt; color: var(--text-dim); }
+  .vu { display:inline-flex; flex-direction: column; gap: 2pt; vertical-align: middle; margin-right: 6pt; }
+  .vu span { width: 9pt; height: 9pt; border-radius: 50%; border: 0.5pt solid #555; }
+  figure.fig { margin: 6pt 0 10pt; padding: 6pt 6pt 4pt; background: #fbfaf7; border: 0.8pt solid var(--edge); border-radius: 5pt; break-inside: avoid; }
+  figure.fig svg { display: block; }
+  figure.fig figcaption { font-size: 8.6pt; color: var(--text-dim); margin-top: 3pt; }
+  figure.fig figcaption b { color: var(--text); }
+  .new { display: inline-block; background: var(--orange); color: #fff; font-size: 7.5pt; font-weight: 700; padding: 0 4pt; border-radius: 3pt; vertical-align: 1pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="brandband"><img src="padbangers-logo.png" alt="Padbangers"></div>
+  <h1>Padbangers Plaits <span class="ver">1.2</span></h1>
+  <div class="sub">Manual for the Padbangers firmware for Mutable Instruments Plaits</div>
+  <p>This firmware is based on <b>Plaits Palette</b> by Rubato Audio, which in turn builds on the original firmware 1.2 by Émilie Gillet (Mutable Instruments). It contains 23 of the <b>24 original models</b> of Plaits 1.2 (all but Speech) plus nine more models from the Palette collection, and adds:</p>
+  <ul>
+    <li><b>Bank/model navigation:</b> the left button changes the bank, the right button the model. Each bank remembers its last model.</li>
+    <li><b>Button gestures:</b> click, double-click and hold. A click toggles the LPG settings or the pitch range, a double-click changes bank or model. Holding left for 1 s turns sequencer mode on and off, holding right for 1 s the attenuverter drift.</li>
+    <li><b>Options menu</b> (both buttons): sub-oscillator on AUX, gate mode for TRIG, TWIST via MODEL CV, LPG decay via LEVEL CV and randomly moving attenuverters (Drift and Step).</li>
+    <li><b>TWIST:</b> a fourth sound parameter per model, controlled through the MODEL input.</li>
+    <li><b>Extended pitch ranges:</b> an additional octave mode and a fine-tuning mode.</li>
+    <li><b>Step sequencer</b> (since 1.1): a generative 16-step sequencer in Hungarian minor that plays any of the 32 models, on its internal clock or clocked through TRIG.</li>
+    <li><span class="new">NEW in 1.2</span> <b>Fourth bank (orange):</b> four basic-waveform oscillators and four wavetable models. <b>Toy</b> also replaces the Speech model (green 8).</li>
+    <li><span class="new">NEW in 1.2</span> <b>LPG and pitch range on the attenuverters:</b> the four big knobs stay playable meanwhile.</li>
+  </ul>
+  <div class="meta">
+    Firmware file: <span class="k">padbangers-plaits-1.2.wav</span><br>
+    Version: 1.2 · 9 December 2026 · padbangers.com<br>
+    Based on: Plaits Palette (github.com/lylepmills/eurorack, commit 83f86ae), MIT license<br>
+    Sequencer logic after DUB STAB PLAITS by Narti Live (github.com/Narti-Live/dub-base-Plaits), MIT license
+  </div>
+
+  <h3 style="margin-top:12pt">Contents</h3>
+  <ol class="toc">
+    <li>Installation</li>
+    <li>Controls and basic operation</li>
+    <li>Selecting models</li>
+    <li>Hidden parameters (click) <span class="new">NEW</span></li>
+    <li>Pitch ranges</li>
+    <li>The options menu</li>
+    <li>TWIST – the fourth sound parameter</li>
+    <li>The step sequencer</li>
+    <li>The 32 models in detail <span class="new">NEW</span></li>
+    <li>Patch ideas</li>
+    <li>Quick reference</li>
+  </ol>
+</section>
+
+<!-- ============ 1 INSTALLATION ============ -->
+<h2 class="pb">1. Installation</h2>
+<p>The firmware is installed like an official Plaits update, as an audio file.</p>
+<ol>
+  <li>Connect the audio output of your computer or audio interface to the <b>MODEL</b> CV input of Plaits.</li>
+  <li>Set the <b>FREQUENCY</b> knob to 12 o'clock. During the update it acts as the input gain.</li>
+  <li>Power up the rack while holding the <b>left</b> button. Plaits starts in update mode.</li>
+  <li>Play <span class="k">padbangers-plaits-1.2.wav</span>: no effects, no equalizer, system sounds off.</li>
+  <li><b>Set the level:</b> the upper 4 LEDs are the level meter (bottom to top: green, green, orange, red), the lower 4 LEDs show the progress. Set the volume so that <b>all green LEDs stay lit and the first orange LED flickers</b>. The red LED should stay off or light only rarely. If the signal is too quiet, turn up the volume on the computer or the FREQUENCY knob.
+    <div class="box" style="margin-top:4pt"><span class="vu"><span style="background:#ff3b30;opacity:.25"></span><span style="background:#ff9500"></span><span class="g" style="background:#34c759"></span><span style="background:#34c759"></span></span> <b>Correct:</b> both greens lit, orange flickers, red stays off.</div></li>
+  <li>When the file ends, Plaits restarts by itself.</li>
+</ol>
+<div class="box warn"><b>Error:</b> if all LEDs blink red, the level was unsuitable or the signal was disturbed. Press the left button, raise the volume (or turn FREQUENCY further up) and play the file again. The bootloader itself is never overwritten, so a failed update can always be repeated.</div>
+<div class="box">
+  <b>What happens after the update:</b>
+  <ul>
+    <li><b>The calibration is kept.</b> The V/OCT calibration lives in its own memory area that the update does not touch.</li>
+    <li><b>Coming from the original firmware</b>, all settings are reset once. The start model is Virtual Analog (green bank, LED 1).</li>
+    <li><b>Coming from Padbangers Plaits 1.0 or 1.1</b>, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards.</li>
+    <li><b>New in 1.2:</b> the models are numbered differently inside. If you were in the yellow bank before the update, Plaits therefore starts on the same LED of the <b>orange</b> bank. A left double-click moves on. If Speech (green 8) was selected, Toy plays there now.</li>
+    <li>The firmware contains <b>no calibration procedure</b>. To recalibrate, install the original firmware 1.2 temporarily, calibrate there and switch back.</li>
+    <li><b>Back to the original:</b> install <span class="k">plaits_1.2.wav</span> from the Mutable Instruments website in the same way.</li>
+  </ul>
+</div>
+
+<!-- ============ 2 CONTROLS ============ -->
+<h2>2. Controls and basic operation</h2>
+<p>The controls are the same as on the original. Overview:</p>
+<table>
+  <tr><th style="width:24%">Control</th><th>Function</th></tr>
+  <tr><td>Left button</td><td>Click: LPG colour and decay on/off (chapter 4). Double-click: <b>next bank</b>. Hold 1 s: sequencer mode on/off (chapter 8).</td></tr>
+  <tr><td>Right button</td><td>Click: pitch range on/off (chapter 5). Double-click: <b>next model in the bank</b>. Hold 1 s: <b>attenuverter drift on/off</b>. Confirmation: when it turns on, a green pair of LEDs moves from the centre outwards, when it turns off a red pair moves from the outside to the centre (chapter 6, LED 5).</td></tr>
+  <tr><td>Both buttons</td><td>Press both briefly: open the <b>options menu</b>, or save and close it (see chapter 6).</td></tr>
+  <tr><td>8 LEDs</td><td>Show the position (1–8) and bank (colour) of the model. In the special modes they show values.</td></tr>
+  <tr><td>FREQUENCY</td><td>Pitch. Its range depends on the selected pitch range.</td></tr>
+  <tr><td>HARMONICS / TIMBRE / MORPH</td><td>The three sound parameters of the active model (see chapter 9).</td></tr>
+  <tr><td>Attenuverters (3 small knobs)</td><td>Amount of the CV at FM, TIMBRE and MORPH. For TIMBRE and MORPH optionally random movement when nothing is patched (chapter 6, LED 5). In LPG mode the TIMBRE and MORPH attenuverters set LPG colour and decay, in range mode the FM attenuverter selects the pitch range (chapters 4 and 5). In sequencer mode, with the right button held, they set density, length and speed (chapter 8).</td></tr>
+  <tr><td>MODEL input</td><td>Default: model selection by CV. Alternative: TWIST by CV (menu, LED 3).</td></tr>
+  <tr><td>TRIG input</td><td>Fires the internal envelope and the low-pass gate (LPG). Alternative: gate mode (menu, LED 2). While the sequencer runs, TRIG is its clock input (chapter 8).</td></tr>
+  <tr><td>LEVEL input</td><td>Opens the LPG (volume and brightness); with TRIG it acts as accent/velocity. Alternative: LPG decay (menu, LED 4).</td></tr>
+  <tr><td>V/OCT input</td><td>Pitch, 1 V per octave.</td></tr>
+  <tr><td>FM, HARMONICS, TIMBRE, MORPH inputs</td><td>Modulation of the respective parameters.</td></tr>
+  <tr><td>OUT</td><td>Main output.</td></tr>
+  <tr><td>AUX</td><td>A variant or by-product of the main signal. Alternative: sub-oscillator (menu, LED 1).</td></tr>
+</table>
+
+<h3>The low-pass gate (LPG)</h3>
+<p>Plaits has a built-in low-pass gate: a combined filter and VCA with a vactrol-like decay.</p>
+<ul>
+  <li><b>Nothing at TRIG and LEVEL:</b> the LPG is bypassed and the sound plays continuously (drone).</li>
+  <li><b>Only TRIG patched:</b> every trigger "pings" the LPG and the sound decays with the set decay time.</li>
+  <li><b>Only LEVEL patched:</b> the voltage at LEVEL opens the LPG directly, like a VCA with a filter.</li>
+  <li><b>TRIG and LEVEL patched:</b> TRIG fires, LEVEL sets the strike strength (accent).</li>
+  <li>Inharmonic String, Modal Resonator and the three drums (red bank, LED 4–8) have their own envelope and bypass the LPG.</li>
+  <li><b>Sequencer on:</b> the sequencer pings the LPG itself on every step, as if a cable were patched into TRIG.</li>
+</ul>
+
+<!-- ============ 3 SELECTING MODELS ============ -->
+<h2>3. Selecting models</h2>
+<p>The 32 models sit in four banks of eight. The <b>LED colour</b> shows the bank, the <b>LED position</b> (1–8) the model within the bank.</p>
+<table>
+  <tr><th style="width:18%">Bank</th><th>Contents</th></tr>
+  <tr><td><span class="bank y">Yellow</span></td><td>The models added with firmware 1.1/1.2: VA + VCF, Phase Distortion, 3× 6-op FM, Wave Terrain, String Machine, Chiptune</td></tr>
+  <tr><td><span class="bank g">Green</span></td><td>Pitched models: Virtual Analog, Waveshaping, 2-op FM, Granular Formant, Harmonic, Wavetable, Chords, Toy</td></tr>
+  <tr><td><span class="bank r">Red</span></td><td>Noise and percussion: Swarm, Filtered Noise, Particle Noise, Inharmonic String, Modal Resonator, Bass Drum, Snare, Hi-Hat</td></tr>
+  <tr><td><span class="bank or">Orange</span></td><td><span class="new">NEW in 1.2</span> Basic waveforms and wavetables: Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic, Wavetable Scale Stack, Wavetable Diatonic Chord, Rulefield</td></tr>
+</table>
+<ul>
+  <li><b>Left button (double-click):</b> changes the bank in the order orange → green → red → yellow → orange …. You land on the model that was last active in that bank.</li>
+  <li><b>Orange</b> sits between red and yellow. Plaits mixes it from the two LED colours, so it looks a little redder than the yellow of the yellow bank.</li>
+  <li><b>Right button (double-click):</b> steps to the next model of the current bank (1 → 2 → … → 8 → 1). You stay in the bank.</li>
+  <li>The selection is saved automatically and is back after power-up, including the bank memory.</li>
+  <li>The selected LED pulses. If a CV at the MODEL input modulates the model, the model that is actually sounding is lit steadily as well.</li>
+  <li>For a double-click, press the button twice in quick succession (less than 0.3 s apart). Bank and model change as soon as you release the second press.</li>
+</ul>
+<div class="box tip"><b>Tip:</b> set up "your" favourite model in each bank. A left double-click then jumps straight between these four models.</div>
+
+<!-- ============ 4 HIDDEN PARAMETERS ============ -->
+<h2>4. Hidden parameters (click) <span class="new">NEW in 1.2</span></h2>
+<p>A <b>click</b> on a button turns on an edit mode. It acts after about 0.3 s, which is how long Plaits waits for a possible second click (double-click = bank/model). A press only counts as a click if it is shorter than 0.4 s. In it some knobs have a second function and the LEDs show the values continuously. You do not need to hold the button. <b>Another press</b> on either button leaves the mode and saves.</p>
+<p>You set the values with the <b>small attenuverters</b>. The four big knobs FREQUENCY, HARMONICS, TIMBRE and MORPH stay fully playable, so you can keep shaping the sound while you set the decay or the pitch range.</p>
+<p>An attenuverter only changes the hidden parameter once you move it a little; after that the value follows the attenuverter. While the mode is active, its modulation amount holds. When you leave the mode it does not jump to the new position: as soon as you turn the attenuverter again, it gently catches up.</p>
+<table>
+  <tr><th style="width:30%">Gesture</th><th>Effect</th><th style="width:26%">Display</th></tr>
+  <tr><td>Click left, then <b>TIMBRE attenuverter</b></td><td><b>LPG colour:</b> from filtered (VCFA, gets darker as it decays) to a pure VCA (only quieter, same brightness).</td><td>LEDs 1–4 yellow as a bar</td></tr>
+  <tr><td>Click left, then <b>MORPH attenuverter</b></td><td><b>Decay:</b> decay time of the LPG and the internal envelope, from short and percussive to long.</td><td>LEDs 5–8 yellow as a bar</td></tr>
+  <tr><td>Click right, then <b>FM attenuverter</b></td><td><b>Pitch range</b> (octave mode etc., see chapter 5).</td><td>Pattern per range</td></tr>
+</table>
+
+<!-- ============ 5 PITCH RANGES ============ -->
+<h2>5. Pitch ranges</h2>
+<p><b>Click</b> the <b>right button</b>, then turn the <b>FM attenuverter</b>. Another button press ends the edit. Twelve ranges are spread over the knob travel, from left to right:</p>
+<table>
+  <tr><th style="width:6%">#</th><th style="width:24%">Range</th><th>FREQUENCY controls …</th><th style="width:28%">LED display</th></tr>
+  <tr><td>1</td><td>Low / LFO</td><td>very low frequencies down to the LFO range. For Plaits as a modulation source or for slow, pulsing textures.</td><td>All yellow, a "gap" moves</td></tr>
+  <tr><td>2–9</td><td>C0 … C7 ± 7 semitones</td><td>±7 semitones around the C of the chosen octave. As on the original: fine-grained and hard to detune.</td><td>One LED (1–8) = octave 0–7</td></tr>
+  <tr><td>10</td><td><b>Octave mode</b> (new)</td><td>Snaps to <b>9 octave steps</b> around a fixed root. The root is the pitch that was sounding when you entered this mode. Plaits stays reliably in tune and you only switch octaves.</td><td>LEDs blink alternately</td></tr>
+  <tr><td>11</td><td><b>Fine tuning</b> (new)</td><td>±1 semitone around the current pitch. Ideal for tuning Plaits exactly to other oscillators. The value is saved.</td><td>All LEDs pulse</td></tr>
+  <tr><td>12</td><td>Full range (default)</td><td>All 8 octaves, C0 to C8.</td><td>All LEDs lit</td></tr>
+</table>
+<div class="box tip"><b>Tuning in two steps:</b> first pick range 11 (fine tuning) and tune Plaits exactly with FREQUENCY, for example to C with a tuner. Then switch to range 10 (octave mode). FREQUENCY now only switches clean octaves and the tuning is kept, even across power cycles.</div>
+
+<!-- ============ 6 OPTIONS MENU ============ -->
+<h2 class="pb">6. The options menu</h2>
+<h3>Operation</h3>
+<ol>
+  <li><b>Open:</b> press both buttons briefly at the same time and release. All 8 LEDs become menu items.</li>
+  <li><b>Select an item:</b> left button. The selected item is bright, the others dimmed. Dark LEDs have no function and are skipped.</li>
+  <li><b>Change the value:</b> the right button steps the value of the selected item.</li>
+  <li><b>Save and close:</b> press both buttons at the same time. The settings are kept after power-off.</li>
+</ol>
+<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> orange = drift, <span class="dot g"></span> green = step. The sub-oscillator shows the octave as a colour (<span class="dot g"></span> green = −1 octave, <span class="dot y"></span> orange = −2 octaves): steady = square, gently pulsing = sine. Throughout the menu, red only ever means "off". No menu LED blinks or goes fully dark.</p>
+
+<h3>The menu items</h3>
+<table>
+  <tr><th style="width:9%">LED</th><th style="width:20%">Setting</th><th style="width:30%">Values</th><th>What it does</th></tr>
+  <tr><td><b>1</b></td><td>AUX output</td><td><span class="dot r"></span> Normal (off)<br><span class="dot g"></span> Sub-oscillator (on)</td><td><b>Normal:</b> AUX carries the model's own variant (see chapter 9).<br><b>Sub-oscillator:</b> AUX carries a simple wave that follows the pitch of Plaits. Set shape and octave under LED 6. That LED only lights while the sub-oscillator is active.</td></tr>
+  <tr><td><b>2</b></td><td>TRIG input</td><td><span class="dot r"></span> Trigger (off)<br><span class="dot g"></span> Gate (on)</td><td><b>Trigger:</b> as on the original. The rising edge fires and the sound decays with the decay time, however long the signal stays high.<br><b>Gate:</b> the sound stays open as long as the gate is high and decays with the decay time after release. Plaits then behaves like a voice with sustain. Only works with a cable in TRIG.</td></tr>
+  <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST (on)</td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.</td></tr>
+  <tr><td><b>4</b></td><td>LEVEL input</td><td><span class="dot r"></span> Level (off)<br><span class="dot g"></span> LPG decay (on)</td><td><b>Level:</b> as on the original (LPG opening or accent).<br><b>LPG decay:</b> the CV at LEVEL is added to the set decay time, so you can modulate the decay per note, for example with a random voltage or velocity. Only works with a cable in TRIG. LEVEL then no longer controls the volume.</td></tr>
+  <tr><td><b>5</b></td><td>Unpatched attenuverters<br><span class="small">(TIMBRE and MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift (orange)<br><span class="dot g"></span> Step</td><td>Applies only to the TIMBRE and MORPH attenuverters, and only while <b>nothing is patched</b> into the matching CV input.<br><b>Original:</b> as in Plaits 1.2. With TRIG patched, the attenuverter sets how much the internal envelope modulates the parameter.<br><b>Drift:</b> the parameter wanders slowly and constantly around the knob position.<br><b>Step:</b> on every trigger at TRIG the parameter jumps to a new random value and holds it until the next trigger.<br>The attenuverter sets the amount: <b>centre = no movement</b>. The further from the centre, the wider the range, and for Drift also the faster. <b>To the left</b> the values mostly stay close to the knob position with occasional outliers. <b>To the right</b> they spread over the whole range.<br><b>Shortcut:</b> outside the menu, <b>holding right for 1 s</b> turns Drift on and off again. Turning it off brings back the previous setting (Original or Step).</td></tr>
+  <tr><td><b>6</b></td><td>Sub-oscillator<br><span class="small">(only visible when LED 1 = sub)</span></td><td><span class="dot g"></span> Square, −1 octave (default)<br><span class="dot y"></span> Square, −2 octaves<br><span class="dot g blink"></span> Sine, −1 octave<br><span class="dot y blink"></span> Sine, −2 octaves<br><span class="small">(striped = gently pulsing)</span></td><td>Waveform and octave of the sub-oscillator.<br><b>Important:</b> the sub-oscillator does <b>not</b> run through the LPG. It always sounds, even when OUT decays after a trigger. For percussive sub basses, send AUX through an external VCA or mix it with OUT before a VCA.</td></tr>
+  <tr><td><b>7</b></td><td>–</td><td>(dark)</td><td>Not used in this version.</td></tr>
+  <tr><td><b>8</b></td><td>–</td><td>(dark)</td><td>Not used in this version.</td></tr>
+</table>
+<div class="box"><b>Note:</b> the menu remembers which item you edited last and opens there next time.</div>
+
+<!-- ============ 7 TWIST ============ -->
+<h2>7. TWIST – the fourth sound parameter</h2>
+<p>Besides HARMONICS, TIMBRE and MORPH every model has a fourth parameter: <b>TWIST</b>. It reaches a value that is fixed in the original firmware. What TWIST does for each model is listed in chapter 9 in the "TWIST" row.</p>
+<p>TWIST has no knob of its own. You control it only by <b>control voltage (CV) through the MODEL input</b>.</p>
+
+<h3>Turning TWIST on</h3>
+<ol>
+  <li>Press <b>both buttons</b> briefly. The options menu opens.</li>
+  <li>Step with the <b>left button</b> until <b>LED 3</b> is bright. From LED 1 that is always two presses.</li>
+  <li>Set it to <span class="dot g"></span> <b>green</b> (TWIST) with the <b>right button</b>. <span class="dot r"></span> Red would be normal model selection by CV again.</li>
+  <li>Press <b>both buttons</b> to save and leave the menu. The setting is kept after power-off.</li>
+</ol>
+<p>From now on the MODEL input <b>no longer selects a model</b>. You still select models with the buttons as usual.</p>
+
+<h3>Controlling TWIST</h3>
+<table>
+  <tr><th style="width:32%">At the MODEL input</th><th>Result</th></tr>
+  <tr><td>no cable or 0 V</td><td>TWIST in the centre: <b>exactly the original sound</b> of the model</td></tr>
+  <tr><td>positive voltage</td><td>TWIST moves towards the <b>second-named</b> end of the description in chapter 9. Example VA + VCF "from clean to overdriven": towards overdriven.</td></tr>
+  <tr><td>negative voltage</td><td>TWIST moves towards the <b>first-named</b> end (in the example: towards clean).</td></tr>
+  <tr><td>bipolar signal (e.g. LFO ±)</td><td>TWIST swings around the original setting</td></tr>
+  <tr><td>unipolar signal (e.g. envelope 0…+V)</td><td>TWIST moves in one direction only and returns to the centre</td></tr>
+</table>
+<ul>
+  <li><b>A few volts cover the full travel</b>; beyond that it is limited. Modulate with small amplitudes.</li>
+  <li><b>The MODEL input has no attenuverter.</b> To set the amount, put an external attenuator or attenuverter in front (e.g. Mutable Shades, Maths or a mixer channel).</li>
+  <li><b>A fixed TWIST value:</b> send a constant voltage to MODEL, for example from an offset or voltage-source module, or an attenuverter without input if it provides an offset. TWIST then becomes a "fourth knob".</li>
+  <li><b>Playing by hand:</b> a joystick, ribbon controller, MIDI-to-CV output (mod wheel, aftertouch) or a sequencer channel at MODEL makes TWIST playable live.</li>
+  <li>TWIST acts immediately and always, even without a cable at TRIG.</li>
+  <li>With 2-op FM and Phase Distortion, TWIST changes the tuning of the modulator. The sound is only "clean" in the centre. Modulate sparingly here, or on purpose for detuning effects.</li>
+</ul>
+<div class="box tip"><b>Good TWIST sources:</b> a slow LFO for lively pads, an envelope for timbral movement per note, a random voltage (S&amp;H) for variation per trigger, or a second sequencer track for timbral accents.</div>
+
+<!-- ============ 8 STEP SEQUENCER ============ -->
+<h2 class="pb">8. The step sequencer</h2>
+<p>Padbangers Plaits contains a <b>generative step sequencer</b> with 16 steps. It plays melodies in <b>Hungarian minor</b>, with any of the 32 models. You do not program single notes. The sequencer makes a pattern, and you shape it with three values: <b>density</b> (how many steps play), <b>length</b> (after how many steps it repeats) and <b>speed</b>. If you don't like a pattern, you roll a new one.</p>
+
+<h3>8.1 How the sequencer works</h3>
+<p>The sequencer behaves like an external sequencer that is already inside the module. It feeds three things to Plaits:</p>
+<ul>
+  <li><b>Gate:</b> on every step that plays, the model is struck, exactly as with a cable at TRIG. A gate lasts half a step.</li>
+  <li><b>Pitch:</b> the note of the step is added to the pitch set by FREQUENCY and V/OCT.</li>
+  <li><b>Accent:</b> accented steps sound louder and, depending on the model, brighter or harder.</li>
+</ul>
+<p>The <b>TRIG input</b> becomes the clock. With nothing patched into TRIG, the sequencer runs on its internal clock (120 BPM). The sound is still set by the selected model with all its knobs.</p>
+<figure class="fig"><!--FIG:flow--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="100%" role="img" aria-label="Step sequencer" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f6061"/></marker></defs><rect x="10.0" y="30.0" width="130.0" height="54.0" rx="6" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.2"/><text x="75.0" y="54.0" font-size="13" fill="#2a2a28" text-anchor="middle" font-weight="bold">TRIG</text><text x="75.0" y="70.0" font-size="10" fill="#5f6061" text-anchor="middle" font-weight="normal">clock (16ths)</text><text x="75.0" y="100.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal" font-style="italic">unpatched: 120 BPM internal</text><rect x="10.0" y="160.0" width="130.0" height="54.0" rx="6" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.2"/><text x="75.0" y="184.0" font-size="13" fill="#2a2a28" text-anchor="middle" font-weight="bold">V/OCT</text><text x="75.0" y="200.0" font-size="10" fill="#5f6061" text-anchor="middle" font-weight="normal">+ FREQUENCY = root</text><rect x="200.0" y="20.0" width="190.0" height="120.0" rx="8" fill="#e8f8fc" stroke="#1ec8e6" stroke-width="1.6"/><text x="295.0" y="48.0" font-size="14" fill="#2a2a28" text-anchor="middle" font-weight="bold">Step sequencer</text><text x="295.0" y="65.0" font-size="10" fill="#5f6061" text-anchor="middle" font-weight="normal">16 steps · pattern from a seed</text><rect x="212.0" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="222.6" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="233.2" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="243.8" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="254.4" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="265.0" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="275.6" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="286.2" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><rect x="296.8" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="307.4" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="318.0" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="328.6" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="339.2" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="349.8" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="360.4" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="371.0" y="78.0" width="8.6" height="14.0" rx="1.5" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><text x="295.0" y="110.0" font-size="10" fill="#5f6061" text-anchor="middle" font-weight="normal">Density · Length · Speed</text><text x="295.0" y="126.0" font-size="9" fill="#5f6061" text-anchor="middle" font-weight="normal" font-style="italic">attenuverters + hold RIGHT</text><line x1="140.0" y1="57.0" x2="198.0" y2="57.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><line x1="390.0" y1="45.0" x2="468.0" y2="45.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><text x="398.0" y="39.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">Gate</text><line x1="390.0" y1="80.0" x2="468.0" y2="80.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><text x="398.0" y="74.0" font-size="10.5" fill="#ff7a00" text-anchor="start" font-weight="bold">Accent</text><line x1="390.0" y1="115.0" x2="430.0" y2="115.0" stroke="#5f6061" stroke-width="1"/><line x1="430.0" y1="115.0" x2="430.0" y2="175.0" stroke="#5f6061" stroke-width="1"/><text x="398.0" y="109.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">Pitch</text><line x1="140.0" y1="187.0" x2="418.0" y2="187.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><circle cx="430.0" cy="187.0" r="12" fill="#ffffff" stroke="#5f6061" stroke-width="1.2"/><text x="430.0" y="192.0" font-size="15" fill="#2a2a28" text-anchor="middle" font-weight="bold">+</text><line x1="430.0" y1="175.0" x2="430.0" y2="176.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><line x1="442.0" y1="187.0" x2="468.0" y2="150.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><rect x="470.0" y="25.0" width="120.0" height="150.0" rx="8" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.4"/><text x="530.0" y="92.0" font-size="13" fill="#2a2a28" text-anchor="middle" font-weight="bold">Plaits model</text><text x="530.0" y="108.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">any of the 32 models</text><line x1="590.0" y1="100.0" x2="618.0" y2="100.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><rect x="620.0" y="78.0" width="44.0" height="44.0" rx="6" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.2"/><text x="642.0" y="104.5" font-size="13" fill="#2a2a28" text-anchor="middle" font-weight="bold">LPG</text><line x1="664.0" y1="100.0" x2="690.0" y2="100.0" stroke="#5f6061" stroke-width="1" marker-end="url(#arr)"/><text x="694.0" y="104.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">OUT</text></svg><!--/FIG:flow--><figcaption><b>Fig. 1</b> · Signal path. The sequencer sits between the inputs and the model. It does not change the sound itself.</figcaption></figure>
+
+<h3>8.2 Turning it on and playing it</h3>
+<p>The sequencer has its own <b>sequencer mode</b>. While it is active the sequencer plays and the buttons take on other jobs:</p>
+<ol>
+  <li><b>Turn it on:</b> <b>hold the left button for 1 s</b>. All LEDs go dark and the sequencer starts at step 1 right away.</li>
+  <li><b>Set it up:</b> <b>hold the right button</b> and turn the attenuverters:
+    <table style="margin-top:3pt">
+      <tr><th style="width:28%">Attenuverter</th><th style="width:22%">Value</th><th>Display</th></tr>
+      <tr><td>TIMBRE</td><td><b>Density</b> 1–16</td><td>green bar (one LED = 2 steps)</td></tr>
+      <tr><td>FM</td><td><b>Length</b> 1–16</td><td>yellow bar (one LED = 2 steps)</td></tr>
+      <tr><td>MORPH</td><td><b>Speed</b> 1/2 … 1/32T</td><td>one LED, red for triplets</td></tr>
+    </table>
+    A value only changes once you move its attenuverter a little. The LEDs then show it for 1.5 s and go dark again. Releasing the button saves.</li>
+  <li><b>New pattern:</b> <b>click the right button</b> (without turning anything). The new pattern arrives after about 0.3 s, which is how long Plaits waits for a possible double-click (next model). It is saved at once. The LEDs stay dark.</li>
+  <li><b>Next model:</b> <b>double-click the right button</b>, as outside sequencer mode. The pattern keeps running.</li>
+  <li><b>Next bank:</b> <b>double-click the left button</b>. The pattern keeps running.</li>
+  <li><b>Leave:</b> <b>hold the left button for 1 s again</b>. A single left click does nothing in sequencer mode. The sequencer stops, the LEDs show the model again and all buttons are back to their usual jobs.</li>
+</ol>
+<figure class="fig"><!--FIG:menu--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="100%" role="img" aria-label="Playing the sequencer" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="10.0" y="10.0" width="330.0" height="280.0" rx="8" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.2"/><text x="26.0" y="34.0" font-size="13" fill="#2a2a28" text-anchor="start" font-weight="bold">Playing the sequencer</text><rect x="26.0" y="46.0" width="60.0" height="28.0" rx="5" fill="#232323" stroke="#000" stroke-width="1"/><text x="56.0" y="64.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">LEFT</text><text x="96.0" y="65.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">hold 1 s: sequencer mode on</text><rect x="26.0" y="84.0" width="60.0" height="28.0" rx="5" fill="#232323" stroke="#000" stroke-width="1"/><text x="56.0" y="102.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">RIGHT</text><text x="96.0" y="103.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">hold + turn attenuverters</text><circle cx="70.0" cy="140.0" r="17" fill="#3a3a38" stroke="#1a1a1a" stroke-width="1"/><line x1="70.0" y1="140.0" x2="70.0" y2="126.0" stroke="#ffffff" stroke-width="2.2"/><text x="70.0" y="172.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">TIMBRE</text><text x="70.0" y="186.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">Density</text><circle cx="175.0" cy="140.0" r="17" fill="#3a3a38" stroke="#1a1a1a" stroke-width="1"/><line x1="175.0" y1="140.0" x2="175.0" y2="126.0" stroke="#ffffff" stroke-width="2.2"/><text x="175.0" y="172.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">FM</text><text x="175.0" y="186.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">Length</text><circle cx="280.0" cy="140.0" r="17" fill="#3a3a38" stroke="#1a1a1a" stroke-width="1"/><line x1="280.0" y1="140.0" x2="280.0" y2="126.0" stroke="#ffffff" stroke-width="2.2"/><text x="280.0" y="172.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">MORPH</text><text x="280.0" y="186.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">Speed</text><text x="70.0" y="202.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1 … 16</text><text x="175.0" y="202.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1 … 16</text><text x="280.0" y="202.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1/2 … 1/32T</text><line x1="26.0" y1="218.0" x2="324.0" y2="218.0" stroke="#c4c2ba" stroke-width="0.8"/><text x="26.0" y="238.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">RIGHT click: new pattern</text><text x="26.0" y="256.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">RIGHT hold 0.5 s (no turning): next model</text><text x="26.0" y="274.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">LEFT click or hold 1 s: leave (stops)</text><rect x="360.0" y="10.0" width="350.0" height="280.0" rx="8" fill="#f4f3ef" stroke="#c4c2ba" stroke-width="1.2"/><text x="376.0" y="34.0" font-size="13" fill="#2a2a28" text-anchor="start" font-weight="bold">Display after a turn (1.5 s)</text><text x="376.0" y="74.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">density 8</text><circle cx="500.0" cy="70.0" r="7" fill="#34c759" stroke="#555" stroke-width="0.8"/><circle cx="519.0" cy="70.0" r="7" fill="#34c759" stroke="#555" stroke-width="0.8"/><circle cx="538.0" cy="70.0" r="7" fill="#34c759" stroke="#555" stroke-width="0.8"/><circle cx="557.0" cy="70.0" r="7" fill="#34c759" stroke="#555" stroke-width="0.8"/><circle cx="576.0" cy="70.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="595.0" cy="70.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="614.0" cy="70.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="633.0" cy="70.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><text x="500.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1</text><text x="519.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="538.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="557.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="576.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">5</text><text x="595.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="614.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="633.0" y="89.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="376.0" y="124.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">length 16</text><circle cx="500.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="519.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="538.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="557.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="576.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="595.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="614.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="633.0" cy="120.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><text x="500.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1</text><text x="519.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="538.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="557.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="576.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">5</text><text x="595.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="614.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="633.0" y="139.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="376.0" y="174.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">speed 1/16</text><circle cx="500.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="519.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="538.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="557.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="576.0" cy="170.0" r="7" fill="#ffcc00" stroke="#555" stroke-width="0.8"/><circle cx="595.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="614.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="633.0" cy="170.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><text x="500.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1</text><text x="519.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="538.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="557.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="576.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">5</text><text x="595.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="614.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="633.0" y="189.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="376.0" y="224.0" font-size="10.5" fill="#2a2a28" text-anchor="start" font-weight="bold">speed 1/16T</text><circle cx="500.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="519.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="538.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="557.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="576.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="595.0" cy="220.0" r="7" fill="#ff3b30" stroke="#555" stroke-width="0.8"/><circle cx="614.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><circle cx="633.0" cy="220.0" r="7" fill="#ffffff" stroke="#555" stroke-width="0.8"/><text x="500.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1</text><text x="519.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="538.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="557.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="576.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">5</text><text x="595.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="614.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="633.0" y="239.0" font-size="7.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="376.0" y="274.0" font-size="9.5" fill="#ff3b30" text-anchor="start" font-weight="bold">red = triplet</text></svg><!--/FIG:menu--><figcaption><b>Fig. 2</b> · Left: the buttons in sequencer mode. Right: how the LEDs show a value for 1.5 s while you hold right and turn its attenuverter.</figcaption></figure>
+<div class="box"><b>Modulation in sequencer mode.</b> In sequencer mode the attenuverters stay ordinary modulation controls: a CV at TIMBRE, FM or MORPH works as usual. Only while you hold the right button do they belong to the sequencer, and the modulation amount holds meanwhile. When you let go it does not jump to the new knob position. As soon as you turn the attenuverter again, the modulation amount gently catches up with the knob, like the hidden parameters in chapter 4.</div>
+
+<h3>8.3 The pattern</h3>
+<p>A pattern has 16 steps. For each step it sets three things:</p>
+<ul>
+  <li><b>a note</b> of the Hungarian minor scale. The melody mostly moves stepwise and now and then jumps to the root or the fifth.</li>
+  <li><b>an accent</b> or none. Accents prefer the off-beats.</li>
+  <li><b>a rank</b>: the density from which the step plays.</li>
+</ul>
+<p>There are 65,536 different patterns. Each new pattern is picked at random and saved at once. A previous pattern cannot be called back. After a firmware update the sequencer always starts with the start pattern shown in Fig. 3.</p>
+<figure class="fig"><!--FIG:pattern--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" role="img" aria-label="Step sequencer" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="142.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="286.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="430.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="574.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><line x1="70.0" y1="28.7" x2="646.0" y2="28.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="32.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="38.1" x2="646.0" y2="38.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="41.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">B</text><line x1="70.0" y1="66.3" x2="646.0" y2="66.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="69.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">A♭</text><line x1="70.0" y1="75.7" x2="646.0" y2="75.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="79.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">G</text><line x1="70.0" y1="85.1" x2="646.0" y2="85.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="88.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">F♯</text><line x1="70.0" y1="113.3" x2="646.0" y2="113.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="116.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">E♭</text><line x1="70.0" y1="122.7" x2="646.0" y2="122.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="126.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">D</text><line x1="70.0" y1="141.5" x2="646.0" y2="141.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="145.0" font-size="9.5" fill="#e30613" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="150.9" x2="646.0" y2="150.9" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="154.4" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">B</text><line x1="70.0" y1="179.1" x2="646.0" y2="179.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="182.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">A♭</text><line x1="70.0" y1="188.5" x2="646.0" y2="188.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="192.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">G</text><line x1="70.0" y1="197.9" x2="646.0" y2="197.9" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="201.4" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">F♯</text><line x1="70.0" y1="226.1" x2="646.0" y2="226.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="229.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">E♭</text><line x1="70.0" y1="235.5" x2="646.0" y2="235.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="239.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">D</text><line x1="70.0" y1="254.3" x2="646.0" y2="254.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="257.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="24.0" x2="70.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="106.0" y1="24.0" x2="106.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="142.0" y1="24.0" x2="142.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="178.0" y1="24.0" x2="178.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="214.0" y1="24.0" x2="214.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="250.0" y1="24.0" x2="250.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="286.0" y1="24.0" x2="286.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="322.0" y1="24.0" x2="322.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="358.0" y1="24.0" x2="358.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="394.0" y1="24.0" x2="394.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="430.0" y1="24.0" x2="430.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="466.0" y1="24.0" x2="466.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="502.0" y1="24.0" x2="502.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="538.0" y1="24.0" x2="538.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="574.0" y1="24.0" x2="574.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="610.0" y1="24.0" x2="610.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="646.0" y1="24.0" x2="646.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="656.0" y1="147.2" x2="656.0" y2="258.0" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="206.1" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">−1 octave</text><line x1="656.0" y1="34.4" x2="656.0" y2="145.2" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="93.3" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">root</text><line x1="656.0" y1="25.0" x2="656.0" y2="32.4" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="32.2" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">+1 octave</text><rect x="74.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="110.0" y="231.4" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="146.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="182.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="218.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="254.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="290.0" y="193.8" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="326.0" y="137.4" width="28.0" height="8.2" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><rect x="362.0" y="71.6" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="398.0" y="62.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="434.0" y="34.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="470.0" y="62.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="506.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="542.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="578.0" y="231.4" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="614.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><text x="62.0" y="275.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">Step</text><text x="62.0" y="295.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">from density</text><text x="88.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="77.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="88.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><text x="124.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="113.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="124.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">13</text><text x="160.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="149.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="160.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><text x="196.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="185.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="196.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><text x="232.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><rect x="221.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="232.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><text x="268.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><rect x="257.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="268.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">14</text><text x="304.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><rect x="293.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="304.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">4</text><text x="340.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><rect x="329.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="340.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">9</text><text x="376.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">9</text><rect x="365.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="376.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><text x="412.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><rect x="401.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="412.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">15</text><text x="448.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><rect x="437.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="448.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">3</text><text x="484.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><rect x="473.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="484.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><text x="520.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">13</text><rect x="509.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="520.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">16</text><text x="556.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">14</text><rect x="545.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="556.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><text x="592.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">15</text><rect x="581.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="592.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><text x="628.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">16</text><rect x="617.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="628.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="70.0" y="311.0" width="16.0" height="8.0" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><text x="92.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">note</text><rect x="150.0" y="311.0" width="16.0" height="8.0" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><text x="172.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">accent</text><rect x="240.0" y="310.0" width="16.0" height="10.0" rx="1" fill="#e8f8fc" stroke="#1ec8e6" stroke-width="0.6"/><text x="262.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">dub off-beat (3rd sixteenth)</text></svg><!--/FIG:pattern--><figcaption><b>Fig. 3</b> · The start pattern after an update. Vertically the notes of the scale; "C" stands for the pitch set with FREQUENCY. Bottom: the density from which each step plays. The darker, the earlier.</figcaption></figure>
+
+<h3>8.4 Density: how many steps play</h3>
+<p>Density sets how many of the 16 steps sound. Steps join in a fixed order. When you raise the density, the notes already playing stay where they are and new ones fill the gaps. The groove grows without changing.</p>
+<p>The <b>dub off-beats</b> come first almost every time: the third sixteenth of each beat (steps 3, 7, 11, 15). Then the beats, and finally the remaining steps.</p>
+<figure class="fig"><!--FIG:density--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="100%" role="img" aria-label="Density" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="127.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="bold">1</text><text x="161.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="195.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="229.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="263.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="bold">5</text><text x="297.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="331.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="365.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="399.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="bold">9</text><text x="433.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">10</text><text x="467.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">11</text><text x="501.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">12</text><text x="535.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="bold">13</text><text x="569.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">14</text><text x="603.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">15</text><text x="637.0" y="16.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">16</text><text x="100.0" y="38.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 1</text><rect x="112.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="25.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="24.0" x2="246.0" y2="44.0" stroke="#5f6061" stroke-width="0.8"/><text x="100.0" y="62.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 2</text><rect x="112.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="49.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="48.0" x2="246.0" y2="68.0" stroke="#5f6061" stroke-width="0.8"/><text x="100.0" y="86.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 4</text><rect x="112.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="73.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="72.0" x2="246.0" y2="92.0" stroke="#5f6061" stroke-width="0.8"/><text x="100.0" y="110.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 8</text><rect x="112.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="97.0" width="30.0" height="18.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="96.0" x2="246.0" y2="116.0" stroke="#5f6061" stroke-width="0.8"/><text x="100.0" y="134.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 12</text><rect x="112.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="121.0" width="30.0" height="18.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="120.0" x2="246.0" y2="140.0" stroke="#5f6061" stroke-width="0.8"/><text x="100.0" y="158.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Density 16</text><rect x="112.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="146.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="180.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="214.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="248.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="282.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="316.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="350.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><rect x="384.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="418.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="452.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="486.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="520.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#0f8fa6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="554.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="588.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><rect x="622.0" y="145.0" width="30.0" height="18.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><line x1="246.0" y1="144.0" x2="246.0" y2="164.0" stroke="#5f6061" stroke-width="0.8"/><line x1="246.0" y1="22.0" x2="246.0" y2="166.0" stroke="#5f6061" stroke-width="0.9"/><line x1="382.0" y1="22.0" x2="382.0" y2="166.0" stroke="#5f6061" stroke-width="0.9"/><line x1="518.0" y1="22.0" x2="518.0" y2="166.0" stroke="#5f6061" stroke-width="0.9"/><rect x="110.0" y="175.0" width="16.0" height="11.0" rx="2" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.6"/><text x="132.0" y="184.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">plays</text><rect x="200.0" y="175.0" width="16.0" height="11.0" rx="2" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.6"/><text x="222.0" y="184.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">accent</text><rect x="300.0" y="175.0" width="16.0" height="11.0" rx="2" fill="#ffffff" stroke="#c4c2ba" stroke-width="0.6"/><text x="322.0" y="184.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">silent</text></svg><!--/FIG:density--><figcaption><b>Fig. 4</b> · The same pattern at different densities. Dark: the steps that join at that density.</figcaption></figure>
+
+<h3>8.5 Length: when the pattern repeats</h3>
+<p>Length sets after how many steps the pattern starts over. At 16 you hear all of it. Shorter lengths give short riffs; odd lengths such as 5 or 7 shift against the bar (polymeter).</p>
+<figure class="fig"><!--FIG:length--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="100%" role="img" aria-label="Length" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="100.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">clock pulses</text><text x="127.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">1</text><text x="161.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">2</text><text x="195.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">3</text><text x="229.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">4</text><text x="263.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">5</text><text x="297.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">6</text><text x="331.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">7</text><text x="365.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">8</text><text x="399.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">9</text><text x="433.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">10</text><text x="467.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">11</text><text x="501.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">12</text><text x="535.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">13</text><text x="569.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">14</text><text x="603.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">15</text><text x="637.0" y="17.0" font-size="9.5" fill="#5f6061" text-anchor="middle" font-weight="normal">16</text><text x="100.0" y="41.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Length 16</text><rect x="112.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="127.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="146.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="161.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="180.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="195.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="214.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="229.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="248.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="263.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="282.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="297.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><rect x="316.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="331.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><rect x="350.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="365.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><rect x="384.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="399.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">9</text><rect x="418.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="433.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><rect x="452.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="467.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><rect x="486.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="501.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><rect x="520.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="535.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">13</text><rect x="554.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="569.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">14</text><rect x="588.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="603.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">15</text><rect x="622.0" y="27.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="637.0" y="41.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">16</text><text x="100.0" y="67.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Length 12</text><rect x="112.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="127.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="146.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="161.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="180.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="195.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="214.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="229.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="248.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="263.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="282.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="297.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><rect x="316.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="331.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><rect x="350.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="365.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><rect x="384.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="399.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">9</text><rect x="418.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="433.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><rect x="452.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="467.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><rect x="486.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="501.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><rect x="520.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="535.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="554.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="569.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="588.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="603.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="622.0" y="53.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="637.0" y="67.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><text x="100.0" y="93.0" font-size="10.5" fill="#2a2a28" text-anchor="end" font-weight="bold">Length 5</text><rect x="112.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="127.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="146.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="161.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="180.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="195.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="214.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="229.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="248.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="263.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="282.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="297.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="316.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="331.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="350.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="365.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="384.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="399.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="418.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="433.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="452.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="467.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="486.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="501.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="520.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="535.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="554.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="569.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="588.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="603.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="622.0" y="79.0" width="30.0" height="20.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="637.0" y="93.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text></svg><!--/FIG:length--><figcaption><b>Fig. 5</b> · Which step plays at length 16, 12 and 5. Each shade is one pass.</figcaption></figure>
+
+<h3>8.6 Speed and clock</h3>
+<p>The sequencer counts the clock at TRIG as <b>sixteenth notes</b>. The speed sets how many steps fall on that clock. At the centre of the MORPH attenuverter it is 1/16: one step per clock pulse.</p>
+<figure class="fig"><!--FIG:speed--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="100%" role="img" aria-label="Speed" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="100.0" y="38.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">clock pulses (16ths)</text><line x1="110.0" y1="26.0" x2="110.0" y2="42.0" stroke="#2a2a28" stroke-width="1.6"/><text x="113.0" y="22.0" font-size="9" fill="#5f6061" text-anchor="start" font-weight="normal">beat 1</text><line x1="146.9" y1="26.0" x2="146.9" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="183.8" y1="26.0" x2="183.8" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="220.6" y1="26.0" x2="220.6" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="257.5" y1="26.0" x2="257.5" y2="42.0" stroke="#2a2a28" stroke-width="1.6"/><text x="260.5" y="22.0" font-size="9" fill="#5f6061" text-anchor="start" font-weight="normal">beat 2</text><line x1="294.4" y1="26.0" x2="294.4" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="331.2" y1="26.0" x2="331.2" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="368.1" y1="26.0" x2="368.1" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="405.0" y1="26.0" x2="405.0" y2="42.0" stroke="#2a2a28" stroke-width="1.6"/><text x="408.0" y="22.0" font-size="9" fill="#5f6061" text-anchor="start" font-weight="normal">beat 3</text><line x1="441.9" y1="26.0" x2="441.9" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="478.8" y1="26.0" x2="478.8" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="515.6" y1="26.0" x2="515.6" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="552.5" y1="26.0" x2="552.5" y2="42.0" stroke="#2a2a28" stroke-width="1.6"/><text x="555.5" y="22.0" font-size="9" fill="#5f6061" text-anchor="start" font-weight="normal">beat 4</text><line x1="589.4" y1="26.0" x2="589.4" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="626.2" y1="26.0" x2="626.2" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="663.1" y1="26.0" x2="663.1" y2="42.0" stroke="#5f6061" stroke-width="1"/><line x1="700.0" y1="26.0" x2="700.0" y2="42.0" stroke="#2a2a28" stroke-width="1.6"/><text x="100.0" y="64.0" font-size="11" fill="#2a2a28" text-anchor="end" font-weight="bold">1/2</text><line x1="110.0" y1="60.0" x2="700.0" y2="60.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="60.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="60.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="100.0" y="88.0" font-size="11" fill="#2a2a28" text-anchor="end" font-weight="bold">1/4</text><line x1="110.0" y1="84.0" x2="700.0" y2="84.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="84.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="84.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="84.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="84.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="100.0" y="112.0" font-size="11" fill="#2a2a28" text-anchor="end" font-weight="bold">1/8</text><line x1="110.0" y1="108.0" x2="700.0" y2="108.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="183.8" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="331.2" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="478.8" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="626.2" cy="108.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="100.0" y="136.0" font-size="11" fill="#ff3b30" text-anchor="end" font-weight="bold">1/8T</text><line x1="110.0" y1="132.0" x2="700.0" y2="132.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="159.2" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="208.3" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="306.7" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="355.8" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="454.2" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="503.3" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="601.7" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="650.8" cy="132.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><text x="100.0" y="160.0" font-size="11" fill="#2a2a28" text-anchor="end" font-weight="bold">1/16</text><line x1="110.0" y1="156.0" x2="700.0" y2="156.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="146.9" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="183.8" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="220.6" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="294.4" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="331.2" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="368.1" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="441.9" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="478.8" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="515.6" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="589.4" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="626.2" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="663.1" cy="156.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="704.0" y="160.0" font-size="10" fill="#5f6061" text-anchor="start" font-weight="normal">←</text><text x="100.0" y="184.0" font-size="11" fill="#ff3b30" text-anchor="end" font-weight="bold">1/16T</text><line x1="110.0" y1="180.0" x2="700.0" y2="180.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="134.6" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="159.2" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="183.8" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="208.3" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="232.9" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="282.1" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="306.7" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="331.2" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="355.8" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="380.4" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="429.6" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="454.2" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="478.8" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="503.3" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="527.9" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="577.1" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="601.7" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="626.2" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="650.8" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="675.4" cy="180.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><text x="100.0" y="208.0" font-size="11" fill="#2a2a28" text-anchor="end" font-weight="bold">1/32</text><line x1="110.0" y1="204.0" x2="700.0" y2="204.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="128.4" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="146.9" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="165.3" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="183.8" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="202.2" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="220.6" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="239.1" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="275.9" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="294.4" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="312.8" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="331.2" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="349.7" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="368.1" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="386.6" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="423.4" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="441.9" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="460.3" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="478.8" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="497.2" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="515.6" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="534.1" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="570.9" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="589.4" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="607.8" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="626.2" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="644.7" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="663.1" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><circle cx="681.6" cy="204.0" r="5.2" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="100.0" y="232.0" font-size="11" fill="#ff3b30" text-anchor="end" font-weight="bold">1/32T</text><line x1="110.0" y1="228.0" x2="700.0" y2="228.0" stroke="#d9d7cf" stroke-width="0.8"/><circle cx="110.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="122.3" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="134.6" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="146.9" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="159.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="171.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="183.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="196.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="208.3" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="220.6" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="232.9" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="245.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="257.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="269.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="282.1" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="294.4" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="306.7" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="319.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="331.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="343.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="355.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="368.1" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="380.4" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="392.7" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="405.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="417.3" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="429.6" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="441.9" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="454.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="466.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="478.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="491.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="503.3" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="515.6" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="527.9" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="540.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="552.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="564.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="577.1" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="589.4" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="601.7" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="614.0" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="626.2" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="638.5" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="650.8" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="663.1" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="675.4" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/><circle cx="687.7" cy="228.0" r="5.2" fill="#ff3b30" stroke="#555" stroke-width="0.6"/></svg><!--/FIG:speed--><figcaption><b>Fig. 6</b> · The eight speeds over one bar (16 clock pulses). Triplets in red. For 1/32 and the triplets the sequencer places extra steps between the pulses; it measures the distance between pulses to do so.</figcaption></figure>
+<ul>
+  <li><b>Nothing at TRIG:</b> internal clock at 120 BPM (one sixteenth = 125 ms).</li>
+  <li><b>Patching a clock:</b> the sequencer jumps to step 1 and waits for the first pulse, which plays step 1 at once.</li>
+  <li><b>Clock stops:</b> if no pulse arrives for 4 clock periods (0.5 to 4.5 s), the sequencer goes back to step 1. When you start the clock again, the pattern starts over in sync. Short dropouts do not disturb it.</li>
+</ul>
+<figure class="fig"><!--FIG:clockstop--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 125" width="100%" role="img" aria-label="no pulse for 4 periods" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f6061"/></marker></defs><text x="30.0" y="20.0" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">clock pulses (16ths)</text><rect x="27.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="18.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="30.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="67.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="58.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="70.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><rect x="107.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="98.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="110.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">3</text><rect x="147.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="138.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="150.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">4</text><rect x="187.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="178.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="190.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><rect x="227.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="218.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="230.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">6</text><rect x="475.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="466.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#ff7a00" stroke="#c4c2ba" stroke-width="0.7"/><text x="478.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="515.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="506.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="518.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><rect x="555.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="546.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="558.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">3</text><rect x="595.0" y="40.0" width="6.0" height="18.0" rx="1" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="586.0" y="66.0" width="24.0" height="20.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="598.0" y="80.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">4</text><rect x="242.0" y="32.0" width="224.0" height="58.0" rx="4" fill="#f7d9dc" stroke="#e30613" stroke-width="0.8" stroke-dasharray="4 3"/><text x="354.0" y="56.0" font-size="10.5" fill="#e30613" text-anchor="middle" font-weight="bold">no pulse for 4 periods</text><text x="354.0" y="72.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="normal">→ back to step 1</text><text x="478.0" y="106.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">next pulse = step 1</text></svg><!--/FIG:clockstop--><figcaption><b>Fig. 7</b> · Clock stop. After 4 periods without a pulse the sequencer starts again at step 1 with the next pulse.</figcaption></figure>
+
+<h3>8.7 Pitch and scale</h3>
+<p>The sequencer plays in <b>Hungarian minor</b>. The scale has two augmented seconds (♭3–♯4 and ♭6–7), which give it its dark, oriental sound. The notes range from one octave below to one octave above the set pitch.</p>
+<figure class="fig"><!--FIG:scale--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" role="img" aria-label="scale" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="140.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="163.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="163.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text><text x="163.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="186.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="209.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="209.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><text x="209.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">D</text><rect x="232.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="278.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="324.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="347.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="347.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><text x="347.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">G</text><rect x="370.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="416.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="439.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="439.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">7</text><text x="439.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">B</text><rect x="462.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="485.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="485.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text><text x="485.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="172.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><rect x="218.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="232.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭3</text><text x="232.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">E♭</text><rect x="310.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="324.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♯4</text><text x="324.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">F♯</text><rect x="356.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="370.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭6</text><text x="370.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">A♭</text><rect x="402.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><text x="530.0" y="62.0" font-size="10" fill="#5f6061" text-anchor="start" font-weight="normal">semitones:</text><text x="530.0" y="80.0" font-size="12" fill="#2a2a28" text-anchor="start" font-weight="bold">2 – 1 – 3 – 1 – 1 – 3 – 1</text></svg><!--/FIG:scale--><figcaption><b>Fig. 8</b> · Hungarian minor on C. The root is always the pitch set by FREQUENCY and V/OCT. With FREQUENCY on A the sequencer plays in A Hungarian minor.</figcaption></figure>
+<ul>
+  <li><b>Choosing the key:</b> with FREQUENCY. Easiest in octave mode (chapter 5): tune the root once in fine tuning, and FREQUENCY then only switches octaves.</li>
+  <li><b>Transposing:</b> V/OCT shifts the whole pattern, for example from a keyboard or a second sequencer.</li>
+  <li>If the melody sits too low, set FREQUENCY or the octave mode one octave higher.</li>
+</ul>
+
+<h3>8.8 Shaping the sound</h3>
+<ul>
+  <li><b>Note length:</b> set it in LPG mode before you start (click left, then MORPH attenuverter = decay, TIMBRE attenuverter = LPG colour). A short decay sounds percussive, a long one legato. LPG mode is not available in sequencer mode; leave the sequencer by holding left for 1 s.</li>
+  <li><b>Gate mode</b> (menu LED 2 green): every note stays open for half a step and then decays.</li>
+  <li><b>Accents</b> act like velocity. On drums and strings the difference is especially audible.</li>
+  <li><b>Step mode of the attenuverters</b> (menu LED 5 green): every step gets a new random timbre.</li>
+  <li><b>TWIST</b> (menu LED 3 green) and all CV inputs keep working as usual.</li>
+  <li><b>Model select by CV</b> (menu LED 3 red): MODEL is sampled again on every step, so every note can play a different model.</li>
+  <li><b>LEVEL</b> still works as volume or decay, on top of the accents.</li>
+</ul>
+
+<h3>8.9 Good to know</h3>
+<ul>
+  <li>In sequencer mode the LEDs are dark. They only light up briefly when you turn one of the three attenuverters.</li>
+  <li>While the sequencer runs, TRIG is <b>only the clock</b>. A trigger there does not play an extra note.</li>
+  <li>During play you change the model with a right double-click and the bank with a left double-click; the pattern keeps running. LPG mode and pitch range are only available outside sequencer mode.</li>
+  <li>If you power Plaits down in sequencer mode, it starts up in sequencer mode again.</li>
+  <li>After a firmware update the sequencer is off, with the start pattern, density 8, length 16 and speed 1/16.</li>
+</ul>
+
+<!-- ============ 9 MODELS ============ -->
+<h2 class="pb">9. The 32 models in detail</h2>
+<p>For each model: a description, the effect of HARMONICS, TIMBRE, MORPH and TWIST, the behaviour at TRIG and the signals at OUT and AUX. If the sub-oscillator is active in the menu (LED 1), AUX carries the sub-oscillator instead of the variant listed here.</p>
+
+<h3><span class="bank y">Yellow bank</span> &nbsp;Models from firmware 1.1/1.2</h3>
+
+<div class="model"><h4>Yellow 1 · VA + VCF</h4><div class="desc">Classic oscillator waves through a resonant, analog-modelled filter. A "subtractive synth in one model".</div>
+<table>
+<tr><td>HARMONICS</td><td>Filter character: gentle 4-pole filter, then increasingly resonant, up to a rougher 2-pole filter.</td></tr>
+<tr><td>TIMBRE</td><td>Filter cutoff.</td></tr>
+<tr><td>MORPH</td><td>Oscillator wave (classic shapes); a sub-oscillator joins at the ends.</td></tr>
+<tr><td>TWIST</td><td>Saturation of oscillator and filter: from clean to overdriven.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: low-pass output (two-stage) · AUX: high-pass output, softly limited.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 2 · Phase Distortion</h4><div class="desc">Phase distortion in the style of the Casio CZ synthesizers, with moving harmonic sweeps.</div>
+<table>
+<tr><td>HARMONICS</td><td>Frequency of the distorter or modulator, in quantized ratios.</td></tr>
+<tr><td>TIMBRE</td><td>Amount of phase distortion or phase modulation.</td></tr>
+<tr><td>MORPH</td><td>Asymmetry of the waveform.</td></tr>
+<tr><td>TWIST</td><td>Modulator ratio: one octave down, through unison, up to one octave up (centre = original).</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: hard-synced PD voice · AUX: free-running PM voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 3 · 6-op FM bank A</h4><div class="desc">Six-operator FM, compatible with DX7 patches. First bank with 32 factory sounds.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the bank.</td></tr>
+<tr><td>TIMBRE</td><td>Brightness (scales the modulator levels). For carrier-only patches (algorithm 32): weighting from low to high carriers.</td></tr>
+<tr><td>MORPH</td><td>Envelope speed and articulation of the operator network.</td></tr>
+<tr><td>TWIST</td><td>Detunes the modulator network: darker to the left, more distorted to the right.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 4 · 6-op FM bank B</h4><div class="desc">Like bank A, second bank with 32 more DX7 patches.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the second bank.</td></tr>
+<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 5 · 6-op FM bank C</h4><div class="desc">Like bank A, third bank with 32 more DX7 patches.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the third bank.</td></tr>
+<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 6 · Wave Terrain</h4><div class="desc">A path travels across a two-dimensional, constantly changing "sound landscape".</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the terrain or wave family.</td></tr>
+<tr><td>TIMBRE</td><td>Radius of the elliptical path across the terrain.</td></tr>
+<tr><td>MORPH</td><td>Shifts the path along the X axis.</td></tr>
+<tr><td>TWIST</td><td>Shifts the path along the Y axis, revealing complementary contours.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: terrain reading · AUX: alternative projection of the same path.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 7 · String Machine</h4><div class="desc">Divide-down ensemble strings (string machine) with chords and lush chorus.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord.</td></tr>
+<tr><td>TIMBRE</td><td>Filter cutoff, chorus depth and amount together.</td></tr>
+<tr><td>MORPH</td><td>Waveform and drawbar-style registration.</td></tr>
+<tr><td>TWIST</td><td>Ensemble depth: from dry through original to fully wet.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mainly voices 1 and 3 · AUX: mainly voices 2 and 4. Together they give a wide stereo image.</td></tr>
+</table></div>
+
+<div class="model"><h4>Yellow 8 · Chiptune</h4><div class="desc">Three square voices with an arpeggiator and the character of old game consoles.</div>
+<table>
+<tr><td>HARMONICS</td><td>Chord or interval pattern of the square voices.</td></tr>
+<tr><td>TIMBRE</td><td>With a clock at TRIG: direction and range of the arpeggiator. Without clock: chord inversion.</td></tr>
+<tr><td>MORPH</td><td>Pulse width and sync of the voices.</td></tr>
+<tr><td>TWIST</td><td>Quantized presets for voicing and inversion.</td></tr>
+<tr><td>TRIG</td><td>Advances the arpeggiator and restarts its envelope on every pulse.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: chord or arpeggio · AUX: NES-style triangle bass.</td></tr>
+</table></div>
+
+<h3><span class="bank g">Green bank</span> &nbsp;Pitched models</h3>
+
+<div class="model"><h4>Green 1 · Virtual Analog</h4><div class="desc">Continuously variable analog waveforms with detuning and sync.</div>
+<table>
+<tr><td>HARMONICS</td><td>Detunes the two oscillators, from close beating to musical intervals.</td></tr>
+<tr><td>TIMBRE</td><td>Variable square: narrow pulse, full square, up to hard-sync formants.</td></tr>
+<tr><td>MORPH</td><td>Variable saw: triangle, saw, up to an increasingly wide notch.</td></tr>
+<tr><td>TWIST</td><td>Mix between the square and the saw part.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of both variable oscillators · AUX: synced oscillator pair.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 2 · Waveshaping</h4><div class="desc">A waveshaper for clean sines, folded sounds and hard edges.</div>
+<table>
+<tr><td>HARMONICS</td><td>Waveform of the waveshaper before the signal reaches the wavefolder.</td></tr>
+<tr><td>TIMBRE</td><td>Folding: from clean to dense, folded spectra.</td></tr>
+<tr><td>MORPH</td><td>Asymmetry: from a symmetric triangle to skewed shapes.</td></tr>
+<tr><td>TWIST</td><td>Symmetry of the wavefolder: negative through centred to positive bias.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: shaped oscillator · AUX: alternative waveshaping curve.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 3 · 2-op FM</h4><div class="desc">A compact two-operator FM voice, from pure bells to metallic noise.</div>
+<table>
+<tr><td>HARMONICS</td><td>Frequency ratio of carrier to modulator.</td></tr>
+<tr><td>TIMBRE</td><td>FM index: from the pure carrier to bright sidebands.</td></tr>
+<tr><td>MORPH</td><td>Modulator feedback for increasingly complex spectra.</td></tr>
+<tr><td>TWIST</td><td>Detunes the modulator by up to a semitone. Only in tune at the centre.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: FM voice · AUX: the model's sub-oscillator.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 4 · Granular Formant</h4><div class="desc">Granular formants and filtered noise oscillating around the fundamental. Vocal and resonant sounds.</div>
+<table>
+<tr><td>HARMONICS</td><td>Frequency ratio between the two formants.</td></tr>
+<tr><td>TIMBRE</td><td>Formant frequency, independent of the played pitch.</td></tr>
+<tr><td>MORPH</td><td>Width of the formants and shape of the grains.</td></tr>
+<tr><td>TWIST</td><td>Brings the carrier back into the texture (suppressed in the original).</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and grain articulation.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: granular formant voice · AUX: variant with filtered noise.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 5 · Harmonic Oscillator</h4><div class="desc">Additive synthesis: a bank of partials with adjustable spectral balance.</div>
+<table>
+<tr><td>HARMONICS</td><td>Number of spectral "bumps" and the ripples around them.</td></tr>
+<tr><td>TIMBRE</td><td>Selects the strongest partial, similar to the cutoff of a band-pass.</td></tr>
+<tr><td>MORPH</td><td>Shape of the bumps: wide and flat to narrow and peaked.</td></tr>
+<tr><td>TWIST</td><td>Balance between odd and even partials.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: additive partial bank · AUX: organ-like subset of the partials.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 6 · Wavetable</h4><div class="desc">A smooth journey through a large collection of built-in waveforms.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects a family within the wavetable collection.</td></tr>
+<tr><td>TIMBRE</td><td>Movement along the first dimension of the table.</td></tr>
+<tr><td>MORPH</td><td>Movement along the second dimension, smoothly interpolated.</td></tr>
+<tr><td>TWIST</td><td>Bends the oscillator phase, creating new variants of the wave.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: interpolated wavetable · AUX: 5-bit version (rougher, lo-fi).</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 7 · Chords</h4><div class="desc">Four-voice chords with selectable waveforms and inversions.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
+<tr><td>TIMBRE</td><td>Inversion and transposition across the four voices.</td></tr>
+<tr><td>MORPH</td><td>Waveform: string and organ registrations, then a wavetable scan.</td></tr>
+<tr><td>TWIST</td><td>Balance between the two internal voice groups.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: full chord · AUX: root note or alternative voice group.</td></tr>
+</table></div>
+
+<div class="model"><h4>Green 8 · Toy <span class="new">NEW in 1.2</span></h4><div class="desc">Lo-fi from Braids: a bit-mangled phase ramp read through a sample &amp; hold that runs free or follows the pitch.</div>
+<table>
+<tr><td>HARMONICS</td><td>Bit mangling: from a clean tone to shattered noise.</td></tr>
+<tr><td>TIMBRE</td><td>Sample &amp; hold rate: from a coarse stutter to smooth.</td></tr>
+<tr><td>MORPH</td><td>Sample &amp; hold clock: free-running to locked to the played note.</td></tr>
+<tr><td>TWIST</td><td>Shifts the fold operand, and with it which harmonics the mangling keeps.</td></tr>
+<tr><td>TRIG</td><td>Restarts the ramp and both sample &amp; hold clocks without replacing the held values.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: smoothed lo-fi stream · AUX: unfiltered, with aliasing.</td></tr>
+</table></div>
+
+<h3><span class="bank r">Red bank</span> &nbsp;Noise and percussion</h3>
+
+<div class="model"><h4>Red 1 · Swarm</h4><div class="desc">A swarm of detuned saw oscillators for supersaws and drones.</div>
+<table>
+<tr><td>HARMONICS</td><td>Amount of random detuning across the eight swarm voices.</td></tr>
+<tr><td>TIMBRE</td><td>Grain density: from sparse particles to a continuous swarm.</td></tr>
+<tr><td>MORPH</td><td>Grain duration and overlap; at maximum, continuous oscillators.</td></tr>
+<tr><td>TWIST</td><td>Spread of the grain sizes.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and lets the swarm start again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: saw swarm · AUX: sine swarm.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 2 · Filtered Noise</h4><div class="desc">Clocked noise through a multimode filter, for pitched or diffuse spectra.</div>
+<table>
+<tr><td>HARMONICS</td><td>Filter type, continuous: low-pass, band-pass, high-pass.</td></tr>
+<tr><td>TIMBRE</td><td>Clock frequency of the noise source.</td></tr>
+<tr><td>MORPH</td><td>Resonance: from broad noise to sharply tuned bands.</td></tr>
+<tr><td>TWIST</td><td>Shifts the filter type from HARMONICS towards low-pass or high-pass.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and resets the noise clock.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filtered noise · AUX: two separate band-pass voices.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 3 · Particle Noise</h4><div class="desc">Random particles excite a resonant network, from single ticks to dense clouds.</div>
+<table>
+<tr><td>HARMONICS</td><td>Random spread of the particle frequencies around the played note.</td></tr>
+<tr><td>TIMBRE</td><td>Particle density: single ticks to a continuous cloud.</td></tr>
+<tr><td>MORPH</td><td>Filter type: below the centre diffuse all-pass textures, above increasingly resonant band-passes.</td></tr>
+<tr><td>TWIST</td><td>Diffusion: from a dry particle stream to a dense cloud.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and particle articulation.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: resonant particles · AUX: raw particle impulses.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 4 · Inharmonic String</h4><div class="desc">A physically modelled string, from a clean pluck to inharmonic materials.</div>
+<table>
+<tr><td>HARMONICS</td><td>Dispersion: from a harmonic pluck to inharmonic material (bell, sheet metal).</td></tr>
+<tr><td>TIMBRE</td><td>Brightness of the excitation and the string.</td></tr>
+<tr><td>MORPH</td><td>Damping: short and muted to long ringing.</td></tr>
+<tr><td>TWIST</td><td>Length of the excitation: from a short strike to scraping/bowing.</td></tr>
+<tr><td>TRIG</td><td>Strikes the string. Without a cable at TRIG the string is excited constantly by noise particles.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: string · AUX: raw excitation.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 5 · Modal Resonator</h4><div class="desc">Modal synthesis for strings, plates, tubes, bells and struck objects.</div>
+<table>
+<tr><td>HARMONICS</td><td>Structure of the resonances: string, plate, tube, bell.</td></tr>
+<tr><td>TIMBRE</td><td>Brightness of the excitation and the upper resonances.</td></tr>
+<tr><td>MORPH</td><td>Damping or decay time of the resonator.</td></tr>
+<tr><td>TWIST</td><td>Focus of the excitation: from broad noise to a pitched impulse.</td></tr>
+<tr><td>TRIG</td><td>Strikes the resonator. Without a cable at TRIG it is excited constantly by noise particles.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: resonator · AUX: raw excitation.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 6 · Analog Bass Drum</h4><div class="desc">A punchy synthetic bass drum with adjustable tone, decay and overdrive.</div>
+<table>
+<tr><td>HARMONICS</td><td>Attack hardness, pitch envelope and overdrive.</td></tr>
+<tr><td>TIMBRE</td><td>Brightness.</td></tr>
+<tr><td>MORPH</td><td>Decay: short knock to a long, sustained kick.</td></tr>
+<tr><td>TWIST</td><td>Strength of the pitch "punch": restrained to exaggerated.</td></tr>
+<tr><td>TRIG</td><td>Fires a hit, strength from LEVEL. Without a cable at TRIG: a continuous tone.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: analog-modelled bass drum · AUX: synthetic (808-style) variant.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 7 · Analog Snare</h4><div class="desc">A snare made of tuned shell oscillators and filtered noise.</div>
+<table>
+<tr><td>HARMONICS</td><td>Balance between shell tone and noise.</td></tr>
+<tr><td>TIMBRE</td><td>Balance between the shell resonances.</td></tr>
+<tr><td>MORPH</td><td>Decay of shell and noise.</td></tr>
+<tr><td>TWIST</td><td>Spread of the shell resonances: compact to strongly inharmonic.</td></tr>
+<tr><td>TRIG</td><td>Fires a hit, strength from LEVEL.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: analog-modelled snare · AUX: synthetic variant.</td></tr>
+</table></div>
+
+<div class="model"><h4>Red 8 · Analog Hi-Hat</h4><div class="desc">Metallic oscillators and noise shaped into crisp hi-hats.</div>
+<table>
+<tr><td>HARMONICS</td><td>Balance between metallic oscillators and filtered noise.</td></tr>
+<tr><td>TIMBRE</td><td>High-pass cutoff: dark and closed to bright and open.</td></tr>
+<tr><td>MORPH</td><td>Decay: short closed to long open hat.</td></tr>
+<tr><td>TWIST</td><td>Spread of the metallic oscillators: compact to far apart.</td></tr>
+<tr><td>TRIG</td><td>Fires a hit, strength from LEVEL.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: analog-modelled hi-hat · AUX: synthetic variant.</td></tr>
+</table></div>
+
+<h3><span class="bank or">Orange bank</span> &nbsp;Basic waveforms and wavetables <span class="new">NEW in 1.2</span></h3>
+<p>The orange bank stands in for a simple analog oscillator: LEDs 1–4 are basic-waveform oscillators from Braids, LEDs 5–8 wavetable models. Wave Paraphonic, Wavetable Scale Stack and Wavetable Diatonic Chord come from Braids or from Tom Burns' Braids Renaissance firmware, Rulefield by Lyle Mills (Rubato Lab) from the Palette collection.</p>
+
+<div class="model"><h4>Orange 1 · Morph</h4><div class="desc">The Braids morph oscillator: one knob walks from triangle through saw to square and on to a narrow pulse, followed by a low-pass that tracks the pitch and a fuzz.</div>
+<table>
+<tr><td>HARMONICS</td><td>Closes the low-pass towards the fundamental while raising the fuzz (both coupled, as in Braids).</td></tr>
+<tr><td>TIMBRE</td><td>Waveform: triangle → saw → square → ever narrower pulse.</td></tr>
+<tr><td>MORPH</td><td>Shifts the low-pass up or down by up to five octaves.</td></tr>
+<tr><td>TWIST</td><td>Gain into the overdrive: from soft saturation to hard clipping.</td></tr>
+<tr><td>TRIG</td><td>Resets the oscillator phase so every note starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filtered and fuzzed voice · AUX: dry oscillator without filter and fuzz.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 2 · Saw Square</h4><div class="desc">Variable saw and variable square from Braids, coupled to one shared knob.</div>
+<table>
+<tr><td>HARMONICS</td><td>Crossfades from the saw to the square.</td></tr>
+<tr><td>TIMBRE</td><td>Opens the saw's pulse width while narrowing the square's: one knob, two waveforms.</td></tr>
+<tr><td>MORPH</td><td>Phase offset of the square against the saw.</td></tr>
+<tr><td>TWIST</td><td>Level of the square, from silent to full.</td></tr>
+<tr><td>TRIG</td><td>Realigns saw and square at the set phase offset.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: saw/square crossfade · AUX: the complementary crossfade.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 3 · CSaw</h4><div class="desc">The signature Braids sawtooth: a notch at the start of every cycle and a bendable ramp.</div>
+<table>
+<tr><td>HARMONICS</td><td>Depth of the notch.</td></tr>
+<tr><td>TIMBRE</td><td>Position of the notch, from the start to the end of the cycle.</td></tr>
+<tr><td>MORPH</td><td>Bends the ramp: concave, straight, convex.</td></tr>
+<tr><td>TWIST</td><td>Tilt of the notched segment: a flat step at one end, a doubled step at the other.</td></tr>
+<tr><td>TRIG</td><td>Resets the phase so every note starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: notched sawtooth · AUX: variable-width pulse.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 4 · Sub Osc</h4><div class="desc">A shapeable main oscillator with a square sub one or two octaves down.</div>
+<table>
+<tr><td>HARMONICS</td><td>Crossfades the main oscillator between square and variable saw.</td></tr>
+<tr><td>TIMBRE</td><td>Narrows the square into a pulse. At the saw end it becomes a double ramp one octave up.</td></tr>
+<tr><td>MORPH</td><td>Sub-oscillator: left of centre two octaves down, right of centre one octave down, off at centre. Louder towards the ends.</td></tr>
+<tr><td>TWIST</td><td>Narrows the sub's pulse (below centre). Above centre it stays a square.</td></tr>
+<tr><td>TRIG</td><td>The model itself ignores TRIG and its oscillators run free. The LPG still shapes the note.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: main oscillator with sub · AUX: the sub alone, at full level.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 5 · Wave Paraphonic</h4><div class="desc">Four wavetable voices play the chords of the chord table across the 33 waves of the Braids wavetable.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
+<tr><td>TIMBRE</td><td>Scans the 33 waves, all voices together, smoothly crossfaded.</td></tr>
+<tr><td>MORPH</td><td>Offsets the voices against each other along the wave line, so each reads a different wave.</td></tr>
+<tr><td>TWIST</td><td>Scales every interval: from unison through the original chords (centre) to double width.</td></tr>
+<tr><td>TRIG</td><td>Randomizes the phases of all four voices and snaps them to the current chord.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: all four voices · AUX: the first chord voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 6 · Wavetable Scale Stack</h4><div class="desc">Five voices spaced in scale degrees over a wavetable (from Braids Renaissance).</div>
+<table>
+<tr><td>HARMONICS</td><td>Spacing between the voices: one to sixteen scale degrees.</td></tr>
+<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
+<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
+<tr><td>TWIST</td><td>Selects the scale whose degrees set the spacing.</td></tr>
+<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: five-voice stack · AUX: the root voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 7 · Wavetable Diatonic Chord</h4><div class="desc">Diatonic chords over a wavetable (from Braids Renaissance). The chord quality follows the scale.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects one of 16 chord shapes built from scale degrees.</td></tr>
+<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
+<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
+<tr><td>TWIST</td><td>Selects the scale the chord is built from, and with it major, minor and so on.</td></tr>
+<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: chord · AUX: the root voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Orange 8 · Rulefield</h4><div class="desc">An elementary cellular automaton: every generation becomes an evolving wave of 32 cells.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the rule of the cellular automaton.</td></tr>
+<tr><td>TIMBRE</td><td>Readout: from the cell states towards the edges between cells.</td></tr>
+<tr><td>MORPH</td><td>How fast new generations replace the current one.</td></tr>
+<tr><td>TWIST</td><td>Interpolation between cells: stepped, linear or smooth.</td></tr>
+<tr><td>TRIG</td><td>Resets the automaton to its fixed seed so every note starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: blend of cells and edges · AUX: activity between generations.</td></tr>
+</table></div>
+
+<!-- ============ 10 PATCH IDEAS ============ -->
+<h2 class="pb">10. Patch ideas</h2>
+
+<h3>10.1 Fat bass with the sub-oscillator</h3>
+<ol>
+  <li>Pick a model, e.g. <b>Green 1 Virtual Analog</b> or <b>Yellow 1 VA + VCF</b>.</li>
+  <li>Open the menu (both buttons), set LED 1 to <span class="dot g"></span> green (sub-oscillator).</li>
+  <li>Go to LED 6 with the left button and pick e.g. <span class="dot g"></span> green (square −1 octave) or <span class="dot g blink"></span> pulsing green (sine −1 octave). Save with both buttons.</li>
+  <li>Send OUT and AUX into a mixer and run the result through a VCA with an envelope. The sub does not pass through the internal LPG.</li>
+</ol>
+
+<h3>10.2 Held notes (gate mode)</h3>
+<ol>
+  <li>Gate signal (sequencer, MIDI interface, keyboard) into <b>TRIG</b>, pitch into <b>V/OCT</b>.</li>
+  <li>Menu LED 2 to <span class="dot g"></span> green (gate).</li>
+  <li>Click left: MORPH attenuverter for the release time, TIMBRE attenuverter for the character (filtered or only quieter). A button press ends the edit.</li>
+  <li>Result: long gates hold the note, short ones sound percussive. Ideal for pads with <b>Green 7 Chords</b> or <b>Yellow 7 String Machine</b>.</li>
+</ol>
+
+<h3>10.3 Modulating the decay per note (LEVEL → decay)</h3>
+<ol>
+  <li>Triggers into TRIG. Menu LED 4 to <span class="dot g"></span> green (LPG decay).</li>
+  <li>A random voltage, velocity or second sequencer track into <b>LEVEL</b>.</li>
+  <li>Set the base decay: click left, turn the MORPH attenuverter. The higher the voltage at LEVEL, the longer the note rings.</li>
+  <li>Sounds especially lively with <b>Green 3 2-op FM</b> or <b>Green 5 Harmonic</b> and sequences.</li>
+</ol>
+
+<h3>10.4 Living timbre with TWIST</h3>
+<ol>
+  <li>Menu LED 3 to <span class="dot g"></span> green (TWIST).</li>
+  <li>A slow LFO with a small amplitude into <b>MODEL</b>.</li>
+  <li>Examples: with <b>Yellow 7 String Machine</b> the chorus "breathes", with <b>Green 6 Wavetable</b> the wave bends, with <b>Red 4 Inharmonic String</b> the excitation moves between plucking and bowing.</li>
+</ol>
+
+<h3>10.5 Generative variations (attenuverters Step/Drift)</h3>
+<ol>
+  <li>Nothing patched into the TIMBRE and MORPH CV inputs.</li>
+  <li>Menu LED 5 to <span class="dot g"></span> green (Step), triggers into TRIG.</li>
+  <li>Turn the TIMBRE and MORPH attenuverters slightly to the left: every note gets a slightly different timbre, like a "human" player. Turned to the right, every note is different, for chaos and experiments.</li>
+  <li><span class="dot y"></span> Orange (Drift) suits drones: without triggers the sound slowly wanders by itself.</li>
+  <li>Very effective with <b>Red 5 Modal Resonator</b> and <b>Red 8 Hi-Hat</b> (every hat different) or <b>Yellow 3–5 6-op FM</b>.</li>
+</ol>
+
+<h3>10.6 Stable tuning live</h3>
+<ol>
+  <li>Click right, FM attenuverter to range 11 (all LEDs pulse), press a button. Tune exactly with FREQUENCY.</li>
+  <li>Go on to range 10 (LEDs blink alternately). FREQUENCY now only selects octaves; accidental detuning is impossible.</li>
+</ol>
+
+<h3>10.7 Stereo-like width without a stereo mode</h3>
+<p>Many models deliver related but different signals at OUT and AUX. Pan OUT left and AUX right. It gets especially wide with <b>Yellow 7 String Machine</b> (voices 1/3 against 2/4), <b>Yellow 2 Phase Distortion</b> and <b>Red 1 Swarm</b> (saw against sine swarm).</p>
+
+<h3>10.8 Generative bass line with the sequencer</h3>
+<ol>
+  <li>Pick a model, e.g. <b>Yellow 1 VA + VCF</b> or <b>Green 3 2-op FM</b>. Set the pitch range to octave mode and FREQUENCY one or two octaves lower. Click left + MORPH attenuverter: short decay for snappy notes.</li>
+  <li>Hold left for 1 s (sequencer mode). Density around 6, length 16, speed 1/16.</li>
+  <li>Clock (16ths) into TRIG, or play on the internal 120 BPM without a cable.</li>
+  <li>Gate mode (menu LED 2) for longer, connected notes.</li>
+  <li>Don't like the line? Click the right button → new pattern.</li>
+</ol>
+
+<h3>10.9 Lively percussion</h3>
+<ol>
+  <li>Pick <b>Red 8 Hi-Hat</b> or <b>Red 5 Modal Resonator</b>, sequencer mode on (hold left 1 s), density 10–14, speed 1/16 or 1/16T.</li>
+  <li>Menu LED 5 to <span class="dot g"></span> green (Step): every step gets a new timbre. Turn the TIMBRE and MORPH attenuverters slightly off centre.</li>
+  <li>The accents of the pattern make single hits louder and brighter.</li>
+</ol>
+
+<h3>10.10 A different model on every step</h3>
+<ol>
+  <li>Sequencer on, MODEL input on <span class="dot r"></span> model select (LED 3).</li>
+  <li>A random voltage or a second sequencer track into <b>MODEL</b>. The sequencer samples MODEL again on every step, so every note jumps to a different model.</li>
+</ol>
+
+<h3>10.11 Basic waveforms instead of an analog VCO <span class="new">NEW in 1.2</span></h3>
+<ol>
+  <li>Double-click left until you reach the <b>orange bank</b>. With nothing at TRIG and LEVEL the tone plays continuously, like a VCO.</li>
+  <li><b>Orange 2 Saw Square:</b> HARMONICS crossfades from saw to square, TIMBRE sets the pulse width. <b>Orange 1 Morph</b> walks with TIMBRE from triangle through saw to a narrow pulse.</li>
+  <li><b>Orange 4 Sub Osc:</b> OUT carries main oscillator and sub, AUX the sub alone. Mix OUT and AUX separately, like the oscillator and sub of a monosynth.</li>
+  <li>For envelopes, run OUT through an external VCA or use the built-in LPG via TRIG.</li>
+</ol>
+
+<!-- ============ 11 QUICK REFERENCE ============ -->
+<h2 class="pb">11. Quick reference</h2>
+<h3>Gestures</h3>
+<table>
+  <tr><th style="width:42%">Gesture</th><th>Function</th></tr>
+  <tr><td>Left double-click</td><td>Next bank (orange → green → red → yellow), with bank memory</td></tr>
+  <tr><td>Right double-click</td><td>Next model in the bank</td></tr>
+  <tr><td>Hold right 1 s</td><td>Attenuverter drift on/off (green from the centre outwards = on, red from the outside to the centre = off)</td></tr>
+  <tr><td>Left click</td><td>LPG mode on/off: TIMBRE attenuverter = LPG colour (VCFA ↔ VCA), MORPH attenuverter = decay</td></tr>
+  <tr><td>Right click</td><td>Pitch-range mode on/off: FM attenuverter = range (12 steps)</td></tr>
+  <tr><td>In LPG or range mode: either button</td><td>Leave the mode and save</td></tr>
+  <tr><td>Hold left 1 s</td><td>Sequencer mode on/off (LEDs dark, sequencer running)</td></tr>
+  <tr><td>Sequencer mode: hold right + attenuverters TIMBRE / FM / MORPH</td><td>Density / length / speed (LEDs show the value for 1.5 s)</td></tr>
+  <tr><td>Sequencer mode: right click</td><td>New pattern</td></tr>
+  <tr><td>Sequencer mode: right / left double-click</td><td>Next model / next bank</td></tr>
+  <tr><td>Sequencer mode: hold left 1 s</td><td>Leave, sequencer stops (left click: no function)</td></tr>
+  <tr><td>Both short</td><td>Open options menu / save and close</td></tr>
+  <tr><td>In the menu: left / right</td><td>Select item / change value</td></tr>
+  <tr><td>Power up holding the left button</td><td>Firmware update mode</td></tr>
+</table>
+
+<h3>Options menu</h3>
+<table>
+  <tr><th style="width:8%">LED</th><th style="width:22%">Setting</th><th>Value 1</th><th>Value 2</th><th>Value 3</th></tr>
+  <tr><td>1</td><td>AUX output</td><td><span class="dot r"></span> Normal</td><td><span class="dot g"></span> Sub-oscillator</td><td>–</td></tr>
+  <tr><td>2</td><td>TRIG</td><td><span class="dot r"></span> Trigger</td><td><span class="dot g"></span> Gate</td><td>–</td></tr>
+  <tr><td>3</td><td>MODEL CV</td><td><span class="dot r"></span> Model select</td><td><span class="dot g"></span> TWIST</td><td>–</td></tr>
+  <tr><td>4</td><td>LEVEL CV</td><td><span class="dot r"></span> Level</td><td><span class="dot g"></span> LPG decay</td><td>–</td></tr>
+  <tr><td>5</td><td>Attenuverters (unpatched)</td><td><span class="dot r"></span> Original</td><td><span class="dot y"></span> Drift</td><td><span class="dot g"></span> Step</td></tr>
+  <tr><td>6</td><td>Sub-oscillator</td><td><span class="dot g"></span> Square −1 oct.<br><i>pulsing: sine −1</i></td><td><span class="dot y"></span> Square −2 oct.<br><i>pulsing: sine −2</i></td><td>–</td></tr>
+  <tr><td>7–8</td><td colspan="4">not used (dark)</td></tr>
+</table>
+
+<h3>Model overview</h3>
+<table style="break-inside: avoid">
+  <tr><th style="width:6%">LED</th><th><span class="bank y">Yellow</span></th><th><span class="bank g">Green</span></th><th><span class="bank r">Red</span></th><th><span class="bank or">Orange</span></th></tr>
+  <tr><td>1</td><td>VA + VCF</td><td>Virtual Analog</td><td>Swarm</td><td>Morph</td></tr>
+  <tr><td>2</td><td>Phase Distortion</td><td>Waveshaping</td><td>Filtered Noise</td><td>Saw Square</td></tr>
+  <tr><td>3</td><td>6-op FM A</td><td>2-op FM</td><td>Particle Noise</td><td>CSaw</td></tr>
+  <tr><td>4</td><td>6-op FM B</td><td>Granular Formant</td><td>Inharmonic String</td><td>Sub Osc</td></tr>
+  <tr><td>5</td><td>6-op FM C</td><td>Harmonic</td><td>Modal Resonator</td><td>Wave Paraphonic</td></tr>
+  <tr><td>6</td><td>Wave Terrain</td><td>Wavetable</td><td>Bass Drum</td><td>WT Scale Stack</td></tr>
+  <tr><td>7</td><td>String Machine</td><td>Chords</td><td>Snare</td><td>WT Diatonic Chord</td></tr>
+  <tr><td>8</td><td>Chiptune</td><td>Toy</td><td>Hi-Hat</td><td>Rulefield</td></tr>
+</table>
+
+<p class="small" style="margin-top:14pt">Plaits is a product of Mutable Instruments (Émilie Gillet). Plaits Palette is by Rubato Audio. Both firmwares are released under the MIT license. The sequencer logic follows DUB STAB PLAITS by Narti Live (MIT license). Toy, Morph, Saw Square, CSaw, Sub Osc and Wave Paraphonic come from Braids (Émilie Gillet), Wavetable Scale Stack and Wavetable Diatonic Chord from Braids Renaissance (Tom Burns), Rulefield is by Lyle Mills (Rubato Lab), each as ported by Plaits Palette. All parts are MIT licensed; the full copyright notices come with the firmware as CREDITS-LICENSES.txt. This modified version is a private, unofficial variant and is provided without warranty.</p>
+
+</body>
+</html>

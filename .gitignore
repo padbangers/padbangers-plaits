@@ -1,0 +1,5 @@
+firmware/*.wav
+firmware/*.bin
+manual/*.pdf
+._*
+.DS_Store

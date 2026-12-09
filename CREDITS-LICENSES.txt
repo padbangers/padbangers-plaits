@@ -1,0 +1,92 @@
+Padbangers Plaits / Padbangers Plaits alt_sounds
+Credits and licenses
+=================================================
+
+Padbangers Plaits is an alternative firmware for Mutable Instruments Plaits.
+It is built from the work of the people listed below. Every part is released
+under the MIT license; the full license text is at the end of this file and
+applies to each copyright notice listed here.
+
+Not affiliated with Mutable Instruments, Rubato Audio or any of the authors.
+
+
+Original firmware
+-----------------
+Plaits firmware, stmlib
+  Copyright (c) 2016 Emilie Gillet (Mutable Instruments)
+  https://github.com/pichenettes/eurorack
+
+Plaits Palette (base of this firmware: model registry, banks, options menu,
+TWIST, sub-oscillator, attenuverter drift/step and more)
+  Copyright (c) 2026 Lyle Mills (Rubato Audio)
+  https://github.com/lylepmills/eurorack
+
+
+Models
+------
+Braids models: Toy, Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic
+  (standard set); CSaw, Sub Osc, Raw FM, Fold, Saw Swarm, Bowed, Kick, Snare,
+  Cymbal (alt_sounds)
+  Copyright (c) 2012 Emilie Gillet (Mutable Instruments)
+
+Braids Renaissance models: Wavetable Scale Stack, Wavetable Diatonic Chord
+  (standard set); Wavetable Diatonic Chord, Diatonic Chord (alt_sounds)
+  Copyright (c) 2012 Emilie Gillet
+  Copyright (c) 2018 Tom Burns
+
+Rubato Lab models: Rulefield (standard set); Rulefield, GENDY, Pulsar,
+  Scanned, Glisson, Loopback, Undertow, Spectral Spiral, Helix, Reed Pipe,
+  Skins, Metalwork, Shakers (alt_sounds)
+  Copyright (c) 2026 Lyle Mills
+
+Shakers is derived from The Synthesis ToolKit in C++ (STK)
+  Copyright (c) 1995--2023 Perry R. Cook and Gary P. Scavone
+  https://github.com/thestk/stk
+  STK asks (not as a binding provision) that modifications be sent to the
+  original developer so they can be incorporated into the canonical version.
+
+Acid, Analog Clap, Analog Percussion (alt_sounds)
+  Copyright (c) 2026 Dylan Bolink
+
+Acid: feedback-path highpass, feedback waveshaper and resonance taper from
+  Open303
+  Copyright (c) 2009 Robin Schmidt (www.rs-met.com)
+
+Supersaw Chords (alt_sounds), modified from Chords by Emilie Gillet
+  Copyright (c) 2026 Dirk Hoppmann
+
+
+Step sequencer
+--------------
+Pattern generation and clocking follow DUB STAB PLAITS
+  Copyright (c) 2026 Narti Live
+  https://github.com/Narti-Live/dub-base-Plaits
+
+
+Padbangers changes
+------------------
+Button gestures, step sequencer integration, attenuverter controls, options
+menu layout, manuals
+  Copyright (c) 2026 Padbangers
+  https://padbangers.com
+
+
+MIT License
+-----------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
