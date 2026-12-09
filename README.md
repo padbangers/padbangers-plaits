@@ -18,8 +18,6 @@ Two model sets share the same firmware:
 
 Project page, model list and manuals: **https://padbangers.com/plaits.html**
 
-> **Status:** 1.2 is a beta. The orange bank and the attenuverter controls have not been tested on hardware yet.
-
 ## Download and install
 
 Get the firmware from the [releases](../../releases). Install it like an official Plaits update: audio out into
