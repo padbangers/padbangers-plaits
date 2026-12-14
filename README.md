@@ -6,7 +6,8 @@ Alternative firmware for **Mutable Instruments Plaits**, built on
 - **32 models in four colour-coded banks** (orange → green → red → yellow), each bank remembers its last model
 - **Generative 16-step sequencer** in Hungarian minor, internal clock or clocked through TRIG
 - **LPG colour, decay and pitch range on the attenuverters**, so the four big knobs stay playable
-- **Options menu:** sub-oscillator on AUX, gate mode, TWIST via MODEL CV, LPG decay via LEVEL CV, Drift/Step for unpatched attenuverters
+- **Filters instead of the LPG** (new in 1.3): ladder, 303-style, high-pass, LP↔HP and comb, with resonance; cutoff by CV through LEVEL or MODEL
+- **Options menu:** sub-oscillator on AUX, gate mode, TWIST or cutoff via MODEL CV, LPG decay via LEVEL CV, Drift/Step for unpatched attenuverters, filter type
 - **Octave mode and fine tuning** that keep Plaits in tune
 
 Two model sets share the same firmware:
@@ -41,7 +42,7 @@ The result is `firmware/<name>-<version>.wav`. Flash and RAM are checked with Pa
 
 Other files:
 
-- `build/test/` – host tests for the step sequencer (`clang++ -std=gnu++98`)
+- `build/test/` – host tests for the step sequencer and the output filters (`clang++ -std=gnu++98`, filters with `-DTEST`)
 - `build/tools/qpsk_decode.py` – decodes a Plaits firmware `.wav` back into a `.bin`
 - `manual/` – manual sources (HTML, rendered to PDF with Chrome) and `make_figures.py` for the sequencer figures
 

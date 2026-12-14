@@ -66,7 +66,8 @@ Pattern generation and clocking follow DUB STAB PLAITS
 Padbangers changes
 ------------------
 Button gestures, step sequencer integration, attenuverter controls, options
-menu layout, manuals
+menu layout, output filters (ladder, 303-style, high-pass, LP/HP, comb),
+manuals
   Copyright (c) 2026 Padbangers
   https://padbangers.com
 

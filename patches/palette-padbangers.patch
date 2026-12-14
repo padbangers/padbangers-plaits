@@ -1,24 +1,254 @@
+diff --git a/plaits/dsp/fx/output_filter.h b/plaits/dsp/fx/output_filter.h
+new file mode 100644
+index 0000000..56961c8
+--- /dev/null
++++ b/plaits/dsp/fx/output_filter.h
+@@ -0,0 +1,215 @@
++// Copyright 2026 Padbangers.
++//
++// Permission is hereby granted, free of charge, to any person obtaining a copy
++// of this software and associated documentation files (the "Software"), to deal
++// in the Software without restriction, including without limitation the rights
++// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++// copies of the Software, and to permit persons to whom the Software is
++// furnished to do so, subject to the following conditions:
++//
++// The above copyright notice and this permission notice shall be included in
++// all copies or substantial portions of the Software.
++//
++// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++// THE SOFTWARE.
++//
++// -----------------------------------------------------------------------------
++//
++// Padbangers: filters that can take the place of the low-pass gate on OUT.
++// The LPG's vactrol envelope still runs; the voice passes its gain (VCA) and
++// a cutoff derived from it, so triggers, gates and decay behave as before.
++
++#ifndef PLAITS_DSP_FX_OUTPUT_FILTER_H_
++#define PLAITS_DSP_FX_OUTPUT_FILTER_H_
++
++#include "stmlib/stmlib.h"
++#include "stmlib/dsp/dsp.h"
++#include "stmlib/dsp/filter.h"
++#include "stmlib/dsp/parameter_interpolator.h"
++
++namespace plaits {
++
++enum OutputFilterType {
++  OUTPUT_FILTER_LPG,        // stock low-pass gate (not handled here)
++  OUTPUT_FILTER_LADDER,     // 4-pole low-pass, 24 dB, ladder style
++  OUTPUT_FILTER_ACID,       // 3-pole low-pass with high-passed feedback (303)
++  OUTPUT_FILTER_HIGH_PASS,  // 2-pole high-pass (SVF)
++  OUTPUT_FILTER_LP_HP,      // DJ filter: low-pass left, high-pass right
++  OUTPUT_FILTER_COMB,       // feedback comb
++  OUTPUT_FILTER_LAST
++};
++
++// 16-bit comb memory: 1 KB of RAM, lowest comb pitch 48 kHz / 510 = 94 Hz.
++const size_t kCombDelaySize = 512;
++const float kCombScale = 8192.0f;  // headroom of +-4 in the delay line
++
++// Clean below 0.5, rounding off towards +-2 (the stock LPG clips at 1 after
++// the output gain, so this only tames resonant peaks).
++inline float FilterSaturate(float x) {
++  return 2.0f * stmlib::SoftLimit(0.5f * x);
++}
++
++class OutputFilter {
++ public:
++  OutputFilter() { }
++  ~OutputFilter() { }
++
++  void Init() {
++    previous_gain_ = 0.0f;
++    s_[0] = s_[1] = s_[2] = s_[3] = 0.0f;
++    feedback_hp_ = 0.0f;
++    comb_damp_ = 0.0f;
++    comb_delay_ = 100.0f;
++    comb_write_ = 0;
++    for (size_t i = 0; i < kCombDelaySize; ++i) {
++      comb_line_[i] = 0;
++    }
++  }
++
++  // frequency: cutoff (or comb pitch) as f / sample rate. high_pass picks the
++  // SVF output of the LP/HP filter. resonance: 0...1.
++#if defined(__clang__)
++  __attribute__((noinline))
++#else
++  __attribute__((noinline, optimize("no-unroll-loops")))
++#endif
++  void Process(
++      int type,
++      float gain,
++      float frequency,
++      bool high_pass,
++      float resonance,
++      float* in_out,
++      size_t size) {
++    stmlib::ParameterInterpolator gain_modulation(
++        &previous_gain_, gain, size);
++    if (type == OUTPUT_FILTER_COMB) {
++      ProcessComb(&gain_modulation, frequency, resonance, in_out, size);
++      return;
++    }
++    CONSTRAIN(frequency, 0.0002f, 0.4f);
++    const float g = stmlib::OnePole::tan<stmlib::FREQUENCY_FAST>(frequency);
++    float s0 = s_[0];
++    float s1 = s_[1];
++    float s2 = s_[2];
++    float s3 = s_[3];
++    if (type == OUTPUT_FILTER_HIGH_PASS || type == OUTPUT_FILTER_LP_HP) {
++      // Trapezoidal SVF, Q from 0.5 to 20.
++      const float r = 2.0f - 1.95f * resonance;
++      const float h = 1.0f / (1.0f + r * g + g * g);
++      const float rg = r + g;
++      while (size--) {
++        const float x = *in_out * gain_modulation.Next();
++        const float hp = (x - rg * s0 - s1) * h;
++        const float bp = g * hp + s0;
++        s0 = g * hp + bp;
++        const float lp = g * bp + s1;
++        s1 = g * bp + lp;
++        *in_out++ = FilterSaturate(high_pass ? hp : lp);
++      }
++    } else {
++      // Trapezoidal one-pole stages. The feedback is solved without a delay
++      // (zero-delay feedback), so the resonance does not depend on the
++      // cutoff; the saturation follows the solved input.
++      const float G = g / (1.0f + g);
++      const float B = 1.0f - G;
++      const float G2 = G * G;
++      const float G3 = G2 * G;
++      const bool acid = type == OUTPUT_FILTER_ACID;
++      // The ladder self-oscillates at k = 4, the 3-pole acid loop at k = 8;
++      // the acid loop stops well short, as the original rarely sings.
++      const float k = resonance * (acid ? 6.0f : 4.3f);
++      const float solve = 1.0f / (1.0f + k * (acid ? G3 : G3 * G));
++      // Both lose about (1 + k) of their pass band; give most of it back (the
++      // acid loop keeps its lowest bass: its feedback is high-passed).
++      const float makeup = 1.0f + (acid ? 0.72f : 0.75f) * k;
++      float hp_state = feedback_hp_;
++      while (size--) {
++        const float in = *in_out * gain_modulation.Next();
++        // The output's dependence on the stage states: y = G^n x + S.
++        float S;
++        if (acid) {
++          S = B * (G2 * s0 + G * s1 + s2) - hp_state;
++        } else {
++          S = B * (G3 * s0 + G2 * s1 + G * s2 + s3);
++        }
++        const float x = 2.0f * stmlib::SoftClip(0.5f * (in - k * S) * solve);
++        float v = (x - s0) * G;
++        const float y0 = v + s0;
++        s0 = y0 + v;
++        v = (y0 - s1) * G;
++        const float y1 = v + s1;
++        s1 = y1 + v;
++        v = (y1 - s2) * G;
++        const float y2 = v + s2;
++        s2 = y2 + v;
++        float y = y2;
++        if (!acid) {
++          v = (y2 - s3) * G;
++          y = v + s3;
++          s3 = y + v;
++        } else {
++          hp_state += 0.006f * (y2 - hp_state);  // ~46 Hz, in the feedback
++        }
++        *in_out++ = FilterSaturate(y * makeup);
++      }
++      feedback_hp_ = hp_state;
++    }
++    s_[0] = s0;
++    s_[1] = s1;
++    s_[2] = s2;
++    s_[3] = s3;
++  }
++
++ private:
++  void ProcessComb(
++      stmlib::ParameterInterpolator* gain_modulation,
++      float frequency,
++      float resonance,
++      float* in_out,
++      size_t size) {
++    CONSTRAIN(frequency, 1.0f / (kCombDelaySize - 2), 0.25f);
++    stmlib::ParameterInterpolator delay_modulation(
++        &comb_delay_, 1.0f / frequency, size);
++    const float feedback = 0.97f * resonance;
++    // Roughly constant loudness on broadband material: 1 / sqrt(1 - g^2).
++    const float normalization = 1.0f - 0.72f * feedback * feedback;
++    float damp = comb_damp_;
++    size_t write = comb_write_;
++    while (size--) {
++      const float delay = delay_modulation.Next();
++      MAKE_INTEGRAL_FRACTIONAL(delay);
++      const size_t read = write + kCombDelaySize - delay_integral;
++      const float a = comb_line_[read & (kCombDelaySize - 1)];
++      const float b = comb_line_[(read - 1) & (kCombDelaySize - 1)];
++      const float delayed = (a + (b - a) * delay_fractional) *
++          (1.0f / kCombScale);
++      damp += 0.8f * (delayed - damp);
++      const float y = *in_out * gain_modulation->Next() + feedback * damp;
++      comb_line_[write] = stmlib::Clip16(static_cast<int32_t>(y * kCombScale));
++      write = (write + 1) & (kCombDelaySize - 1);
++      *in_out++ = FilterSaturate(y * normalization);
++    }
++    comb_damp_ = damp;
++    comb_write_ = write;
++  }
++
++  float previous_gain_;
++  float s_[4];
++  float feedback_hp_;
++  float comb_damp_;
++  float comb_delay_;
++  size_t comb_write_;
++  int16_t comb_line_[kCombDelaySize];
++
++  DISALLOW_COPY_AND_ASSIGN(OutputFilter);
++};
++
++}  // namespace plaits
++
++#endif  // PLAITS_DSP_FX_OUTPUT_FILTER_H_
 diff --git a/plaits/dsp/voice.cc b/plaits/dsp/voice.cc
-index 057f6ea..49075fb 100644
+index 057f6ea..fb3250e 100644
 --- a/plaits/dsp/voice.cc
 +++ b/plaits/dsp/voice.cc
-@@ -147,6 +147,15 @@ void Voice::Render(
+@@ -122,6 +122,7 @@ void Voice::Init(BufferAllocator* allocator) {
+   engine_cv_ = 0.0f;
+   
+   out_post_processor_.Init();
++  output_filter_.Init();
+   aux_post_processor_.Init();
+ 
+   decay_envelope_.Init();
+@@ -147,6 +148,16 @@ void Voice::Render(
      Frame* frames,
      size_t size) {
    PLAITS_SECTION_MARK(SECTION_MARK_VOICE_ENTRY);
 +  // Padbangers: the options this build pins or restricts (Ui::LoadState and
 +  // the menu's allowed-value lists) are constants here, so the code paths
 +  // for the unreachable values compile away. FREQUENCY always sets octaves,
-+  // hold-on-trigger is off, AUX is never stereo, MODEL CV is model or TWIST
-+  // and LEVEL CV is level or decay.
++  // hold-on-trigger is off, AUX is never stereo, MODEL CV is model, TWIST or
++  // LPG colour / cutoff and LEVEL CV is level or decay.
 +  const int locked_frequency_pot_option = 0;
 +  const bool hold_on_trigger = false;
-+  const int model_cv_option = patch.model_cv_option & 1;
++  const int model_cv_option =
++      patch.model_cv_option == 3 ? 3 : (patch.model_cv_option & 1);
 +  const int level_cv_option = patch.level_cv_option & 1;
    // Trigger, LPG, internal envelope.
        
    // Delay trigger by 1ms to deal with sequencers or MIDI interfaces whose
-@@ -160,7 +169,7 @@ void Voice::Render(
+@@ -160,7 +171,7 @@ void Voice::Render(
    float modulations_harmonics = modulations.harmonics;
    float modulations_level = modulations.level;
    float modulations_note = modulations.note;
@@ -27,7 +257,7 @@ index 057f6ea..49075fb 100644
      if (!trigger_state_ && trigger_high) {
        held_timbre_ = modulations.timbre;
        held_morph_ = modulations.morph;
-@@ -215,7 +224,7 @@ void Voice::Render(
+@@ -215,7 +226,7 @@ void Voice::Render(
    // Engine selection.
    int engine_index = engine_quantizer_.Process(
        patch.engine,
@@ -36,7 +266,7 @@ index 057f6ea..49075fb 100644
    
    Engine* e = engines_.get(engine_index);
    const PostProcessingSettings& pp_s = e->post_processing_settings;
-@@ -242,7 +251,7 @@ void Voice::Render(
+@@ -242,7 +253,7 @@ void Voice::Render(
    bool level_patched = modulations.level_patched;
  #if PLAITS_BUILD_ENABLE_ONE_KNOB_ENVELOPE
    const bool one_knob_envelope_mode =
@@ -45,7 +275,7 @@ index 057f6ea..49075fb 100644
    const bool resonator_envelope_mode =
  #if PLAITS_BUILD_ENABLE_ONE_KNOB_ENVELOPE && \
      defined(PLAITS_RESONATOR_ENVELOPE_ENGINE_MASK)
-@@ -253,12 +262,12 @@ void Voice::Render(
+@@ -253,12 +264,12 @@ void Voice::Render(
  #endif
  #endif
    float patch_decay = patch.decay;
@@ -61,7 +291,25 @@ index 057f6ea..49075fb 100644
    if (level_cv_to_decay) {
      level_patched = false;
      patch_decay += modulations_level;
-@@ -317,9 +326,9 @@ void Voice::Render(
+@@ -266,6 +277,17 @@ void Voice::Render(
+   }
+   CONSTRAIN(patch_decay, 0.0f, 1.0f);
+ 
++  // Padbangers: with a filter in place of the LPG, LEVEL (when it is not set
++  // to decay) moves the cutoff and leaves the VCA to TRIG.
++  const int filter_type = patch.filter_type;
++  float filter_cv = 0.0f;
++  if (filter_type != OUTPUT_FILTER_LPG && level_patched) {
++    filter_cv = modulations_level;
++    CONSTRAIN(filter_cv, -1.0f, 1.0f);
++    level_patched = false;
++    modulations_level = 0.0f;
++  }
++
+   const bool gate_response =
+       (patch.trig_response_option & 1) &&
+       modulations.trigger_patched;
+@@ -317,9 +339,9 @@ void Voice::Render(
  
    float macro_cv = 0.0f;
    float patch_lpg_colour = patch.lpg_colour;
@@ -73,7 +321,7 @@ index 057f6ea..49075fb 100644
      // Repurpose the MODEL CV input as the fourth synthesis macro. Unlike the
      // LEVEL macro option this does not require TRIG to be patched, since the
      // MODEL input never drives the internal VCA.
-@@ -491,13 +500,13 @@ void Voice::Render(
+@@ -491,13 +513,13 @@ void Voice::Render(
    EngineParameters p;
    p.chord_set_option = patch.chord_set_option;
  #if PLAITS_BUILD_ENABLE_SYNC_INPUT
@@ -89,7 +337,7 @@ index 057f6ea..49075fb 100644
    p.stereo = stereo_render;
  #if PLAITS_BUILD_FREQUENCY_OFFSET_FM
    p.frequency_offset = use_frequency_offset ? frequency_offset : NULL;
-@@ -507,7 +516,7 @@ void Voice::Render(
+@@ -507,7 +529,7 @@ void Voice::Render(
  #else
    p.frequency_offset = NULL;
  #endif
@@ -98,7 +346,7 @@ index 057f6ea..49075fb 100644
        ? patch.freqlock_param
        : 0.5f;
    p.macro += macro_cv;
-@@ -822,8 +831,8 @@ void Voice::Render(
+@@ -822,8 +844,8 @@ void Voice::Render(
    }
  
    // Crossfade the aux output between main and aux models.
@@ -109,6 +357,89 @@ index 057f6ea..49075fb 100644
    bool use_aux_crossfade = use_locked_frequency_pot_for_aux_crossfade || \
      use_model_cv_for_aux_crossfade;
    if (use_aux_crossfade) {
+@@ -911,9 +933,49 @@ void Voice::Render(
+         -out_gain, out_buffer_, aux_buffer_, size);
+     out_gain = aux_gain = 1.0f;
+   }
++  bool out_lpg_bypass = lpg_bypass;
++  if (filter_type != OUTPUT_FILTER_LPG) {
++    // The limiter goes first, so the filter sees the engine at its usual
++    // level (this mono call writes the same buffer twice).
++    if (out_gain < 0.0f) {
++      out_post_processor_.LimitStereoInPlace(
++          -out_gain, out_buffer_, out_buffer_, size);
++      out_gain = 1.0f;
++    }
++    // The knob (with MODEL CV set to LPG colour) is the cutoff at the peak of
++    // the envelope; as the envelope falls, a low-pass closes and a high-pass
++    // thins out. Without TRIG and LEVEL the envelope rests at 1: the filter
++    // is static.
++    float closing = 1.0f - lpg_envelope_.gain();
++    bool high_pass = filter_type == OUTPUT_FILTER_HIGH_PASS;
++    float cutoff_note;
++    if (filter_type == OUTPUT_FILTER_LP_HP) {
++      const float position = patch_lpg_colour * 2.0f - 1.0f + filter_cv;
++      high_pass = position > 0.0f;
++      cutoff_note = high_pass
++          ? 16.0f + 100.0f * position
++          : 136.0f + 110.0f * position;
++    } else if (filter_type == OUTPUT_FILTER_COMB) {
++      cutoff_note = 43.0f + 72.0f * (patch_lpg_colour + filter_cv);
++      high_pass = true;  // no envelope sweep: the comb keeps its pitch
++      closing = 0.0f;
++    } else {
++      cutoff_note = 16.0f + 120.0f * patch_lpg_colour + 60.0f * filter_cv;
++    }
++    cutoff_note += (high_pass ? 54.0f : -54.0f) * closing;
++    output_filter_.Process(
++        filter_type,
++        lpg_envelope_.gain(),
++        NoteToFrequency(cutoff_note),
++        high_pass,
++        patch.filter_resonance,
++        out_buffer_,
++        size);
++    out_lpg_bypass = true;
++  }
+   out_post_processor_.Process(
+       out_gain,
+-      lpg_bypass,
++      out_lpg_bypass,
+       lpg_envelope_.gain(),
+       lpg_envelope_.frequency(),
+       lpg_envelope_.hf_bleed(),
+diff --git a/plaits/dsp/voice.h b/plaits/dsp/voice.h
+index bb47242..11d7ddb 100644
+--- a/plaits/dsp/voice.h
++++ b/plaits/dsp/voice.h
+@@ -53,6 +53,7 @@
+ #include "plaits/dsp/envelope.h"
+ 
+ #include "plaits/dsp/fx/low_pass_gate.h"
++#include "plaits/dsp/fx/output_filter.h"
+ 
+ #include "plaits/dsp/physical_modelling/delay_line.h"
+ 
+@@ -284,6 +285,11 @@ struct Patch {
+   // 1 - continuous chaotic drift on unpatched TIMBRE and MORPH
+   // 2 - new held random offsets on each trigger rising edge
+   uint8_t attenuverter_mode;
++  // Padbangers: what OUT goes through (OutputFilterType). In the filter modes
++  // lpg_colour is the cutoff and filter_resonance the resonance (or comb
++  // feedback).
++  uint8_t filter_type;
++  float filter_resonance;
+ 
+   // The readings of the two aux options that the DSP and the UI need. Keeping
+   // them here means a future renumber touches one place.
+@@ -423,6 +429,7 @@ class Voice {
+   
+   ChannelPostProcessor out_post_processor_;
+   ChannelPostProcessor aux_post_processor_;
++  OutputFilter output_filter_;
+   
+   EngineRegistry<kMaxEngines> engines_;
+   
 diff --git a/plaits/makefile b/plaits/makefile
 index aaa7f37..e4b4948 100755
 --- a/plaits/makefile
@@ -494,7 +825,7 @@ index 0000000..b7ec0f8
 +
 +#endif  // PLAITS_STEP_SEQUENCER_H_
 diff --git a/plaits/ui.cc b/plaits/ui.cc
-index 00a1f76..8742c5f 100644
+index 00a1f76..72bb579 100644
 --- a/plaits/ui.cc
 +++ b/plaits/ui.cc
 @@ -35,6 +35,7 @@
@@ -505,7 +836,7 @@ index 00a1f76..8742c5f 100644
  #include "plaits/alternate_parameter_leds.h"
  #include "plaits/build_config.h"
  #include "plaits/bank_navigation.h"
-@@ -44,7 +45,29 @@ namespace plaits {
+@@ -44,7 +45,32 @@ namespace plaits {
  using namespace std;
  using namespace stmlib;
  
@@ -526,6 +857,9 @@ index 00a1f76..8742c5f 100644
 +static const int16_t kDriftShowTime = 600;
 +// How long the LEDs show a sequencer value after its attenuverter moved.
 +static const int16_t kSequencerShowTime = 1500;
++// LPG mode with a filter: after the resonance changes, LEDs 1-4 show it as a
++// red bar for this long (ms) instead of the cutoff.
++static const int16_t kResonanceShowTime = 1000;
 +
 +// The attenuverters that LEFT hands to the sequencer: density, length, speed.
 +static const PotsAdcChannel kSequencerPots[3] = {
@@ -536,7 +870,7 @@ index 00a1f76..8742c5f 100644
  
  // Ui::Poll runs once per 12-sample audio block, or 4,000 times per second.
  // Waiting two seconds after the last quantized pitch change coalesces an entire
-@@ -78,15 +101,19 @@ static const uint8_t kEngineRows[] = PLAITS_ENGINE_ROWS;
+@@ -78,15 +104,19 @@ static const uint8_t kEngineRows[] = PLAITS_ENGINE_ROWS;
  // chains below are indexed by this (the LED render and the value cycler), so
  // they are named rather than numbered - a silent disagreement between them
  // would be the whole hazard of reordering.
@@ -554,12 +888,12 @@ index 00a1f76..8742c5f 100644
 -  OPTION_LIGHT_HOLD_ON_TRIGGER,
    OPTION_LIGHT_ATTENUVERTER_MODE,
 +  OPTION_LIGHT_SUBOSC,
-+  OPTION_LIGHT_FREQUENCY_POT,
++  OPTION_LIGHT_FILTER,  // Padbangers: LED 7, the FREQUENCY-knob light before
 +  OPTION_LIGHT_HOLD_ON_TRIGGER,
    OPTION_LIGHT_LAST
  };
  
-@@ -127,6 +154,46 @@ static int CycleOption(int value, int num_values, int delta) {
+@@ -127,6 +157,46 @@ static int CycleOption(int value, int num_values, int delta) {
    return result;
  }
  
@@ -567,7 +901,7 @@ index 00a1f76..8742c5f 100644
 +// list is in menu order; values not listed are never reachable.
 +static const uint8_t kAllowedAuxOutput[] = { 0, 2 };     // regular, subosc
 +static const uint8_t kAllowedTrigResponse[] = { 0, 1 };  // trigger, gate
-+static const uint8_t kAllowedModelCV[] = { 0, 1 };       // model, TWIST
++static const uint8_t kAllowedModelCV[] = { 0, 1, 3 };    // model, TWIST, cutoff
 +static const uint8_t kAllowedLevelCV[] = { 0, 1 };       // level, LPG decay
 +// The suboscillator offers only real sub octaves: -1 (green) and -2 (orange),
 +// first for the square, then for the sine. The same-octave values (0 and 3)
@@ -606,7 +940,7 @@ index 00a1f76..8742c5f 100644
  void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
    patch_ = patch;
    modulations_ = modulations;
-@@ -146,9 +213,28 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
+@@ -146,9 +216,30 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
  
    octave_quantizer_.Init(9, 0.01f, false);
    chord_table_quantizer_.Init(PLAITS_CHORD_TABLE_COUNT, 0.01f, false);
@@ -631,24 +965,25 @@ index 00a1f76..8742c5f 100644
 +  trigger_jack_patched_ = false;
 +  drift_flash_ = 0;
 +  drift_return_ = ATTENUVERTER_MODE_STOCK;
++  resonance_show_ = 0;
++  resonance_shown_ = 0.0f;
 +
    // Bind pots to parameters.
    pots_[POTS_ADC_CHANNEL_FREQUENCY_POT].Init(
        &transposition_, NULL, 0.005f, 2.0f, -1.0f);
-@@ -231,6 +317,12 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
+@@ -231,6 +322,11 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
  // shape and octave only matter while the aux output IS a suboscillator; rather
  // than show a light that does nothing, the menu darkens it and walks past it.
  bool Ui::OptionInert(int index) const {
-+  // Custom build: the hold-on-trigger and FREQUENCY-knob lights are removed
-+  // (holding LEFT for 1 s switches the step sequencer).
-+  if (index == OPTION_LIGHT_HOLD_ON_TRIGGER ||
-+      index == OPTION_LIGHT_FREQUENCY_POT) {
++  // Custom build: the hold-on-trigger light is removed (holding LEFT for 1 s
++  // switches the step sequencer).
++  if (index == OPTION_LIGHT_HOLD_ON_TRIGGER) {
 +    return true;
 +  }
    if (index == OPTION_LIGHT_SUBOSC && !patch_->aux_is_subosc()) {
      return true;
    }
-@@ -271,8 +363,40 @@ void Ui::LoadState() {
+@@ -271,10 +367,50 @@ void Ui::LoadState() {
    patch_->level_cv_option = state.level_cv_option;
    patch_->aux_output_option = state.aux_output_option;
    patch_->aux_subosc_option = state.aux_subosc_option;
@@ -688,9 +1023,20 @@ index 00a1f76..8742c5f 100644
 +      state.locked_frequency_pot_option | (state.seq_seed_high << 8));
 +
    locked_octave_ = state.locked_octave;
-   tuned_root_note_ = state.tuned_root_valid == 1
+-  tuned_root_note_ = state.tuned_root_valid == 1
++  // Padbangers: bit 0 of tuned_root_valid is the validity flag, bits 1-7
++  // the filter resonance; the filter type sits in hold_on_trigger_option.
++  patch_->filter_type = (state.hold_on_trigger_option >> 4) & 7;
++  if (patch_->filter_type >= OUTPUT_FILTER_LAST) {
++    patch_->filter_type = OUTPUT_FILTER_LPG;
++  }
++  patch_->filter_resonance =
++      static_cast<float>(state.tuned_root_valid >> 1) / 127.0f;
++  tuned_root_note_ = (state.tuned_root_valid & 1)
        ? DecodeTunedRoot(state.tuned_root_q8)
-@@ -294,20 +418,25 @@ void Ui::SaveState() {
+       : kDefaultTunedRootNote;
+ 
+@@ -294,23 +430,29 @@ void Ui::SaveState() {
    state->lpg_colour = static_cast<uint8_t>(patch_->lpg_colour * 256.0f);
    state->decay = static_cast<uint8_t>(patch_->decay * 256.0f);
    state->octave = static_cast<uint8_t>(octave_ * 256.0f);
@@ -708,7 +1054,7 @@ index 00a1f76..8742c5f 100644
 +  state->locked_frequency_pot_option = static_cast<uint8_t>(seq_seed_ & 0xff);
 +  state->seq_seed_high = static_cast<uint8_t>(seq_seed_ >> 8);
 +  state->hold_on_trigger_option = static_cast<uint8_t>(
-+      seq_enabled_ | ((seq_values_[2] ^ 4) << 1));
++      seq_enabled_ | ((seq_values_[2] ^ 4) << 1) | (patch_->filter_type << 4));
 +  state->chord_set_option = static_cast<uint8_t>(
 +      ((seq_values_[0] - 1) ^ 7) | ((16 - seq_values_[1]) << 4));
    state->model_cv_option = patch_->model_cv_option;
@@ -719,8 +1065,13 @@ index 00a1f76..8742c5f 100644
 -  state->hold_on_trigger_option = patch_->hold_on_trigger_option;
    state->locked_octave = locked_octave_;
    state->tuned_root_q8 = EncodeTunedRoot(tuned_root_note_);
-   state->tuned_root_valid = 1;
-@@ -475,6 +604,54 @@ void Ui::UpdateLEDs() {
+-  state->tuned_root_valid = 1;
++  state->tuned_root_valid = static_cast<uint8_t>(
++      1 | (static_cast<int>(patch_->filter_resonance * 127.0f + 0.5f) << 1));
+ 
+   for (int i = 0; i < 4; ++i) {
+     state->bank_last_row[i] = bank_last_row_[i];
+@@ -475,6 +617,54 @@ void Ui::UpdateLEDs() {
    }
  #endif  // PLAITS_BUILD_ENABLE_CALIBRATION
  
@@ -775,7 +1126,49 @@ index 00a1f76..8742c5f 100644
    switch (mode_) {
      case UI_MODE_NORMAL:
        {
-@@ -646,13 +823,14 @@ void Ui::UpdateLEDs() {
+@@ -510,16 +700,37 @@ void Ui::UpdateLEDs() {
+ 
+     case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
+       {
++        // Padbangers: LPG colour yellow; with a filter the cutoff is green,
++        // and for a moment after the resonance moves, a red bar shows it.
++        const bool filter = patch_->filter_type != OUTPUT_FILTER_LPG;
++        if (filter) {
++          const float delta = patch_->filter_resonance - resonance_shown_;
++          if (delta > 0.004f || delta < -0.004f) {
++            resonance_shown_ = patch_->filter_resonance;
++            resonance_show_ = kResonanceShowTime;
++          } else if (resonance_show_ > 0) {
++            --resonance_show_;
++          }
++        }
+         for (int parameter = 0; parameter < 2; ++parameter) {
+-          float value = parameter == 0
+-              ? patch_->lpg_colour
+-              : patch_->decay;
++          LedColor bar = LED_COLOR_YELLOW;
++          float value = patch_->decay;
++          if (parameter == 0) {
++            value = patch_->lpg_colour;
++            if (filter) {
++              bar = LED_COLOR_GREEN;
++              if (resonance_show_ > 0) {
++                value = patch_->filter_resonance;
++                bar = LED_COLOR_RED;
++              }
++            }
++          }
+           value -= 0.001f;
+           for (int i = 0; i < 4; ++i) {
+             leds_.set(
+                 AlternateParameterLedIndex(
+                     parameter, i, PLAITS_ROVED_PANEL != 0),
+-                value * 64.0f > pwm_counter ? LED_COLOR_YELLOW : LED_COLOR_OFF);
++                value * 64.0f > pwm_counter ? bar : LED_COLOR_OFF);
+             value -= 0.25f;
+           }
+         }
+@@ -646,15 +857,21 @@ void Ui::UpdateLEDs() {
  
          int option_value = 0;
          if (i == OPTION_LIGHT_TRIG_RESPONSE) {
@@ -792,9 +1185,17 @@ index 00a1f76..8742c5f 100644
 -        } else if (i == OPTION_LIGHT_FREQUENCY_POT) {
 -          option_value = patch_->locked_frequency_pot_option;
          } else if (i == OPTION_LIGHT_MODEL_CV) {
-           option_value = patch_->model_cv_option;
+-          option_value = patch_->model_cv_option;
++          // Model red, TWIST green, LPG colour / cutoff yellow.
++          option_value = patch_->model_cv_option == 3
++              ? 2
++              : patch_->model_cv_option;
++        } else if (i == OPTION_LIGHT_FILTER) {
++          option_value = patch_->filter_type;
          } else if (i == OPTION_LIGHT_LEVEL_CV) {
-@@ -674,15 +852,34 @@ void Ui::UpdateLEDs() {
+           option_value = patch_->level_cv_option;
+         } else if (i == OPTION_LIGHT_HOLD_ON_TRIGGER) {
+@@ -674,15 +891,42 @@ void Ui::UpdateLEDs() {
            color = LED_COLOR_YELLOW;
          }
  #else
@@ -822,7 +1223,15 @@ index 00a1f76..8742c5f 100644
 +            color = LED_COLOR_OFF;  // breathing, at least 3/16 brightness
 +          }
 +        } else {
-+          color = option_value ? LED_COLOR_GREEN : LED_COLOR_RED;
++          // Red (off / stock) - green - yellow, then the same blinking: the
++          // filter light runs LPG, ladder, 303 / HP, LP-HP, comb.
++          static const LedColor kValueColors[3] = {
++            LED_COLOR_RED, LED_COLOR_GREEN, LED_COLOR_YELLOW
++          };
++          color = kValueColors[option_value % 3];
++          if (option_value >= 3 && (pwm_counter_ & 128)) {
++            color = LED_COLOR_OFF;
++          }
          }
  #endif
 +#if PLAITS_BUILD_COLOR_BLIND_MODE
@@ -833,7 +1242,7 @@ index 00a1f76..8742c5f 100644
  
          // Dim the other lights
          if ((i != option_index_) && (pwm_counter & 7)) {
-@@ -838,6 +1035,7 @@ void Ui::ReadSwitches() {
+@@ -838,6 +1082,7 @@ void Ui::ReadSwitches() {
            if (OptionInert(option_index_)) {
              StepOptionIndex(1);
            }
@@ -841,7 +1250,7 @@ index 00a1f76..8742c5f 100644
            mode_ = UI_MODE_CHANGE_OPTIONS_PRE_RELEASE;
            break;
          }
-@@ -910,80 +1108,93 @@ void Ui::ReadSwitches() {
+@@ -910,80 +1155,93 @@ void Ui::ReadSwitches() {
            Navigate(2);
          }
  #else  // PLAITS_ROVED_PANEL
@@ -1007,7 +1416,7 @@ index 00a1f76..8742c5f 100644
          }
  #endif  // PLAITS_ROVED_PANEL
        }
-@@ -991,6 +1202,23 @@ void Ui::ReadSwitches() {
+@@ -991,6 +1249,23 @@ void Ui::ReadSwitches() {
  
      case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
      case UI_MODE_DISPLAY_OCTAVE:
@@ -1031,7 +1440,7 @@ index 00a1f76..8742c5f 100644
        for (int i = 0; i < SWITCH_LAST; ++i) {
          if (switches_.released(Switch(i))) {
  #if PLAITS_BUILD_QUICK_RETUNE
-@@ -1070,6 +1298,7 @@ void Ui::ReadSwitches() {
+@@ -1070,6 +1345,7 @@ void Ui::ReadSwitches() {
  #else  // PLAITS_ROVED_PANEL
          if (switches_.pressed(Switch(0)) && switches_.pressed(Switch(1))) {
            ignore_release_[0] = ignore_release_[1] = true;
@@ -1039,7 +1448,7 @@ index 00a1f76..8742c5f 100644
            SaveState();
            mode_ = UI_MODE_NORMAL;
            break;
-@@ -1087,30 +1316,39 @@ void Ui::ReadSwitches() {
+@@ -1087,35 +1363,48 @@ void Ui::ReadSwitches() {
          if (value_delta) {
            uint8_t* value = NULL;
            int num_values = 0;
@@ -1083,7 +1492,16 @@ index 00a1f76..8742c5f 100644
                break;
              case OPTION_LIGHT_HOLD_ON_TRIGGER:
                value = &patch_->hold_on_trigger_option;
-@@ -1123,34 +1361,10 @@ void Ui::ReadSwitches() {
+               num_values = kNumHoldOnTriggerOptions;
+               break;
++            case OPTION_LIGHT_FILTER:
++              value = &patch_->filter_type;
++              num_values = OUTPUT_FILTER_LAST;
++              break;
+             case OPTION_LIGHT_ATTENUVERTER_MODE:
+               value = &patch_->attenuverter_mode;
+               num_values = kNumAttenuverterModes;
+@@ -1123,34 +1412,10 @@ void Ui::ReadSwitches() {
            }
            if (value) {
              const int old_value = *value;
@@ -1122,7 +1540,7 @@ index 00a1f76..8742c5f 100644
              *value = static_cast<uint8_t>(new_value);
            }
          }
-@@ -1230,12 +1444,139 @@ void Ui::DetectNormalization() {
+@@ -1230,12 +1495,146 @@ void Ui::DetectNormalization() {
            normalization_detection_mismatches_[i] >= 2);
        normalization_detection_mismatches_[i] = 0;
      }
@@ -1159,6 +1577,13 @@ index 00a1f76..8742c5f 100644
 +    // modulation depths hold meanwhile and catch up afterwards).
 +    pots_[POTS_ADC_CHANNEL_TIMBRE_ATTENUVERTER].Lock(&patch_->lpg_colour);
 +    pots_[POTS_ADC_CHANNEL_MORPH_ATTENUVERTER].Lock(&patch_->decay);
++    // With a filter in place of the LPG, the FM attenuverter sets the
++    // resonance (TIMBRE's colour is then the cutoff).
++    if (patch_->filter_type != OUTPUT_FILTER_LPG) {
++      pots_[POTS_ADC_CHANNEL_FM_ATTENUVERTER].Lock(&patch_->filter_resonance);
++    }
++    resonance_shown_ = patch_->filter_resonance;
++    resonance_show_ = 0;
 +    mode_ = UI_MODE_DISPLAY_ALTERNATE_PARAMETERS;
 +  } else {
 +    // The FM attenuverter picks the pitch range (HARMONICS' hidden octave_).
@@ -1263,7 +1688,7 @@ index 00a1f76..8742c5f 100644
    cv_adc_.CopyAudioRateFm(destination, size);
    const ChannelCalibrationData& calibration =
 diff --git a/plaits/ui.h b/plaits/ui.h
-index 382d80e..e825bb2 100644
+index 382d80e..ea184a5 100644
 --- a/plaits/ui.h
 +++ b/plaits/ui.h
 @@ -44,6 +44,7 @@
@@ -1274,7 +1699,7 @@ index 382d80e..e825bb2 100644
  
  namespace plaits {
  
-@@ -291,6 +292,42 @@ class Ui {
+@@ -291,6 +292,44 @@ class Ui {
    stmlib::HysteresisQuantizer2 octave_quantizer_;
    stmlib::HysteresisQuantizer2 chord_table_quantizer_;
  
@@ -1313,6 +1738,8 @@ index 382d80e..e825bb2 100644
 +  bool trigger_jack_patched_;
 +  int16_t drift_flash_;         // ms left showing a drift switch
 +  uint8_t drift_return_;        // attenuverter mode before drift went on
++  int16_t resonance_show_;      // ms left showing the resonance (LPG mode)
++  float resonance_shown_;       // resonance at the last change shown
 +
    static const CvAdcChannel normalized_channels_[kNumNormalizedChannels];
  

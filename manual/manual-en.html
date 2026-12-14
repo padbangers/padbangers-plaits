@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Padbangers Plaits 1.2 – Manual</title>
+<title>Padbangers Plaits 1.3 – Manual</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 18mm 15mm; background: #ecebe6; }
   :root { --bg:#ecebe6; --bg-2:#e3e1da; --panel:#f4f3ef; --edge:#c4c2ba; --edge-dark:#a6a49c; --display:#161616; --display-2:#232323; --text:#2a2a28; --text-dim:#5f6061; --cyan:#1ec8e6; --cyan-dim:#15a6c0; --orange:#ff7a00; --red:#e30613; }
@@ -61,22 +61,23 @@
 <!-- ============ COVER ============ -->
 <section class="cover">
   <div class="brandband"><img src="padbangers-logo.png" alt="Padbangers"></div>
-  <h1>Padbangers Plaits <span class="ver">1.2</span></h1>
+  <h1>Padbangers Plaits <span class="ver">1.3</span></h1>
   <div class="sub">Manual for the Padbangers firmware for Mutable Instruments Plaits</div>
   <p>This firmware is based on <b>Plaits Palette</b> by Rubato Audio, which in turn builds on the original firmware 1.2 by Émilie Gillet (Mutable Instruments). It contains 23 of the <b>24 original models</b> of Plaits 1.2 (all but Speech) plus nine more models from the Palette collection, and adds:</p>
   <ul>
     <li><b>Bank/model navigation:</b> the left button changes the bank, the right button the model. Each bank remembers its last model.</li>
     <li><b>Button gestures:</b> click, double-click and hold. A click toggles the LPG settings or the pitch range, a double-click changes bank or model. Holding left for 1 s turns sequencer mode on and off, holding right for 1 s the attenuverter drift.</li>
-    <li><b>Options menu</b> (both buttons): sub-oscillator on AUX, gate mode for TRIG, TWIST via MODEL CV, LPG decay via LEVEL CV and randomly moving attenuverters (Drift and Step).</li>
+    <li><b>Options menu</b> (both buttons): sub-oscillator on AUX, gate mode for TRIG, TWIST or cutoff via MODEL CV, LPG decay via LEVEL CV, randomly moving attenuverters (Drift and Step) and the filter choice.</li>
     <li><b>TWIST:</b> a fourth sound parameter per model, controlled through the MODEL input.</li>
     <li><b>Extended pitch ranges:</b> an additional octave mode and a fine-tuning mode.</li>
     <li><b>Step sequencer</b> (since 1.1): a generative 16-step sequencer in Hungarian minor that plays any of the 32 models, on its internal clock or clocked through TRIG.</li>
-    <li><span class="new">NEW in 1.2</span> <b>Fourth bank (orange):</b> four basic-waveform oscillators and four wavetable models. <b>Toy</b> also replaces the Speech model (green 8).</li>
-    <li><span class="new">NEW in 1.2</span> <b>LPG and pitch range on the attenuverters:</b> the four big knobs stay playable meanwhile.</li>
+    <li><b>Fourth bank (orange)</b> (since 1.2): four basic-waveform oscillators and four wavetable models. <b>Toy</b> replaces the Speech model (green 8).</li>
+    <li><b>LPG and pitch range on the attenuverters</b> (since 1.2): the four big knobs stay playable meanwhile.</li>
+    <li><span class="new">NEW in 1.3</span> <b>Filters instead of the LPG:</b> ladder, 303, high-pass, LP↔HP and comb, each with resonance. The cutoff can also be controlled by CV through LEVEL or MODEL.</li>
   </ul>
   <div class="meta">
-    Firmware file: <span class="k">padbangers-plaits-1.2.wav</span><br>
-    Version: 1.2 · 9 December 2026 · padbangers.com<br>
+    Firmware file: <span class="k">padbangers-plaits-1.3.wav</span><br>
+    Version: 1.3 · 14 December 2026 · padbangers.com<br>
     Based on: Plaits Palette (github.com/lylepmills/eurorack, commit 83f86ae), MIT license<br>
     Sequencer logic after DUB STAB PLAITS by Narti Live (github.com/Narti-Live/dub-base-Plaits), MIT license
   </div>
@@ -84,14 +85,14 @@
   <h3 style="margin-top:12pt">Contents</h3>
   <ol class="toc">
     <li>Installation</li>
-    <li>Controls and basic operation</li>
+    <li>Controls and basic operation <span class="new">NEW</span></li>
     <li>Selecting models</li>
     <li>Hidden parameters (click) <span class="new">NEW</span></li>
     <li>Pitch ranges</li>
-    <li>The options menu</li>
+    <li>The options menu <span class="new">NEW</span></li>
     <li>TWIST – the fourth sound parameter</li>
     <li>The step sequencer</li>
-    <li>The 32 models in detail <span class="new">NEW</span></li>
+    <li>The 32 models in detail</li>
     <li>Patch ideas</li>
     <li>Quick reference</li>
   </ol>
@@ -104,7 +105,7 @@
   <li>Connect the audio output of your computer or audio interface to the <b>MODEL</b> CV input of Plaits.</li>
   <li>Set the <b>FREQUENCY</b> knob to 12 o'clock. During the update it acts as the input gain.</li>
   <li>Power up the rack while holding the <b>left</b> button. Plaits starts in update mode.</li>
-  <li>Play <span class="k">padbangers-plaits-1.2.wav</span>: no effects, no equalizer, system sounds off.</li>
+  <li>Play <span class="k">padbangers-plaits-1.3.wav</span>: no effects, no equalizer, system sounds off.</li>
   <li><b>Set the level:</b> the upper 4 LEDs are the level meter (bottom to top: green, green, orange, red), the lower 4 LEDs show the progress. Set the volume so that <b>all green LEDs stay lit and the first orange LED flickers</b>. The red LED should stay off or light only rarely. If the signal is too quiet, turn up the volume on the computer or the FREQUENCY knob.
     <div class="box" style="margin-top:4pt"><span class="vu"><span style="background:#ff3b30;opacity:.25"></span><span style="background:#ff9500"></span><span class="g" style="background:#34c759"></span><span style="background:#34c759"></span></span> <b>Correct:</b> both greens lit, orange flickers, red stays off.</div></li>
   <li>When the file ends, Plaits restarts by itself.</li>
@@ -115,8 +116,8 @@
   <ul>
     <li><b>The calibration is kept.</b> The V/OCT calibration lives in its own memory area that the update does not touch.</li>
     <li><b>Coming from the original firmware</b>, all settings are reset once. The start model is Virtual Analog (green bank, LED 1).</li>
-    <li><b>Coming from Padbangers Plaits 1.0 or 1.1</b>, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards.</li>
-    <li><b>New in 1.2:</b> the models are numbered differently inside. If you were in the yellow bank before the update, Plaits therefore starts on the same LED of the <b>orange</b> bank. A left double-click moves on. If Speech (green 8) was selected, Toy plays there now.</li>
+    <li><b>Coming from Padbangers Plaits 1.0 to 1.2</b>, model, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards and the LPG is selected as the filter.</li>
+    <li><b>Coming from 1.0 or 1.1:</b> since 1.2 the models are numbered differently inside. If you were in the yellow bank before the update, Plaits therefore starts on the same LED of the <b>orange</b> bank. A left double-click moves on. If Speech (green 8) was selected, Toy plays there now.</li>
     <li>The firmware contains <b>no calibration procedure</b>. To recalibrate, install the original firmware 1.2 temporarily, calibrate there and switch back.</li>
     <li><b>Back to the original:</b> install <span class="k">plaits_1.2.wav</span> from the Mutable Instruments website in the same way.</li>
   </ul>
@@ -127,16 +128,16 @@
 <p>The controls are the same as on the original. Overview:</p>
 <table>
   <tr><th style="width:24%">Control</th><th>Function</th></tr>
-  <tr><td>Left button</td><td>Click: LPG colour and decay on/off (chapter 4). Double-click: <b>next bank</b>. Hold 1 s: sequencer mode on/off (chapter 8).</td></tr>
+  <tr><td>Left button</td><td>Click: LPG mode on/off, i.e. LPG colour or cutoff, resonance and decay (chapter 4). Double-click: <b>next bank</b>. Hold 1 s: sequencer mode on/off (chapter 8).</td></tr>
   <tr><td>Right button</td><td>Click: pitch range on/off (chapter 5). Double-click: <b>next model in the bank</b>. Hold 1 s: <b>attenuverter drift on/off</b>. Confirmation: when it turns on, a green pair of LEDs moves from the centre outwards, when it turns off a red pair moves from the outside to the centre (chapter 6, LED 5).</td></tr>
   <tr><td>Both buttons</td><td>Press both briefly: open the <b>options menu</b>, or save and close it (see chapter 6).</td></tr>
   <tr><td>8 LEDs</td><td>Show the position (1–8) and bank (colour) of the model. In the special modes they show values.</td></tr>
   <tr><td>FREQUENCY</td><td>Pitch. Its range depends on the selected pitch range.</td></tr>
   <tr><td>HARMONICS / TIMBRE / MORPH</td><td>The three sound parameters of the active model (see chapter 9).</td></tr>
-  <tr><td>Attenuverters (3 small knobs)</td><td>Amount of the CV at FM, TIMBRE and MORPH. For TIMBRE and MORPH optionally random movement when nothing is patched (chapter 6, LED 5). In LPG mode the TIMBRE and MORPH attenuverters set LPG colour and decay, in range mode the FM attenuverter selects the pitch range (chapters 4 and 5). In sequencer mode, with the right button held, they set density, length and speed (chapter 8).</td></tr>
-  <tr><td>MODEL input</td><td>Default: model selection by CV. Alternative: TWIST by CV (menu, LED 3).</td></tr>
+  <tr><td>Attenuverters (3 small knobs)</td><td>Amount of the CV at FM, TIMBRE and MORPH. For TIMBRE and MORPH optionally random movement when nothing is patched (chapter 6, LED 5). In LPG mode the TIMBRE and MORPH attenuverters set LPG colour (or cutoff) and decay, and with a filter the FM attenuverter sets the resonance. In range mode the FM attenuverter selects the pitch range (chapters 4 and 5). In sequencer mode, with the right button held, they set density, length and speed (chapter 8).</td></tr>
+  <tr><td>MODEL input</td><td>Default: model selection by CV. Alternative: TWIST or cutoff by CV (menu, LED 3).</td></tr>
   <tr><td>TRIG input</td><td>Fires the internal envelope and the low-pass gate (LPG). Alternative: gate mode (menu, LED 2). While the sequencer runs, TRIG is its clock input (chapter 8).</td></tr>
-  <tr><td>LEVEL input</td><td>Opens the LPG (volume and brightness); with TRIG it acts as accent/velocity. Alternative: LPG decay (menu, LED 4).</td></tr>
+  <tr><td>LEVEL input</td><td>Opens the LPG (volume and brightness); with TRIG it acts as accent/velocity. Alternative: LPG decay (menu, LED 4). With a filter (menu, LED 7) LEVEL moves the cutoff.</td></tr>
   <tr><td>V/OCT input</td><td>Pitch, 1 V per octave.</td></tr>
   <tr><td>FM, HARMONICS, TIMBRE, MORPH inputs</td><td>Modulation of the respective parameters.</td></tr>
   <tr><td>OUT</td><td>Main output.</td></tr>
@@ -154,6 +155,27 @@
   <li><b>Sequencer on:</b> the sequencer pings the LPG itself on every step, as if a cable were patched into TRIG.</li>
 </ul>
 
+<h3>Filters instead of the LPG <span class="new">NEW in 1.3</span></h3>
+<p>In the options menu (LED 7) you replace the LPG on the OUT output with one of five filters. The LPG's envelope stays: TRIG, gate mode, decay and the sequencer work as usual, only the sound of the filter changes.</p>
+<table>
+  <tr><th style="width:20%">Menu LED 7</th><th style="width:14%">Filter</th><th>Sound</th></tr>
+  <tr><td><span class="dot r"></span> Red</td><td>LPG</td><td>The original low-pass gate (default).</td></tr>
+  <tr><td><span class="dot g"></span> Green</td><td>Ladder</td><td>Low-pass with 24 dB per octave, round and full in the bass. At full resonance it whistles on its own (self-oscillation).</td></tr>
+  <tr><td><span class="dot y"></span> Orange</td><td>303</td><td>Low-pass in the style of the TB-303: squelchy, squeaky resonance. Does not self-oscillate.</td></tr>
+  <tr><td><span class="dot r blink"></span> Red blinking</td><td>High-pass</td><td>12 dB per octave, removes the bass. With resonance it emphasizes the cutoff frequency.</td></tr>
+  <tr><td><span class="dot g blink"></span> Green blinking</td><td>LP↔HP</td><td>One knob like a DJ filter: low-pass to the left, open in the middle, high-pass to the right.</td></tr>
+  <tr><td><span class="dot y blink"></span> Orange blinking</td><td>Comb</td><td>Comb filter: metallic, pitched resonances from about 95 Hz to 6 kHz. Here the resonance is the feedback. Turned far up, the comb rings on like a struck string.</td></tr>
+</table>
+<ul>
+  <li><b>Setting it up:</b> click left (LPG mode, chapter 4). The TIMBRE attenuverter sets the cutoff, the FM attenuverter the resonance, the MORPH attenuverter the decay.</li>
+  <li><b>Nothing in TRIG and LEVEL:</b> the filter runs continuously at the set cutoff. You turn it like a normal filter.</li>
+  <li><b>TRIG patched</b> (or sequencer on): every trigger opens the filter up to the set cutoff. As the note decays it closes by up to 4½ octaves along with the volume. The high-pass gets thinner instead, and the comb keeps its pitch.</li>
+  <li><b>LEVEL patched:</b> the voltage moves the cutoff, while the trigger handles the volume. This applies as long as menu LED 4 is set to level. With LPG decay, LEVEL keeps controlling the decay.</li>
+  <li><b>MODEL input:</b> with menu LED 3 on orange, the CV there moves the cutoff as well.</li>
+  <li>The filter only acts on <b>OUT</b>. AUX still goes through the LPG, and the sub-oscillator bypasses it as before.</li>
+  <li>Models with their own envelope (Inharmonic String, Modal Resonator, the drums) go through the filter, but without its envelope: the cutoff stays fixed there.</li>
+</ul>
+
 <!-- ============ 3 SELECTING MODELS ============ -->
 <h2>3. Selecting models</h2>
 <p>The 32 models sit in four banks of eight. The <b>LED colour</b> shows the bank, the <b>LED position</b> (1–8) the model within the bank.</p>
@@ -162,7 +184,7 @@
   <tr><td><span class="bank y">Yellow</span></td><td>The models added with firmware 1.1/1.2: VA + VCF, Phase Distortion, 3× 6-op FM, Wave Terrain, String Machine, Chiptune</td></tr>
   <tr><td><span class="bank g">Green</span></td><td>Pitched models: Virtual Analog, Waveshaping, 2-op FM, Granular Formant, Harmonic, Wavetable, Chords, Toy</td></tr>
   <tr><td><span class="bank r">Red</span></td><td>Noise and percussion: Swarm, Filtered Noise, Particle Noise, Inharmonic String, Modal Resonator, Bass Drum, Snare, Hi-Hat</td></tr>
-  <tr><td><span class="bank or">Orange</span></td><td><span class="new">NEW in 1.2</span> Basic waveforms and wavetables: Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic, Wavetable Scale Stack, Wavetable Diatonic Chord, Rulefield</td></tr>
+  <tr><td><span class="bank or">Orange</span></td><td>Basic waveforms and wavetables: Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic, Wavetable Scale Stack, Wavetable Diatonic Chord, Rulefield</td></tr>
 </table>
 <ul>
   <li><b>Left button (double-click):</b> changes the bank in the order orange → green → red → yellow → orange …. You land on the model that was last active in that bank.</li>
@@ -175,14 +197,15 @@
 <div class="box tip"><b>Tip:</b> set up "your" favourite model in each bank. A left double-click then jumps straight between these four models.</div>
 
 <!-- ============ 4 HIDDEN PARAMETERS ============ -->
-<h2>4. Hidden parameters (click) <span class="new">NEW in 1.2</span></h2>
+<h2>4. Hidden parameters (click)</h2>
 <p>A <b>click</b> on a button turns on an edit mode. It acts after about 0.3 s, which is how long Plaits waits for a possible second click (double-click = bank/model). A press only counts as a click if it is shorter than 0.4 s. In it some knobs have a second function and the LEDs show the values continuously. You do not need to hold the button. <b>Another press</b> on either button leaves the mode and saves.</p>
 <p>You set the values with the <b>small attenuverters</b>. The four big knobs FREQUENCY, HARMONICS, TIMBRE and MORPH stay fully playable, so you can keep shaping the sound while you set the decay or the pitch range.</p>
 <p>An attenuverter only changes the hidden parameter once you move it a little; after that the value follows the attenuverter. While the mode is active, its modulation amount holds. When you leave the mode it does not jump to the new position: as soon as you turn the attenuverter again, it gently catches up.</p>
 <table>
   <tr><th style="width:30%">Gesture</th><th>Effect</th><th style="width:26%">Display</th></tr>
-  <tr><td>Click left, then <b>TIMBRE attenuverter</b></td><td><b>LPG colour:</b> from filtered (VCFA, gets darker as it decays) to a pure VCA (only quieter, same brightness).</td><td>LEDs 1–4 yellow as a bar</td></tr>
+  <tr><td>Click left, then <b>TIMBRE attenuverter</b></td><td><b>LPG colour:</b> from filtered (VCFA, gets darker as it decays) to a pure VCA (only quieter, same brightness).<br><span class="new">NEW in 1.3</span> With a filter (menu LED 7): <b>cutoff</b>. For the LP↔HP filter the middle is open.</td><td>LEDs 1–4 yellow as a bar, <b>green</b> with a filter</td></tr>
   <tr><td>Click left, then <b>MORPH attenuverter</b></td><td><b>Decay:</b> decay time of the LPG and the internal envelope, from short and percussive to long.</td><td>LEDs 5–8 yellow as a bar</td></tr>
+  <tr><td>Click left, then <b>FM attenuverter</b> <span class="small">(filters only)</span></td><td><span class="new">NEW in 1.3</span> <b>Resonance</b>, the feedback for the comb. With the LPG the FM attenuverter has no function here.</td><td>LEDs 1–4 <b>red</b> as a bar while you turn and for 1 s after</td></tr>
   <tr><td>Click right, then <b>FM attenuverter</b></td><td><b>Pitch range</b> (octave mode etc., see chapter 5).</td><td>Pattern per range</td></tr>
 </table>
 
@@ -200,7 +223,7 @@
 <div class="box tip"><b>Tuning in two steps:</b> first pick range 11 (fine tuning) and tune Plaits exactly with FREQUENCY, for example to C with a tuner. Then switch to range 10 (octave mode). FREQUENCY now only switches clean octaves and the tuning is kept, even across power cycles.</div>
 
 <!-- ============ 6 OPTIONS MENU ============ -->
-<h2 class="pb">6. The options menu</h2>
+<h2>6. The options menu</h2>
 <h3>Operation</h3>
 <ol>
   <li><b>Open:</b> press both buttons briefly at the same time and release. All 8 LEDs become menu items.</li>
@@ -208,18 +231,18 @@
   <li><b>Change the value:</b> the right button steps the value of the selected item.</li>
   <li><b>Save and close:</b> press both buttons at the same time. The settings are kept after power-off.</li>
 </ol>
-<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> orange = drift, <span class="dot g"></span> green = step. The sub-oscillator shows the octave as a colour (<span class="dot g"></span> green = −1 octave, <span class="dot y"></span> orange = −2 octaves): steady = square, gently pulsing = sine. Throughout the menu, red only ever means "off". No menu LED blinks or goes fully dark.</p>
+<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> orange = drift, <span class="dot g"></span> green = step. The sub-oscillator shows the octave as a colour (<span class="dot g"></span> green = −1 octave, <span class="dot y"></span> orange = −2 octaves): steady = square, gently pulsing = sine. Throughout the menu, red stands for the original setting. Items with more than three values (LED 7) show the colours steady first and then blinking.</p>
 
 <h3>The menu items</h3>
 <table>
   <tr><th style="width:9%">LED</th><th style="width:20%">Setting</th><th style="width:30%">Values</th><th>What it does</th></tr>
   <tr><td><b>1</b></td><td>AUX output</td><td><span class="dot r"></span> Normal (off)<br><span class="dot g"></span> Sub-oscillator (on)</td><td><b>Normal:</b> AUX carries the model's own variant (see chapter 9).<br><b>Sub-oscillator:</b> AUX carries a simple wave that follows the pitch of Plaits. Set shape and octave under LED 6. That LED only lights while the sub-oscillator is active.</td></tr>
   <tr><td><b>2</b></td><td>TRIG input</td><td><span class="dot r"></span> Trigger (off)<br><span class="dot g"></span> Gate (on)</td><td><b>Trigger:</b> as on the original. The rising edge fires and the sound decays with the decay time, however long the signal stays high.<br><b>Gate:</b> the sound stays open as long as the gate is high and decays with the decay time after release. Plaits then behaves like a voice with sustain. Only works with a cable in TRIG.</td></tr>
-  <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST (on)</td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.</td></tr>
-  <tr><td><b>4</b></td><td>LEVEL input</td><td><span class="dot r"></span> Level (off)<br><span class="dot g"></span> LPG decay (on)</td><td><b>Level:</b> as on the original (LPG opening or accent).<br><b>LPG decay:</b> the CV at LEVEL is added to the set decay time, so you can modulate the decay per note, for example with a random voltage or velocity. Only works with a cable in TRIG. LEVEL then no longer controls the volume.</td></tr>
+  <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST<br><span class="dot y"></span> Cutoff <span class="new">NEW</span></td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.<br><b>Cutoff:</b> the CV moves the cutoff of the filter (LED 7), or the colour of the LPG. Model selection by CV and TWIST are off.</td></tr>
+  <tr><td><b>4</b></td><td>LEVEL input</td><td><span class="dot r"></span> Level (off)<br><span class="dot g"></span> LPG decay (on)</td><td><b>Level:</b> as on the original (LPG opening or accent). With a filter (LED 7), LEVEL moves the cutoff instead.<br><b>LPG decay:</b> the CV at LEVEL is added to the set decay time, so you can modulate the decay per note, for example with a random voltage or velocity. Only works with a cable in TRIG. LEVEL then no longer controls the volume.</td></tr>
   <tr><td><b>5</b></td><td>Unpatched attenuverters<br><span class="small">(TIMBRE and MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift (orange)<br><span class="dot g"></span> Step</td><td>Applies only to the TIMBRE and MORPH attenuverters, and only while <b>nothing is patched</b> into the matching CV input.<br><b>Original:</b> as in Plaits 1.2. With TRIG patched, the attenuverter sets how much the internal envelope modulates the parameter.<br><b>Drift:</b> the parameter wanders slowly and constantly around the knob position.<br><b>Step:</b> on every trigger at TRIG the parameter jumps to a new random value and holds it until the next trigger.<br>The attenuverter sets the amount: <b>centre = no movement</b>. The further from the centre, the wider the range, and for Drift also the faster. <b>To the left</b> the values mostly stay close to the knob position with occasional outliers. <b>To the right</b> they spread over the whole range.<br><b>Shortcut:</b> outside the menu, <b>holding right for 1 s</b> turns Drift on and off again. Turning it off brings back the previous setting (Original or Step).</td></tr>
   <tr><td><b>6</b></td><td>Sub-oscillator<br><span class="small">(only visible when LED 1 = sub)</span></td><td><span class="dot g"></span> Square, −1 octave (default)<br><span class="dot y"></span> Square, −2 octaves<br><span class="dot g blink"></span> Sine, −1 octave<br><span class="dot y blink"></span> Sine, −2 octaves<br><span class="small">(striped = gently pulsing)</span></td><td>Waveform and octave of the sub-oscillator.<br><b>Important:</b> the sub-oscillator does <b>not</b> run through the LPG. It always sounds, even when OUT decays after a trigger. For percussive sub basses, send AUX through an external VCA or mix it with OUT before a VCA.</td></tr>
-  <tr><td><b>7</b></td><td>–</td><td>(dark)</td><td>Not used in this version.</td></tr>
+  <tr><td><b>7</b></td><td>Filter <span class="new">NEW</span></td><td><span class="dot r"></span> LPG (default)<br><span class="dot g"></span> Ladder<br><span class="dot y"></span> 303<br><span class="dot r blink"></span> High-pass<br><span class="dot g blink"></span> LP↔HP<br><span class="dot y blink"></span> Comb<br><span class="small">(striped = blinking)</span></td><td>What works on the OUT output instead of the LPG. Chapter 2 ("Filters instead of the LPG") describes the filters and how to use them.</td></tr>
   <tr><td><b>8</b></td><td>–</td><td>(dark)</td><td>Not used in this version.</td></tr>
 </table>
 <div class="box"><b>Note:</b> the menu remembers which item you edited last and opens there next time.</div>
@@ -503,7 +526,7 @@
 <tr><td>OUT / AUX</td><td>OUT: full chord · AUX: root note or alternative voice group.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 8 · Toy <span class="new">NEW in 1.2</span></h4><div class="desc">Lo-fi from Braids: a bit-mangled phase ramp read through a sample &amp; hold that runs free or follows the pitch.</div>
+<div class="model"><h4>Green 8 · Toy</h4><div class="desc">Lo-fi from Braids: a bit-mangled phase ramp read through a sample &amp; hold that runs free or follows the pitch.</div>
 <table>
 <tr><td>HARMONICS</td><td>Bit mangling: from a clean tone to shattered noise.</td></tr>
 <tr><td>TIMBRE</td><td>Sample &amp; hold rate: from a coarse stutter to smooth.</td></tr>
@@ -595,7 +618,7 @@
 <tr><td>OUT / AUX</td><td>OUT: analog-modelled hi-hat · AUX: synthetic variant.</td></tr>
 </table></div>
 
-<h3><span class="bank or">Orange bank</span> &nbsp;Basic waveforms and wavetables <span class="new">NEW in 1.2</span></h3>
+<h3><span class="bank or">Orange bank</span> &nbsp;Basic waveforms and wavetables</h3>
 <p>The orange bank stands in for a simple analog oscillator: LEDs 1–4 are basic-waveform oscillators from Braids, LEDs 5–8 wavetable models. Wave Paraphonic, Wavetable Scale Stack and Wavetable Diatonic Chord come from Braids or from Tom Burns' Braids Renaissance firmware, Rulefield by Lyle Mills (Rubato Lab) from the Palette collection.</p>
 
 <div class="model"><h4>Orange 1 · Morph</h4><div class="desc">The Braids morph oscillator: one knob walks from triangle through saw to square and on to a narrow pulse, followed by a low-pass that tracks the pitch and a fuzz.</div>
@@ -752,12 +775,27 @@
   <li>A random voltage or a second sequencer track into <b>MODEL</b>. The sequencer samples MODEL again on every step, so every note jumps to a different model.</li>
 </ol>
 
-<h3>10.11 Basic waveforms instead of an analog VCO <span class="new">NEW in 1.2</span></h3>
+<h3>10.11 Basic waveforms instead of an analog VCO</h3>
 <ol>
   <li>Double-click left until you reach the <b>orange bank</b>. With nothing at TRIG and LEVEL the tone plays continuously, like a VCO.</li>
   <li><b>Orange 2 Saw Square:</b> HARMONICS crossfades from saw to square, TIMBRE sets the pulse width. <b>Orange 1 Morph</b> walks with TIMBRE from triangle through saw to a narrow pulse.</li>
   <li><b>Orange 4 Sub Osc:</b> OUT carries main oscillator and sub, AUX the sub alone. Mix OUT and AUX separately, like the oscillator and sub of a monosynth.</li>
   <li>For envelopes, run OUT through an external VCA or use the built-in LPG via TRIG.</li>
+</ol>
+
+<h3>10.12 Acid bass with the 303 filter <span class="new">NEW in 1.3</span></h3>
+<ol>
+  <li>Menu LED 7 to <span class="dot y"></span> orange (303), with a model rich in harmonics such as orange 3 CSaw.</li>
+  <li>Triggers into TRIG, or turn the sequencer on (hold left for 1 s).</li>
+  <li>Click left: TIMBRE attenuverter = cutoff rather low, FM attenuverter = resonance far up, MORPH attenuverter = decay short. One more press saves.</li>
+  <li>An envelope or LFO into <b>LEVEL</b>: it moves the cutoff while the triggers keep playing. This way you sweep the filter like the cutoff knob on the original.</li>
+</ol>
+
+<h3>10.13 Pitched resonances with the comb <span class="new">NEW in 1.3</span></h3>
+<ol>
+  <li>Menu LED 7 to <span class="dot y blink"></span> blinking orange (comb). Pick a noisy model, for example red 2 Filtered Noise or red 3 Particle Noise.</li>
+  <li>Click left: FM attenuverter = resonance far up. The TIMBRE attenuverter tunes the comb, from low and droning to high and metallic.</li>
+  <li>Short triggers into TRIG: every hit excites the comb, and it rings out like a plucked string.</li>
 </ol>
 
 <!-- ============ 11 QUICK REFERENCE ============ -->
@@ -768,7 +806,7 @@
   <tr><td>Left double-click</td><td>Next bank (orange → green → red → yellow), with bank memory</td></tr>
   <tr><td>Right double-click</td><td>Next model in the bank</td></tr>
   <tr><td>Hold right 1 s</td><td>Attenuverter drift on/off (green from the centre outwards = on, red from the outside to the centre = off)</td></tr>
-  <tr><td>Left click</td><td>LPG mode on/off: TIMBRE attenuverter = LPG colour (VCFA ↔ VCA), MORPH attenuverter = decay</td></tr>
+  <tr><td>Left click</td><td>LPG mode on/off: TIMBRE attenuverter = LPG colour (VCFA ↔ VCA) or cutoff, MORPH attenuverter = decay, FM attenuverter = resonance (filters only)</td></tr>
   <tr><td>Right click</td><td>Pitch-range mode on/off: FM attenuverter = range (12 steps)</td></tr>
   <tr><td>In LPG or range mode: either button</td><td>Leave the mode and save</td></tr>
   <tr><td>Hold left 1 s</td><td>Sequencer mode on/off (LEDs dark, sequencer running)</td></tr>
@@ -786,11 +824,12 @@
   <tr><th style="width:8%">LED</th><th style="width:22%">Setting</th><th>Value 1</th><th>Value 2</th><th>Value 3</th></tr>
   <tr><td>1</td><td>AUX output</td><td><span class="dot r"></span> Normal</td><td><span class="dot g"></span> Sub-oscillator</td><td>–</td></tr>
   <tr><td>2</td><td>TRIG</td><td><span class="dot r"></span> Trigger</td><td><span class="dot g"></span> Gate</td><td>–</td></tr>
-  <tr><td>3</td><td>MODEL CV</td><td><span class="dot r"></span> Model select</td><td><span class="dot g"></span> TWIST</td><td>–</td></tr>
+  <tr><td>3</td><td>MODEL CV</td><td><span class="dot r"></span> Model select</td><td><span class="dot g"></span> TWIST</td><td><span class="dot y"></span> Cutoff</td></tr>
   <tr><td>4</td><td>LEVEL CV</td><td><span class="dot r"></span> Level</td><td><span class="dot g"></span> LPG decay</td><td>–</td></tr>
   <tr><td>5</td><td>Attenuverters (unpatched)</td><td><span class="dot r"></span> Original</td><td><span class="dot y"></span> Drift</td><td><span class="dot g"></span> Step</td></tr>
   <tr><td>6</td><td>Sub-oscillator</td><td><span class="dot g"></span> Square −1 oct.<br><i>pulsing: sine −1</i></td><td><span class="dot y"></span> Square −2 oct.<br><i>pulsing: sine −2</i></td><td>–</td></tr>
-  <tr><td>7–8</td><td colspan="4">not used (dark)</td></tr>
+  <tr><td>7</td><td>Filter</td><td><span class="dot r"></span> LPG<br><i>blinking: high-pass</i></td><td><span class="dot g"></span> Ladder<br><i>blinking: LP↔HP</i></td><td><span class="dot y"></span> 303<br><i>blinking: comb</i></td></tr>
+  <tr><td>8</td><td colspan="4">not used (dark)</td></tr>
 </table>
 
 <h3>Model overview</h3>
