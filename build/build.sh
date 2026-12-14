@@ -7,7 +7,7 @@
 #                  RECIPE=recipe-alt_sounds.json NAME=padbangers-plaits-alt_sounds build/build.sh   (Modell-Satz alt_sounds)
 set -euo pipefail
 
-VERSION="1.3"   # 1.1: Step-Sequencer · 1.2: Orange-Bank (Grundformen/Wavetables), Toy statt Speech, LPG/Oktav über Abschwächer · 1.3: Filter statt LPG (Menü LED 7)
+VERSION="1.4"   # 1.1: Step-Sequencer · 1.2: Orange-Bank (Grundformen/Wavetables), Toy statt Speech, LPG/Oktav über Abschwächer · 1.3: Filter statt LPG (Menü LED 7) · 1.4: Quantizer/Skalen (Menü LED 8)
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 RECIPE="$PROJECT/build/${RECIPE:-recipe.json}"
@@ -34,10 +34,10 @@ git -C "$PALETTE" submodule update --init -q stmlib stm_audio_bootloader
 # Alle Padbangers-Änderungen (UI, Sequencer, Speicher) in einem Patch.
 # Neue Dateien des Patches übersteht checkout -f; vorher entfernen.
 git -C "$PALETTE" reset -q
-rm -f "$PALETTE/plaits/step_sequencer.h" "$PALETTE/plaits/step_sequencer.cc" "$PALETTE/plaits/dsp/fx/output_filter.h"
+rm -f "$PALETTE/plaits/step_sequencer.h" "$PALETTE/plaits/step_sequencer.cc" "$PALETTE/plaits/dsp/fx/output_filter.h" "$PALETTE/plaits/scale_quantizer.h"
 git -C "$PALETTE" apply "$PROJECT/patches/palette-padbangers.patch"
 # Neue Dateien vormerken, damit `git diff` (Patch neu erzeugen) sie enthält.
-git -C "$PALETTE" add -N plaits/step_sequencer.h plaits/step_sequencer.cc plaits/dsp/fx/output_filter.h
+git -C "$PALETTE" add -N plaits/step_sequencer.h plaits/step_sequencer.cc plaits/dsp/fx/output_filter.h plaits/scale_quantizer.h
 # resources.cc liegt fertig im Repo; neuer Zeitstempel verhindert, dass make
 # es mit Python 2 + scipy neu erzeugen will.
 touch "$PALETTE/plaits/resources.cc" "$PALETTE/plaits/resources.h"

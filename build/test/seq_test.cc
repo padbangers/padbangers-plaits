@@ -85,6 +85,62 @@ int main() {
     CHECK(ok, "note out of range");
   }
 
+  // Scale off: exactly the notes of the original Hungarian minor sequencer.
+  {
+    static const int kRef[16] = { -10, -10, -12, -10, -12, -10, -6, -9,
+                                  -12, -10, -9, -5, -5, -5, 7, 11 };
+    s.Init(1234);
+    int n = 0;
+    for (int b = 0; b < 16 * 500 && n < 16; ++b) {
+      if (s.Process(0, false, 16, 16, 4)) {
+        CHECK(s.note() == kRef[n], "step %d: %d, expected %d", n, (int)s.note(), kRef[n]);
+        ++n;
+      }
+    }
+    CHECK(n == 16, "only %d steps", n);
+  }
+
+  // Other scales: every note in the scale, pentatonic spans -17..15.
+  {
+    static const int kScales[3] = { SCALE_LYDIAN, SCALE_MINOR_PENTATONIC, SCALE_PHRYGIAN };
+    for (int k = 0; k < 3; ++k) {
+      const int sc = kScales[k];
+      bool ok = true;
+      for (int seed = 0; seed < 500; ++seed) {
+        s.Init(seed);
+        s.set_scale(sc);
+        for (int b = 0; b < 16 * 500; ++b) {
+          if (!s.Process(0, false, 16, 16, 4)) continue;
+          const int note = (int)s.note();
+          const int pc = (note % 12 + 12) % 12;
+          bool in = false;
+          for (int i = 0; i < kScaleSize[sc]; ++i) in = in || kScaleNotes[sc][i] == pc;
+          if (!in || note < -17 || note > 15) ok = false;
+        }
+      }
+      CHECK(ok, "scale %d: note outside scale or range", sc);
+    }
+  }
+
+  // Changing the scale while running: the next step uses the new one.
+  {
+    s.Init(77);
+    s.set_scale(SCALE_MINOR);
+    int played = 0;
+    bool ok = true;
+    for (int b = 0; b < 32 * 500; ++b) {
+      if (!s.Process(0, false, 16, 16, 4)) continue;
+      if (++played == 4) s.set_scale(SCALE_PHRYGIAN);
+      if (played > 4) {
+        const int pc = ((int)s.note() % 12 + 12) % 12;
+        bool in = false;
+        for (int i = 0; i < 7; ++i) in = in || kScaleNotes[SCALE_PHRYGIAN][i] == pc;
+        if (!in) ok = false;
+      }
+    }
+    CHECK(ok && played > 8, "scale change not applied");
+  }
+
   // External clock, 1/16: one step per pulse; first pulse plays at once.
   s.Init(3);
   Run(&s, 10, true, 0, 16, 16, 4);       // patched, no pulse yet: waits

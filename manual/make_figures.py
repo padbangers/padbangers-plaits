@@ -18,7 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 PALETTE = os.path.expanduser(
-    os.environ.get('PLAITS_WORK', '~/Library/Caches/plaits-build') + '/palette')
+    os.environ.get('PLAITS_WORK', '~/Builds/plaits') + '/palette')
 SOURCES = {'de': os.path.join(HERE, 'manual.html'),
            'en': os.path.join(HERE, 'manual-en.html')}
 
@@ -40,7 +40,7 @@ T = {
     gate='Gate', pitch='Tonhöhe', accent='Akzent',
     voct='V/OCT', voct_sub='+ FREQUENCY = Grundton', model='Plaits-Modell',
     model_sub='jedes der 32 Modelle', lpg='LPG', out='OUT / AUX',
-    knobs='Abschwächer + RECHTS halten', dens='Dichte', len='Länge', spd='Tempo',
+    knobs='Abschwächer im Sequencer-Modus', dens='Dichte', len='Länge', spd='Tempo',
     step='Step', from_d='ab Dichte', root='Grundton', oct_lo='−1 Oktave',
     oct_hi='+1 Oktave', acc_legend='Akzent', note_legend='Note',
     offbeat='Dub-Offbeat (3. Sechzehntel)', beat='Schlag',
@@ -48,12 +48,12 @@ T = {
     length='Länge', loop='Wiederholung', clockrow='Clock-Pulse (16tel)',
     stop_gap='kein Puls für 4 Perioden', back='zurück auf Step 1',
     first='nächster Puls = Step 1', hiccup='kurzer Aussetzer: läuft weiter',
-    menu='Sequencer spielen', on='LINKS Klick oder 1 s halten: verlassen (stoppt)', off='RECHTS 0,5 s halten (nicht drehen): nächstes Modell',
-    left_btn='LINKS', left_hold='1 s halten: Sequencer-Modus an', right_hold='halten + Abschwächer drehen', pat='RECHTS Klick: neues Pattern',
+    menu='Sequencer spielen', on='Draußen LINKS 1 s: zurück in den Sequencer-Modus', off='LINKS Klick: Modus verlassen, Sequencer läuft weiter',
+    left_btn='LINKS', left_hold='1 s halten: Sequencer an / aus', right_hold='1 s halten: Quantizer an / aus', pat='RECHTS Klick: neues Pattern',
     right_btn='RECHTS', right_short='kurz: Sequencer an/aus',
     right_long='1 s halten: neues Pattern', disp='Anzeige nach dem Drehen (1,5 s)',
     d_ex='Dichte 8', l_ex='Länge 16', s_ex='Tempo 1/16', t_ex='Tempo 1/16T',
-    triplet='rot = Triole', semis='Halbtöne', names=['C', 'D', 'E♭', 'F♯', 'G', 'A♭', 'H'],
+    triplet='Tempo-Balken blinkt bei Triolen', semis='Halbtöne', names=['C', 'D', 'E♭', 'F♯', 'G', 'A♭', 'H'],
     degrees=['1', '2', '♭3', '♯4', '5', '♭6', '7'],
     knob_tim='TIMBRE', knob_fm='FM', knob_mor='MORPH', led='LED',
     tempo_steps='Steps pro Takt', pulses='Clock-Pulse',
@@ -64,7 +64,7 @@ T = {
     gate='Gate', pitch='Pitch', accent='Accent',
     voct='V/OCT', voct_sub='+ FREQUENCY = root', model='Plaits model',
     model_sub='any of the 32 models', lpg='LPG', out='OUT / AUX',
-    knobs='attenuverters + hold RIGHT', dens='Density', len='Length', spd='Speed',
+    knobs='attenuverters in sequencer mode', dens='Density', len='Length', spd='Speed',
     step='Step', from_d='from density', root='root', oct_lo='−1 octave',
     oct_hi='+1 octave', acc_legend='accent', note_legend='note',
     offbeat='dub off-beat (3rd sixteenth)', beat='beat',
@@ -72,12 +72,12 @@ T = {
     length='Length', loop='repeat', clockrow='clock pulses (16ths)',
     stop_gap='no pulse for 4 periods', back='back to step 1',
     first='next pulse = step 1', hiccup='short dropout: keeps going',
-    menu='Playing the sequencer', on='LEFT click or hold 1 s: leave (stops)', off='RIGHT hold 0.5 s (no turning): next model',
-    left_btn='LEFT', left_hold='hold 1 s: sequencer mode on', right_hold='hold + turn attenuverters', pat='RIGHT click: new pattern',
+    menu='Playing the sequencer', on='Outside, LEFT 1 s: back into sequencer mode', off='LEFT click: leave the mode, the sequencer keeps running',
+    left_btn='LEFT', left_hold='hold 1 s: sequencer on / off', right_hold='hold 1 s: quantizer on / off', pat='RIGHT click: new pattern',
     right_btn='RIGHT', right_short='short: sequencer on/off',
     right_long='hold 1 s: new pattern', disp='Display after a turn (1.5 s)',
     d_ex='density 8', l_ex='length 16', s_ex='speed 1/16', t_ex='speed 1/16T',
-    triplet='red = triplet', semis='semitones', names=['C', 'D', 'E♭', 'F♯', 'G', 'A♭', 'B'],
+    triplet='speed bar blinks for triplets', semis='semitones', names=['C', 'D', 'E♭', 'F♯', 'G', 'A♭', 'B'],
     degrees=['1', '2', '♭3', '♯4', '5', '♭6', '7'],
     knob_tim='TIMBRE', knob_fm='FM', knob_mor='MORPH', led='LED',
     tempo_steps='steps per bar', pulses='clock pulses',
@@ -378,8 +378,8 @@ def fig_menu(t):
     ex = [
         (t['d_ex'], [LED_G] * 4 + [LED_OFF] * 4),
         (t['l_ex'], [LED_Y] * 8),
-        (t['s_ex'], [LED_OFF] * 4 + [LED_Y] + [LED_OFF] * 3),
-        (t['t_ex'], [LED_OFF] * 5 + [LED_R] + [LED_OFF] * 2),
+        (t['s_ex'], [LED_R] * 5 + [LED_OFF] * 3),
+        (t['t_ex'], [LED_R] * 6 + [LED_OFF] * 2),
     ]
     for k, (lab, colors) in enumerate(ex):
         y = 70 + k * 50

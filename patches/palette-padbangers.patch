@@ -452,11 +452,127 @@ index aaa7f37..e4b4948 100755
  $(BUILD_DIR)settings.o \
  $(BUILD_DIR)parameter_randomizer.o \
  $(BUILD_DIR)user_data_receiver.o \
+diff --git a/plaits/scale_quantizer.h b/plaits/scale_quantizer.h
+new file mode 100644
+index 0000000..ec5223e
+--- /dev/null
++++ b/plaits/scale_quantizer.h
+@@ -0,0 +1,110 @@
++// Padbangers Plaits: scales shared by the V/OCT quantizer and the step
++// sequencer. Menu light 8 picks one; "off" leaves the pitch alone and keeps
++// the sequencer on its original Hungarian minor.
++
++#ifndef PLAITS_SCALE_QUANTIZER_H_
++#define PLAITS_SCALE_QUANTIZER_H_
++
++#include "stmlib/stmlib.h"
++
++namespace plaits {
++
++enum QuantizerScale {
++  SCALE_OFF,
++  SCALE_MINOR,
++  SCALE_HUNGARIAN_MINOR,
++  SCALE_MINOR_PENTATONIC,
++  SCALE_LYDIAN,
++  SCALE_PHRYGIAN,
++  SCALE_LAST
++};
++
++const int kScaleMaxNotes = 7;
++const float kQuantizerHysteresis = 0.1f;  // semitones
++
++// Semitones of each scale; the sequencer plays Hungarian minor when off.
++static const int8_t kScaleNotes[SCALE_LAST][kScaleMaxNotes] = {
++  { 0, 2, 3, 6, 7, 8, 11 },  // off (sequencer: Hungarian minor)
++  { 0, 2, 3, 5, 7, 8, 10 },  // minor
++  { 0, 2, 3, 6, 7, 8, 11 },  // Hungarian minor
++  { 0, 3, 5, 7, 10, 0, 0 },  // minor pentatonic
++  { 0, 2, 4, 6, 7, 9, 11 },  // Lydian
++  { 0, 1, 3, 5, 7, 8, 10 },  // Phrygian
++};
++static const uint8_t kScaleSize[SCALE_LAST] = { 7, 7, 7, 5, 7, 7 };
++
++// Floor division, also for negative numerators.
++inline int ScaleFloorDiv(int a, int b) {
++  return a >= 0 ? a / b : -((-a + b - 1) / b);
++}
++
++// Semitone of scale step n of the scale, counted from the root (step 0 = root,
++// negative steps below it).
++inline int ScaleStepToSemitone(int scale, int n) {
++  const int size = kScaleSize[scale];
++  const int octave = ScaleFloorDiv(n, size);
++  return kScaleNotes[scale][n - octave * size] + 12 * octave;
++}
++
++// Sequencer degree 0..13, 7 = the root (the panel pitch).
++inline int ScaleDegreeToSemitone(int scale, int degree) {
++  return ScaleStepToSemitone(scale, degree - 7);
++}
++
++// Snaps a pitch in semitones (0 = root) to the nearest note of the scale. A
++// pitch exactly between two notes takes the lower one. Once on a note, the
++// pitch has to pass the midpoint to a neighbour by kQuantizerHysteresis to move on, so
++// a noisy CV near a boundary does not flutter.
++class NoteQuantizer {
++ public:
++  NoteQuantizer() { }
++  ~NoteQuantizer() { }
++
++  void Init() {
++    has_step_ = false;
++    step_ = 0;
++  }
++
++  float Process(float note, int scale) {
++    if (scale <= SCALE_OFF || scale >= SCALE_LAST) {
++      has_step_ = false;
++      return note;
++    }
++    if (has_step_ && scale == scale_) {
++      const float here = ScaleStepToSemitone(scale, step_);
++      const float below = ScaleStepToSemitone(scale, step_ - 1);
++      const float above = ScaleStepToSemitone(scale, step_ + 1);
++      if (note >= 0.5f * (here + below) - kQuantizerHysteresis &&
++          note <= 0.5f * (here + above) + kQuantizerHysteresis) {
++        return here;
++      }
++    }
++    // Nearest step: start an octave below the note and walk up.
++    const int floor_note = static_cast<int>(note + 1000.0f) - 1000;
++    int n = (ScaleFloorDiv(floor_note, 12) - 1) * kScaleSize[scale];
++    while (ScaleStepToSemitone(scale, n + 1) <= note) {
++      ++n;
++    }
++    // n is now the highest step at or below the note.
++    const float lower = ScaleStepToSemitone(scale, n);
++    const float upper = ScaleStepToSemitone(scale, n + 1);
++    if (note - lower > upper - note) {
++      ++n;
++    }
++    has_step_ = true;
++    scale_ = scale;
++    step_ = n;
++    return ScaleStepToSemitone(scale, n);
++  }
++
++ private:
++  bool has_step_;
++  int scale_;
++  int step_;
++
++  DISALLOW_COPY_AND_ASSIGN(NoteQuantizer);
++};
++
++}  // namespace plaits
++
++#endif  // PLAITS_SCALE_QUANTIZER_H_
 diff --git a/plaits/settings.cc b/plaits/settings.cc
-index c4762cf..d363b5b 100644
+index c4762cf..ce9bbbd 100644
 --- a/plaits/settings.cc
 +++ b/plaits/settings.cc
-@@ -114,10 +114,9 @@ bool Settings::Init() {
+@@ -114,11 +114,12 @@ bool Settings::Init() {
    CONSTRAIN(attenuverter_mode, 0, 2);
    state_.engine = static_cast<uint8_t>(
        saved_engine | (attenuverter_mode << 5));
@@ -464,13 +580,17 @@ index c4762cf..d363b5b 100644
 -      state_.locked_frequency_pot_option,
 -      0,
 -      3 + PLAITS_BUILD_ENABLE_ONE_KNOB_ENVELOPE);
+-  CONSTRAIN(state_.trig_response_option, 0, 3);
 +  // Padbangers: locked_frequency_pot_option's byte holds the low byte of the
 +  // sequencer seed (the option itself is pinned in Ui::LoadState), so it is
 +  // not clamped here.
-   CONSTRAIN(state_.trig_response_option, 0, 3);
++  // Padbangers: bits 4-6 hold the last quantizer scale and bit 7 whether it is
++  // on (checked in Ui::LoadState); only bits 0-1 are the stock TRIG option.
++  state_.trig_response_option &= 0xf3;
    CONSTRAIN(
        state_.model_cv_option,
-@@ -126,8 +125,8 @@ bool Settings::Init() {
+       0,
+@@ -126,8 +127,8 @@ bool Settings::Init() {
    CONSTRAIN(state_.level_cv_option, 0, 2);
    CONSTRAIN(state_.aux_output_option, 0, 2);
    CONSTRAIN(state_.aux_subosc_option, 0, 5);
@@ -481,7 +601,7 @@ index c4762cf..d363b5b 100644
    CONSTRAIN(state_.locked_octave, 0, 8);
  
    if (apply_build_options) {
-@@ -194,6 +193,7 @@ void Settings::InitState() {
+@@ -194,6 +195,7 @@ void Settings::InitState() {
  
    state_.tuned_root_q8 = EncodeTunedRoot(kDefaultTunedRootNote);
    state_.tuned_root_valid = 0;
@@ -515,10 +635,10 @@ index ac04355..7f67a69 100644
    Settings() { }
 diff --git a/plaits/step_sequencer.cc b/plaits/step_sequencer.cc
 new file mode 100644
-index 0000000..697d881
+index 0000000..285b92f
 --- /dev/null
 +++ b/plaits/step_sequencer.cc
-@@ -0,0 +1,207 @@
+@@ -0,0 +1,204 @@
 +// Generative step sequencer for Padbangers Plaits.
 +//
 +// Pattern generation and clocking after DUB STAB PLAITS by Narti Live
@@ -541,9 +661,6 @@ index 0000000..697d881
 +static const uint8_t kDivide[kSeqNumSpeeds] =   { 8,  4,  2,  4,   1,   2,    1,   1 };
 +static const uint8_t kMultiply[kSeqNumSpeeds] = { 1,  1,  1,  3,   1,   3,    2,   3 };
 +
-+// Hungarian minor: 1 2 b3 #4 5 b6 7.
-+static const int8_t kScale[7] = { 0, 2, 3, 6, 7, 8, 11 };
-+
 +const int32_t kInternalStepBlocks = 500;  // a 16th at 120 BPM
 +const int32_t kMinTimeout = 2000;         // 0.5 s
 +const int32_t kMaxTimeout = 18000;        // 4.5 s
@@ -563,6 +680,7 @@ index 0000000..697d881
 +
 +void StepSequencer::Init(uint16_t seed) {
 +  step_ = -1;
++  scale_ = SCALE_OFF;
 +  note_ = 0.0f;
 +  accent_ = false;
 +  step_blocks_ = kInternalStepBlocks;
@@ -634,8 +752,7 @@ index 0000000..697d881
 +  if (rank_[step_] >= density) {
 +    return false;
 +  }
-+  const int n = degree_[step_];
-+  note_ = static_cast<float>(n < 7 ? kScale[n] - 12 : kScale[n - 7]);
++  note_ = static_cast<float>(ScaleDegreeToSemitone(scale_, degree_[step_]));
 +  accent_ = accents_ & (1 << step_);
 +  return true;
 +}
@@ -728,10 +845,10 @@ index 0000000..697d881
 +}  // namespace plaits
 diff --git a/plaits/step_sequencer.h b/plaits/step_sequencer.h
 new file mode 100644
-index 0000000..b7ec0f8
+index 0000000..2382f6f
 --- /dev/null
 +++ b/plaits/step_sequencer.h
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,98 @@
 +// Generative step sequencer for Padbangers Plaits.
 +//
 +// The pattern generation and clocking follow DUB STAB PLAITS by Narti Live
@@ -765,6 +882,7 @@ index 0000000..b7ec0f8
 +#define PLAITS_STEP_SEQUENCER_H_
 +
 +#include "stmlib/stmlib.h"
++#include "plaits/scale_quantizer.h"
 +
 +namespace plaits {
 +
@@ -787,8 +905,12 @@ index 0000000..b7ec0f8
 +  bool Process(
 +      float trigger, bool trigger_patched, int density, int length, int speed);
 +
-+  // Pitch of the step that last played, in semitones from the panel pitch:
-+  // Hungarian minor, one octave below to one octave above.
++  // Scale of the notes (QuantizerScale); off plays Hungarian minor. Takes
++  // effect on the next step.
++  inline void set_scale(int scale) { scale_ = scale; }
++
++  // Pitch of the step that last played, in semitones from the panel pitch,
++  // in the scale: degrees 0..13 around the root (degree 7).
 +  inline float note() const { return note_; }
 +  inline bool accent() const { return accent_; }
 +  // Length of the current step, for the gate.
@@ -802,6 +924,7 @@ index 0000000..b7ec0f8
 +  uint16_t accents_;             // one bit per step
 +
 +  int step_;
++  int scale_;
 +  float note_;
 +  bool accent_;
 +  int32_t step_blocks_;
@@ -825,7 +948,7 @@ index 0000000..b7ec0f8
 +
 +#endif  // PLAITS_STEP_SEQUENCER_H_
 diff --git a/plaits/ui.cc b/plaits/ui.cc
-index 00a1f76..72bb579 100644
+index 00a1f76..354f3c8 100644
 --- a/plaits/ui.cc
 +++ b/plaits/ui.cc
 @@ -35,6 +35,7 @@
@@ -848,13 +971,13 @@ index 00a1f76..72bb579 100644
 +// Custom build (Padbangers) button gestures, in ms. A click acts once no
 +// second click followed within kDoubleClickTime, so a double-click (next bank
 +// or model) never also opens the LPG/octave mode. Holding LEFT this long
-+// toggles sequencer mode.
++// switches the sequencer on, brings its view back, or (in the view) off.
 +static const int16_t kDoubleClickTime = 300;
 +static const int16_t kSequencerHoldTime = 1000;
-+// Holding RIGHT this long (outside sequencer mode) switches the attenuverter
-+// drift on or off; all lights then show the new state for kDriftShowTime.
-+static const int16_t kDriftHoldTime = 1000;
-+static const int16_t kDriftShowTime = 600;
++// Holding RIGHT this long switches the quantizer on or off (last scale).
++static const int16_t kQuantizerHoldTime = 1000;
++// Feedback flash: each phase lights every other LED for this long (ms).
++static const int16_t kFlashPhaseTime = 150;
 +// How long the LEDs show a sequencer value after its attenuverter moved.
 +static const int16_t kSequencerShowTime = 1500;
 +// LPG mode with a filter: after the resonance changes, LEDs 1-4 show it as a
@@ -889,11 +1012,19 @@ index 00a1f76..72bb579 100644
    OPTION_LIGHT_ATTENUVERTER_MODE,
 +  OPTION_LIGHT_SUBOSC,
 +  OPTION_LIGHT_FILTER,  // Padbangers: LED 7, the FREQUENCY-knob light before
-+  OPTION_LIGHT_HOLD_ON_TRIGGER,
++  OPTION_LIGHT_SCALE,
    OPTION_LIGHT_LAST
  };
  
-@@ -127,6 +157,46 @@ static int CycleOption(int value, int num_values, int delta) {
+@@ -112,7 +142,6 @@ static const uint8_t kNumLevelCVOptions = 3;
+ // and octave together - square/sine crossed with 0, -1 and -2 octaves.
+ static const uint8_t kNumAuxOutputOptions = 3;
+ static const uint8_t kNumSuboscOptions = 6;
+-static const uint8_t kNumHoldOnTriggerOptions = 2;
+ static const uint8_t kNumAttenuverterModes = ATTENUVERTER_MODE_LAST;
+ 
+ // Steps an option by delta, wrapping at either end. delta is +/-1; the Ro'Ved
+@@ -127,6 +156,46 @@ static int CycleOption(int value, int num_values, int delta) {
    return result;
  }
  
@@ -940,7 +1071,7 @@ index 00a1f76..72bb579 100644
  void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
    patch_ = patch;
    modulations_ = modulations;
-@@ -146,9 +216,30 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
+@@ -146,9 +215,32 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
  
    octave_quantizer_.Init(9, 0.01f, false);
    chord_table_quantizer_.Init(PLAITS_CHORD_TABLE_COUNT, 0.01f, false);
@@ -950,6 +1081,7 @@ index 00a1f76..72bb579 100644
  
    LoadState();
  
++  note_quantizer_.Init();
 +  sequencer_.Init(seq_seed_);
 +  seq_display_ = 1;
 +  seq_turning_ = 0;
@@ -963,27 +1095,29 @@ index 00a1f76..72bb579 100644
 +  }
 +  seq_gate_ = 0;
 +  trigger_jack_patched_ = false;
-+  drift_flash_ = 0;
-+  drift_return_ = ATTENUVERTER_MODE_STOCK;
++  flash_timer_ = 0;
++  flash_phases_ = 0;
++  flash_color_ = LED_COLOR_OFF;
 +  resonance_show_ = 0;
 +  resonance_shown_ = 0.0f;
 +
    // Bind pots to parameters.
    pots_[POTS_ADC_CHANNEL_FREQUENCY_POT].Init(
        &transposition_, NULL, 0.005f, 2.0f, -1.0f);
-@@ -231,6 +322,11 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
- // shape and octave only matter while the aux output IS a suboscillator; rather
- // than show a light that does nothing, the menu darkens it and walks past it.
- bool Ui::OptionInert(int index) const {
-+  // Custom build: the hold-on-trigger light is removed (holding LEFT for 1 s
-+  // switches the step sequencer).
-+  if (index == OPTION_LIGHT_HOLD_ON_TRIGGER) {
-+    return true;
+@@ -266,15 +358,63 @@ void Ui::LoadState() {
+   octave_ = static_cast<float>(state.octave) / 256.0f;
+   // alt firmware
+   patch_->locked_frequency_pot_option = state.locked_frequency_pot_option;
+-  patch_->trig_response_option = state.trig_response_option;
++  // Padbangers: bits 4-6 of the TRIG byte hold the quantizer scale.
++  patch_->trig_response_option = state.trig_response_option & 3;
++  // Bits 4-6: the last scale chosen, bit 7: quantizer on.
++  quantizer_last_ = (state.trig_response_option >> 4) & 7;
++  if (quantizer_last_ >= SCALE_LAST) {
++    quantizer_last_ = SCALE_OFF;
 +  }
-   if (index == OPTION_LIGHT_SUBOSC && !patch_->aux_is_subosc()) {
-     return true;
-   }
-@@ -271,10 +367,50 @@ void Ui::LoadState() {
++  quantizer_scale_ = (state.trig_response_option & 0x80) ? quantizer_last_ : 0;
+   patch_->model_cv_option = state.model_cv_option;
    patch_->level_cv_option = state.level_cv_option;
    patch_->aux_output_option = state.aux_output_option;
    patch_->aux_subosc_option = state.aux_subosc_option;
@@ -1015,7 +1149,8 @@ index 00a1f76..72bb579 100644
 +  // Custom build: the bytes of the two pinned options carry the sequencer.
 +  // Encoded so that all-zero bytes (fresh install) mean off, density 8,
 +  // length 16 and 1/16.
-+  seq_enabled_ = state.hold_on_trigger_option & 1;
++  // The sequencer always starts switched off; its settings are kept.
++  seq_enabled_ = 0;
 +  seq_values_[0] = ((state.chord_set_option & 15) ^ 7) + 1;
 +  seq_values_[1] = 16 - (state.chord_set_option >> 4);
 +  seq_values_[2] = ((state.hold_on_trigger_option >> 1) & 7) ^ 4;
@@ -1036,13 +1171,19 @@ index 00a1f76..72bb579 100644
        ? DecodeTunedRoot(state.tuned_root_q8)
        : kDefaultTunedRootNote;
  
-@@ -294,23 +430,29 @@ void Ui::SaveState() {
+@@ -294,23 +434,35 @@ void Ui::SaveState() {
    state->lpg_colour = static_cast<uint8_t>(patch_->lpg_colour * 256.0f);
    state->decay = static_cast<uint8_t>(patch_->decay * 256.0f);
    state->octave = static_cast<uint8_t>(octave_ * 256.0f);
 -  state->trig_response_option = patch_->trig_response_option;
 +  // The sequencer adds the velocity bit while it runs; it is not a setting.
-+  state->trig_response_option = patch_->trig_response_option & 1;
++  // Bits 4-6 carry the last scale chosen, bit 7 whether it is on.
++  if (quantizer_scale_ != SCALE_OFF) {
++    quantizer_last_ = quantizer_scale_;
++  }
++  state->trig_response_option = static_cast<uint8_t>(
++      (patch_->trig_response_option & 1) | (quantizer_last_ << 4) |
++      (quantizer_scale_ != SCALE_OFF ? 0x80 : 0));
    // The retired extra-fine-tune byte now extends the Starting Options profile
    // identity, keeping the new three-state attenuverter digit collision-free.
    state->options_profile_id_upper = static_cast<uint8_t>(
@@ -1071,45 +1212,39 @@ index 00a1f76..72bb579 100644
  
    for (int i = 0; i < 4; ++i) {
      state->bank_last_row[i] = bank_last_row_[i];
-@@ -475,6 +617,54 @@ void Ui::UpdateLEDs() {
+@@ -475,6 +627,48 @@ void Ui::UpdateLEDs() {
    }
  #endif  // PLAITS_BUILD_ENABLE_CALIBRATION
  
-+  // Custom build: right after RIGHT held switched the drift, a pair of lights
-+  // travels along the row. Drift on: green, from the middle out to both ends.
-+  // Drift off: red, from both ends in to the middle.
-+  if (drift_flash_ > 0 && mode_ == UI_MODE_NORMAL) {
-+    const bool on = patch_->attenuverter_mode == ATTENUVERTER_MODE_DRIFT;
-+    const int half = kNumLEDs / 2;
-+    int step = (kDriftShowTime - drift_flash_) * half / kDriftShowTime;
-+    if (step > half - 1) {
-+      step = half - 1;
-+    }
-+    const int distance = on ? step : half - 1 - step;  // 0 = the middle pair
++  // Custom build: feedback flash (quantizer on/off, new pattern): LEDs
++  // 1+3+5+7 and 2+4+6+8 take turns in one colour.
++  if (flash_phases_ > 0 && mode_ == UI_MODE_NORMAL) {
++    const int odd = flash_phases_ & 1;
 +    for (int i = 0; i < kNumLEDs; ++i) {
-+      const int d = i < half ? half - 1 - i : i - half;
-+      leds_.set(i, d == distance
-+          ? (on ? LED_COLOR_GREEN : LED_COLOR_RED)
-+          : LED_COLOR_OFF);
++      leds_.set(i, (i & 1) == odd ? flash_color_ : LED_COLOR_OFF);
 +    }
 +    leds_.Write();
-+    --drift_flash_;
++    if (--flash_timer_ <= 0) {
++      --flash_phases_;
++      flash_timer_ = kFlashPhaseTime;
++    }
 +    return;
 +  }
 +
-+  // Custom build: in sequencer mode the lights stay dark, except for a
-+  // moment after an attenuverter moved: then they show its value.
-+  if (seq_enabled_ && mode_ == UI_MODE_NORMAL) {
-+    // Density (green) and length (yellow) as a bar, two steps per light;
-+    // speed as one light, red for the triplet values.
++  // Custom build: in the sequencer view the lights stay dark, except for a
++  // moment after an attenuverter moved: then they show its value as a bar
++  // growing from the top. Density green and length yellow (two steps per
++  // light), speed red (one light per speed, blinking for the triplets).
++  if (seq_pots_locked_ && mode_ == UI_MODE_NORMAL) {
 +    const int v = seq_values_[seq_display_ - 1];
++    const bool triplet = seq_display_ == 3 && (v & 1) && v > 1;
 +    for (int i = 0; i < kNumLEDs; ++i) {
 +      LedColor color = LED_COLOR_OFF;
-+      if (seq_show_ <= 0) {
++      if (seq_show_ <= 0 || (triplet && (pwm_counter_ & 128))) {
 +        // dark
 +      } else if (seq_display_ == 3) {
-+        if (i == v) {
-+          color = (v & 1) && v > 1 ? LED_COLOR_RED : LED_COLOR_YELLOW;
++        if (i <= v) {
++          color = LED_COLOR_RED;
 +        }
 +      } else if (2 * i < v) {
 +        color = seq_display_ == 1 ? LED_COLOR_GREEN : LED_COLOR_YELLOW;
@@ -1126,7 +1261,7 @@ index 00a1f76..72bb579 100644
    switch (mode_) {
      case UI_MODE_NORMAL:
        {
-@@ -510,16 +700,37 @@ void Ui::UpdateLEDs() {
+@@ -510,16 +704,37 @@ void Ui::UpdateLEDs() {
  
      case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
        {
@@ -1168,7 +1303,7 @@ index 00a1f76..72bb579 100644
              value -= 0.25f;
            }
          }
-@@ -646,15 +857,21 @@ void Ui::UpdateLEDs() {
+@@ -646,19 +861,25 @@ void Ui::UpdateLEDs() {
  
          int option_value = 0;
          if (i == OPTION_LIGHT_TRIG_RESPONSE) {
@@ -1194,8 +1329,14 @@ index 00a1f76..72bb579 100644
 +          option_value = patch_->filter_type;
          } else if (i == OPTION_LIGHT_LEVEL_CV) {
            option_value = patch_->level_cv_option;
-         } else if (i == OPTION_LIGHT_HOLD_ON_TRIGGER) {
-@@ -674,15 +891,42 @@ void Ui::UpdateLEDs() {
+-        } else if (i == OPTION_LIGHT_HOLD_ON_TRIGGER) {
+-          option_value = patch_->hold_on_trigger_option;
++        } else if (i == OPTION_LIGHT_SCALE) {
++          option_value = quantizer_scale_;
+         } else if (i == OPTION_LIGHT_ATTENUVERTER_MODE) {
+           option_value = patch_->attenuverter_mode;
+         }
+@@ -674,15 +895,42 @@ void Ui::UpdateLEDs() {
            color = LED_COLOR_YELLOW;
          }
  #else
@@ -1242,7 +1383,7 @@ index 00a1f76..72bb579 100644
  
          // Dim the other lights
          if ((i != option_index_) && (pwm_counter & 7)) {
-@@ -838,6 +1082,7 @@ void Ui::ReadSwitches() {
+@@ -838,6 +1086,7 @@ void Ui::ReadSwitches() {
            if (OptionInert(option_index_)) {
              StepOptionIndex(1);
            }
@@ -1250,7 +1391,7 @@ index 00a1f76..72bb579 100644
            mode_ = UI_MODE_CHANGE_OPTIONS_PRE_RELEASE;
            break;
          }
-@@ -910,80 +1155,93 @@ void Ui::ReadSwitches() {
+@@ -910,80 +1159,80 @@ void Ui::ReadSwitches() {
            Navigate(2);
          }
  #else  // PLAITS_ROVED_PANEL
@@ -1279,14 +1420,16 @@ index 00a1f76..72bb579 100644
 -            pots_[POTS_ADC_CHANNEL_FREQUENCY_POT].Lock();
 +        // Custom build (Padbangers):
 +        //   normal     LEFT  click: LPG colour/decay mode (toggle) · double:
-+        //                    next bank · hold 1 s: sequencer mode on
++        //                    next bank · hold 1 s: sequencer on / back to
++        //                    its view
 +        //              RIGHT click: pitch-range/octave mode (toggle) · double:
-+        //                    next model · hold 1 s: attenuverter drift on/off
-+        //   sequencer  LEFT  click: nothing · double: next bank · hold 1 s:
-+        //                    leave (the sequencer stops)
-+        //              RIGHT click: new pattern · double: next model · held:
-+        //                    the TIMBRE/FM/MORPH attenuverters set
-+        //                    density/length/speed
++        //                    next model · hold 1 s: quantizer on/off
++        //   sequencer  LEFT  click: leave the view (keeps running) · double:
++        //   view             next bank · hold 1 s: sequencer off
++        //              RIGHT click: new pattern · double: next model · hold
++        //                    1 s: quantizer on/off
++        //              The TIMBRE/FM/MORPH attenuverters set density, length
++        //              and speed.
 +        // A single click acts once kDoubleClickTime has passed without a
 +        // second press, so a double-click never also does the click's job.
 +        for (int i = 0; i < 2; ++i) {
@@ -1296,9 +1439,6 @@ index 00a1f76..72bb579 100644
 +            click_pending_[i] = false;
 +            hold_done_[i] = false;
 +            gesture_time_[i] = 0;
-+            if (i && seq_enabled_) {
-+              LockSequencerPots();
-+            }
            }
 -#else
 -          pots_[POTS_ADC_CHANNEL_FREQUENCY_POT].Lock();
@@ -1319,40 +1459,23 @@ index 00a1f76..72bb579 100644
 +            if (gesture_time_[i] < 30000) {
 +              ++gesture_time_[i];
 +            }
-+            // Holds: LEFT switches sequencer mode, RIGHT (outside sequencer
-+            // mode, where RIGHT held edits the sequencer) switches drift.
-+            if (!hold_done_[i] && !second_click_[i] && !seq_pots_locked_) {
++            // Holds: LEFT switches the sequencer (or brings its view back
++            // while it runs), RIGHT switches the quantizer.
++            if (!hold_done_[i] && !second_click_[i]) {
 +              if (!i && gesture_time_[i] >= kSequencerHoldTime) {
 +                hold_done_[i] = true;
-+                SetSequencerMode(!seq_enabled_);
-+              } else if (i && !seq_enabled_ &&
-+                         gesture_time_[i] >= kDriftHoldTime) {
++                if (seq_enabled_ && !seq_pots_locked_) {
++                  LockSequencerPots();
++                } else {
++                  SetSequencerMode(!seq_enabled_);
++                }
++              } else if (i && gesture_time_[i] >= kQuantizerHoldTime) {
 +                hold_done_[i] = true;
-+                ToggleDrift();
++                ToggleQuantizer();
 +              }
 +            }
 +          }
 +          if (switches_.released(sw) && !ignore_release_[i]) {
-+            if (i && seq_pots_locked_) {
-+              // RIGHT in sequencer mode: an edit if an attenuverter moved,
-+              // otherwise a click (new pattern, once no second click came)
-+              // or the second half of a double-click (next model).
-+              const bool turned = seq_turning_ != 0;
-+              UnlockSequencerPots();
-+              if (turned) {
-+                second_click_[i] = false;
-+                SaveState();
-+              } else if (gesture_time_[i] < kLongPressTime) {
-+                if (second_click_[i]) {
-+                  second_click_[i] = false;
-+                  Navigate(1);
-+                } else {
-+                  click_pending_[i] = true;
-+                  click_timer_[i] = 0;
-+                }
-+              }
-+              break;
-+            }
 +            if (hold_done_[i]) {
 +              // The press was a hold; it already acted.
 +            } else if (gesture_time_[i] >= kLongPressTime) {
@@ -1369,12 +1492,17 @@ index 00a1f76..72bb579 100644
 +          if (click_pending_[i] && !switches_.pressed(sw) &&
 +              ++click_timer_[i] >= kDoubleClickTime) {
 +            click_pending_[i] = false;
-+            if (!seq_enabled_) {
++            if (!seq_pots_locked_) {
 +              EnterToggledMode(i);
 +            } else if (i) {
-+              // Sequencer mode, RIGHT click: a new pattern. LEFT click: nothing.
++              // Sequencer view, RIGHT click: a new pattern (yellow flash).
 +              seq_seed_ = static_cast<uint16_t>(Random::GetWord() >> 16);
 +              sequencer_.Generate(seq_seed_);
++              StartFlash(LED_COLOR_YELLOW, 2);
++              SaveState();
++            } else {
++              // LEFT click: leave the view; the sequencer keeps running.
++              UnlockSequencerPots();
 +              SaveState();
 +            }
 +            break;
@@ -1416,7 +1544,7 @@ index 00a1f76..72bb579 100644
          }
  #endif  // PLAITS_ROVED_PANEL
        }
-@@ -991,6 +1249,23 @@ void Ui::ReadSwitches() {
+@@ -991,6 +1240,23 @@ void Ui::ReadSwitches() {
  
      case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
      case UI_MODE_DISPLAY_OCTAVE:
@@ -1440,7 +1568,7 @@ index 00a1f76..72bb579 100644
        for (int i = 0; i < SWITCH_LAST; ++i) {
          if (switches_.released(Switch(i))) {
  #if PLAITS_BUILD_QUICK_RETUNE
-@@ -1070,6 +1345,7 @@ void Ui::ReadSwitches() {
+@@ -1070,6 +1336,7 @@ void Ui::ReadSwitches() {
  #else  // PLAITS_ROVED_PANEL
          if (switches_.pressed(Switch(0)) && switches_.pressed(Switch(1))) {
            ignore_release_[0] = ignore_release_[1] = true;
@@ -1448,7 +1576,7 @@ index 00a1f76..72bb579 100644
            SaveState();
            mode_ = UI_MODE_NORMAL;
            break;
-@@ -1087,35 +1363,48 @@ void Ui::ReadSwitches() {
+@@ -1087,34 +1354,47 @@ void Ui::ReadSwitches() {
          if (value_delta) {
            uint8_t* value = NULL;
            int num_values = 0;
@@ -1490,18 +1618,20 @@ index 00a1f76..72bb579 100644
 +              allowed = kAllowedLevelCV;
 +              num_values = ALLOWED_COUNT(kAllowedLevelCV);
                break;
-             case OPTION_LIGHT_HOLD_ON_TRIGGER:
-               value = &patch_->hold_on_trigger_option;
-               num_values = kNumHoldOnTriggerOptions;
-               break;
+-            case OPTION_LIGHT_HOLD_ON_TRIGGER:
+-              value = &patch_->hold_on_trigger_option;
+-              num_values = kNumHoldOnTriggerOptions;
++            case OPTION_LIGHT_SCALE:
++              value = &quantizer_scale_;
++              num_values = SCALE_LAST;
++              break;
 +            case OPTION_LIGHT_FILTER:
 +              value = &patch_->filter_type;
 +              num_values = OUTPUT_FILTER_LAST;
-+              break;
+               break;
              case OPTION_LIGHT_ATTENUVERTER_MODE:
                value = &patch_->attenuverter_mode;
-               num_values = kNumAttenuverterModes;
-@@ -1123,34 +1412,10 @@ void Ui::ReadSwitches() {
+@@ -1123,34 +1403,10 @@ void Ui::ReadSwitches() {
            }
            if (value) {
              const int old_value = *value;
@@ -1540,7 +1670,7 @@ index 00a1f76..72bb579 100644
              *value = static_cast<uint8_t>(new_value);
            }
          }
-@@ -1230,12 +1495,146 @@ void Ui::DetectNormalization() {
+@@ -1230,12 +1486,167 @@ void Ui::DetectNormalization() {
            normalization_detection_mismatches_[i] >= 2);
        normalization_detection_mismatches_[i] = 0;
      }
@@ -1595,33 +1725,48 @@ index 00a1f76..72bb579 100644
 +// Forget any half-finished gesture: a button still down when a mode ends
 +// does nothing until it is pressed again.
 +void Ui::ResetButtonGestures() {
-+  if (seq_pots_locked_) {
-+    UnlockSequencerPots();
-+  }
 +  for (int i = 0; i < 2; ++i) {
 +    click_pending_[i] = second_click_[i] = false;
 +    hold_done_[i] = true;
 +  }
 +}
 +
-+// RIGHT held (outside sequencer mode): drift on, or back to the attenuverter
-+// mode that was active before (original or step). Saved like a menu change.
-+void Ui::ToggleDrift() {
-+  if (patch_->attenuverter_mode == ATTENUVERTER_MODE_DRIFT) {
-+    patch_->attenuverter_mode = drift_return_;
++// RIGHT held: the quantizer off, or on again with the last scale chosen in
++// the menu (minor if none was). The LEDs flash in the scale's menu colour,
++// twice as long for the scales that blink in the menu; red when off.
++void Ui::ToggleQuantizer() {
++  if (quantizer_scale_ != SCALE_OFF) {
++    quantizer_last_ = quantizer_scale_;
++    quantizer_scale_ = SCALE_OFF;
++    StartFlash(LED_COLOR_RED, 2);
 +  } else {
-+    drift_return_ = patch_->attenuverter_mode;
-+    patch_->attenuverter_mode = ATTENUVERTER_MODE_DRIFT;
++    quantizer_scale_ = quantizer_last_ != SCALE_OFF
++        ? quantizer_last_
++        : static_cast<uint8_t>(SCALE_MINOR);
++    static const LedColor kScaleColors[3] = {
++      LED_COLOR_RED, LED_COLOR_GREEN, LED_COLOR_YELLOW
++    };
++    StartFlash(kScaleColors[quantizer_scale_ % 3],
++               quantizer_scale_ >= 3 ? 4 : 2);
 +  }
-+  drift_flash_ = kDriftShowTime;
 +  SaveState();
 +}
 +
-+// Sequencer mode on starts the pattern from step 1.
++void Ui::StartFlash(LedColor color, int phases) {
++  flash_color_ = color;
++  flash_phases_ = static_cast<uint8_t>(phases);
++  flash_timer_ = kFlashPhaseTime;
++}
++
++// Sequencer on starts the pattern from step 1 and opens its view; off also
++// leaves the view.
 +void Ui::SetSequencerMode(bool on) {
 +  seq_enabled_ = on;
 +  if (on) {
 +    sequencer_.Init(seq_seed_);
++    LockSequencerPots();
++  } else if (seq_pots_locked_) {
++    UnlockSequencerPots();
 +  }
 +  seq_show_ = 0;
 +  SaveState();
@@ -1634,10 +1779,12 @@ index 00a1f76..72bb579 100644
 +  if (!seq_enabled_) {
 +    modulations_->trigger_patched = trigger_jack_patched_;
 +    patch_->trig_response_option &= 1;
++    modulations_->note = note_quantizer_.Process(
++        modulations_->note, quantizer_scale_);
 +    return;
 +  }
 +
-+  // While LEFT is held the attenuverters set density, length and speed. A
++  // In the sequencer view the attenuverters set density, length and speed. A
 +  // value follows its knob only once that knob has moved (PotController's
 +  // hidden-parameter catch). 1/16 sits at noon on the speed control.
 +  HysteresisQuantizer2* quantizer[3] = {
@@ -1661,6 +1808,7 @@ index 00a1f76..72bb579 100644
 +    }
 +  }
 +
++  sequencer_.set_scale(quantizer_scale_);
 +  if (sequencer_.Process(
 +          modulations_->trigger,
 +          trigger_jack_patched_,
@@ -1680,7 +1828,10 @@ index 00a1f76..72bb579 100644
 +    --seq_gate_;
 +  }
 +  modulations_->trigger_patched = true;
-+  modulations_->note += sequencer_.note();
++  // V/OCT and the step's note are quantized together, so a transposition by
++  // V/OCT keeps the melody in the scale.
++  modulations_->note = note_quantizer_.Process(
++      modulations_->note + sequencer_.note(), quantizer_scale_);
 +  patch_->trig_response_option |= 2;
 +}
 +
@@ -1688,25 +1839,27 @@ index 00a1f76..72bb579 100644
    cv_adc_.CopyAudioRateFm(destination, size);
    const ChannelCalibrationData& calibration =
 diff --git a/plaits/ui.h b/plaits/ui.h
-index 382d80e..ea184a5 100644
+index 382d80e..59709f3 100644
 --- a/plaits/ui.h
 +++ b/plaits/ui.h
-@@ -44,6 +44,7 @@
+@@ -44,6 +44,8 @@
  #include "plaits/pitch_range.h"
  #include "plaits/pot_controller.h"
  #include "plaits/settings.h"
++#include "plaits/scale_quantizer.h"
 +#include "plaits/step_sequencer.h"
  
  namespace plaits {
  
-@@ -291,6 +292,44 @@ class Ui {
+@@ -291,6 +293,52 @@ class Ui {
    stmlib::HysteresisQuantizer2 octave_quantizer_;
    stmlib::HysteresisQuantizer2 chord_table_quantizer_;
  
-+  // Padbangers step sequencer (on/off: options menu, light 3). While it runs,
-+  // TRIG is its clock. Holding LEFT for 1 s toggles sequencer mode; in it,
-+  // while RIGHT is held, the TIMBRE / FM / MORPH attenuverters set density,
-+  // length and speed (their modulation depth holds only meanwhile).
++  // Padbangers step sequencer. While it runs, TRIG is its clock. Holding
++  // LEFT for 1 s switches it on (and opens its view); in the view the TIMBRE
++  // / FM / MORPH attenuverters set density, length and speed. A LEFT click
++  // leaves the view (the sequencer keeps running), LEFT held brings the view
++  // back, LEFT held in the view switches the sequencer off.
 +  void ProcessSequencer();
 +  void SetSequencerMode(bool on);
 +  void LockSequencerPots();
@@ -1714,8 +1867,13 @@ index 382d80e..ea184a5 100644
 +  // Padbangers button gestures (stock panel): click, double-click, hold.
 +  void EnterToggledMode(int button);
 +  void ResetButtonGestures();
-+  void ToggleDrift();
++  void ToggleQuantizer();
++  void StartFlash(LedColor color, int phases);
 +  StepSequencer sequencer_;
++  // Padbangers quantizer: menu light 8, a QuantizerScale.
++  NoteQuantizer note_quantizer_;
++  uint8_t quantizer_scale_;     // active scale, SCALE_OFF when off
++  uint8_t quantizer_last_;      // last scale chosen, for RIGHT held
 +  stmlib::HysteresisQuantizer2 seq_density_quantizer_;
 +  stmlib::HysteresisQuantizer2 seq_length_quantizer_;
 +  stmlib::HysteresisQuantizer2 seq_speed_quantizer_;
@@ -1725,7 +1883,7 @@ index 382d80e..ea184a5 100644
 +  uint8_t seq_display_;         // value shown after a turn: 1..3
 +  uint8_t seq_turning_;         // bit per attenuverter that has caught
 +  int16_t seq_show_;            // ms left showing that value
-+  bool seq_pots_locked_;        // attenuverters handed to the sequencer
++  bool seq_pots_locked_;        // sequencer view: attenuverters handed over
 +  float seq_control_[3];        // their positions (0..1) while handed over
 +  // Button gestures, per button (0 = LEFT, 1 = RIGHT), in ms.
 +  int16_t gesture_time_[2];     // length of the current / last press
@@ -1736,8 +1894,10 @@ index 382d80e..ea184a5 100644
 +  int32_t seq_gate_;            // blocks left in the current gate
 +  // TRIG jack state as detected, before the sequencer claims the input.
 +  bool trigger_jack_patched_;
-+  int16_t drift_flash_;         // ms left showing a drift switch
-+  uint8_t drift_return_;        // attenuverter mode before drift went on
++  // Feedback flash: LEDs 1+3+5+7 and 2+4+6+8 take turns in one colour.
++  int16_t flash_timer_;         // ms left in the current phase
++  uint8_t flash_phases_;        // phases left
++  LedColor flash_color_;
 +  int16_t resonance_show_;      // ms left showing the resonance (LPG mode)
 +  float resonance_shown_;       // resonance at the last change shown
 +
