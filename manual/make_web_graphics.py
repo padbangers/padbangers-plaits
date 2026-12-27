@@ -130,18 +130,161 @@ def settled(length, seed):
 def main(folder):
     seed = 0x5a93  # Start-Pattern der Firmware
 
-    # Banner
-    s = Svg(1200, 560, 'Padbangers Plaits 2.0')
-    s.text(70, 120, 'Padbangers Plaits', 58, WHITE, weight=700)
-    s.text(620, 120, '2.0', 58, '#ff7a00', weight=700)
-    s.text(70, 170, 'Alternative firmware for Mutable Instruments Plaits', 26, DIM)
-    for k, (name, c) in enumerate((('Orange', ORANGE), ('Green', GREEN), ('Red', RED), ('Yellow', YELLOW))):
-        x = 190 + k * 273
-        s.add('<circle cx="%d" cy="310" r="50" fill="%s" filter="url(#glow)"/>' % (x, c))
-        s.text(x, 410, name, 28, c, 'middle', 700)
-    s.text(600, 482, 'Original · Alt Sounds · Techno', 28, WHITE, 'middle', 700)
-    s.text(600, 522, 'step sequencer · Turing Machine · quantizer · filters', 24, DIM, 'middle')
+    # Hauptgrafik: vier Felder
+    s = Svg(1200, 760, 'Padbangers Plaits: step sequencer, Turing Machine, quantizer and four sound banks')
+    def tile(col, row, title, sub):
+        x, y = 24 + col * 584, 24 + row * 364
+        s.rect(x, y, 568, 348, '#262625', 16, 'stroke="#3a3a38" stroke-width="2"')
+        s.text(x + 28, y + 50, title, 36, WHITE, weight=700)
+        s.text(x + 28, y + 84, sub, 25, DIM)
+        return x, y
+
+    # Step-Sequencer: Start-Pattern der Firmware (Seed 0) bei Dichte 8
+    x, y = tile(0, 0, 'Step sequencer', '16 steps, new patterns in a click')
+    steps = [-12, -10, -12, -9, -9, -9, -6, 0, 7, 8, 11, 8, -12, -12, -10, -9]
+    plays, accents, now = {0, 2, 3, 6, 10, 11, 14, 15}, {7, 15}, 6
+    for k, v in enumerate(steps):
+        cx = x + 28 + k * 32
+        s.rect(cx, y + 108, 28, 174, '#34342f' if k == now else CELL, 5)
+        ny = y + 256 - (v + 12) * 6
+        if k in plays:
+            s.rect(cx + 1, ny, 26, 16, GREEN if k == now else ORANGE if k in accents else CYAN, 4,
+                   'filter="url(#glow)"' if k == now else '')
+        else:
+            s.rect(cx + 2, ny + 1, 24, 14, 'none', 4, 'stroke="#55554f" stroke-width="2"')
+        s.led(cx + 14, y + 310, GREEN if k == now else None, 8)
+
+    # Turing Machine: das Register als Ring, daneben der eingefrorene Loop
+    x, y = tile(1, 0, 'Turing Machine', 'random notes, locked into a loop')
+    cx, cy, rad = x + 138, y + 216, 88
+    s.add('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#4a4a47" stroke-width="4"/>' % (cx, cy, rad))
+    reg = settled(8, seed)
+    for k in range(8):
+        a = math.radians(-90 + k * 45)
+        s.led(cx + rad * math.cos(a), cy + rad * math.sin(a), YELLOW if (reg >> k) & 1 else None, 17)
+    s.knob(cx, cy - 8, 1.0, CYAN, 27)
+    s.text(cx, cy + 50, 'LOCK', 20, WHITE, 'middle', 700)
+    n = run(reg, 16, 8, 1.0)
+    for k in range(2):
+        s.rect(x + 268 + k * 138, y + 108, 134, 216, CELL, 6)
+    for k, v in enumerate(n):
+        s.rect(x + 272 + k * 16 + k // 8 * 10, y + 300 - 184 * v / max(n), 14, 16, ORANGE if k > 7 else CYAN, 4)
+
+    # Quantizer: gleitende Spannung, daraus Toene in Phrygisch
+    x, y = tile(0, 1, 'Quantizer', '7 scales, always in key')
+    x0, y0, w, h = x + 28, y + 108, 512, 216
+    s.rect(x0, y0, w, h, CELL, 6)
+    cv = lambda u: 6 + 5.4 * math.sin(u * 6.6 - 1.1) * (0.55 + 0.45 * u)
+    ypos = lambda v: y0 + h - 14 - (h - 28) * v / 12.0
+    for v in PHRYGIAN + [12]:
+        s.line([(x0 + 8, ypos(v)), (x0 + w - 8, ypos(v))], '#3a3a38', 2)
+    pts = [(x0 + 10 + (w - 20) * k / 120.0, ypos(cv(k / 120.0))) for k in range(121)]
+    cols, out = 16, []
+    for k in range(cols):
+        v = min(PHRYGIAN + [12], key=lambda q: abs(q - cv((k + 0.5) / cols)))
+        out += [(x0 + 10 + (w - 20) * k / cols, ypos(v)), (x0 + 10 + (w - 20) * (k + 1) / cols, ypos(v))]
+    s.line(pts, '#8a8a86', 3, dash='3 9')
+    s.line(out, CYAN, 7)
+
+    # Vier Baenke mit je acht Modellen
+    x, y = tile(1, 1, '4 sound banks', '3 sound sets with 32 models each')
+    for k, c in enumerate((ORANGE, GREEN, RED, YELLOW)):
+        cx = x + 28 + k * 130
+        s.rect(cx, y + 108, 122, 150, CELL, 10)
+        for m in range(8):
+            s.add('<circle cx="%d" cy="%d" r="11" fill="%s"%s/>' % (
+                cx + 34 + (m // 4) * 54, y + 129 + (m % 4) * 36, c,
+                ' filter="url(#glow)"' if m == (0, 5, 2, 7)[k] else ' fill-opacity="0.45"'))
+    for k, name in enumerate(('Original', 'Alt Sounds', 'Techno')):
+        s.rect(x + 28 + k * 174, y + 274, 164, 50, '#34342f', 25)
+        s.text(x + 110 + k * 174, y + 308, name, 25, WHITE, 'middle', 700)
     s.save(folder, 'plaits-banks.svg')
+
+    # Feature Turing Machine: erst Zufall, dann Lock
+    s = Svg(800, 420, 'Random notes, then locked into a loop')
+    cx, cy, rad = 142, 196, 98
+    s.add('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#4a4a47" stroke-width="4"/>' % (cx, cy, rad))
+    n, reg = max(((lambda t: ([(t.step(8, 0.5 if k < 16 else 1.0), t.note(2))[1] for k in range(32)], t.reg))(
+        Turing(settled(8, seed), e * 7919)) for e in range(1, 400)),
+        key=lambda r: (len(set(r[0][16:24])) + sum(a != b for a, b in zip(r[0][:8], r[0][8:16])), max(r[0][16:24]) - min(r[0][16:24])))
+    assert n[16:24] == n[24:32] and n[:8] != n[8:16]
+    for k in range(8):
+        a = math.radians(-90 + k * 45)
+        s.led(cx + rad * math.cos(a), cy + rad * math.sin(a), YELLOW if (reg >> k) & 1 else None, 18)
+    s.knob(cx, cy - 8, 1.0, CYAN, 30)
+    s.text(cx, cy + 54, 'LOCK', 21, WHITE, 'middle', 700)
+    s.text(cx, 366, 'eight bits', 24, WHITE, 'middle', 700)
+    s.text(cx, 394, 'on the LEDs', 21, DIM, 'middle')
+    for k in range(4):
+        x = 284 + k * 124
+        s.rect(x, 40, 120, 296, CELL, 6)
+        for m, v in enumerate(n[k * 8:k * 8 + 8]):
+            s.rect(x + 5 + m * 14, 312 - 256 * v / 24.0, 12, 15, YELLOW if k < 2 else CYAN, 4)
+    s.line([(530, 28), (530, 350)], WHITE, 3, dash='2 8')
+    s.text(406, 366, 'random', 24, YELLOW, 'middle', 700)
+    s.text(406, 394, 'new notes every time', 21, DIM, 'middle')
+    s.text(654, 366, 'locked', 24, CYAN, 'middle', 700)
+    s.text(654, 394, 'the loop repeats', 21, DIM, 'middle')
+    s.save(folder, 'plaits-turing.svg')
+
+    # Feature Quantizer: Spannung rein, Toene der Skala raus
+    s = Svg(800, 420, 'The quantizer snaps a voltage to the notes of a scale')
+    x0, y0, w, h = 236, 40, 540, 296
+    s.rect(x0, y0, w, h, CELL, 6)
+    cv = lambda u: 6 + 5.4 * math.sin(u * 6.6 - 1.1) * (0.55 + 0.45 * u)
+    ypos = lambda v: y0 + h - 18 - (h - 36) * v / 12.0
+    for v in PHRYGIAN + [12]:
+        root = v % 12 == 0
+        s.line([(x0 + 8, ypos(v)), (x0 + w - 8, ypos(v))], '#7a4a1c' if root else '#3a3a38', 2)
+        s.text(x0 - 12, ypos(v) + 7, ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'][v % 12], 20, ORANGE if root else DIM, 'end', 700 if root else 400)
+    s.line([(x0 + 10 + (w - 20) * k / 120.0, ypos(cv(k / 120.0))) for k in range(121)], '#a8a8a3', 3, dash='3 9')
+    out = []
+    for k in range(16):
+        v = min(PHRYGIAN + [12], key=lambda q: abs(q - cv((k + 0.5) / 16)))
+        out += [(x0 + 10 + (w - 20) * k / 16, ypos(v)), (x0 + 10 + (w - 20) * (k + 1) / 16, ypos(v))]
+    s.line(out, CYAN, 7)
+    s.knob(100, 150, 0.5, ORANGE, 44)
+    s.text(100, 236, 'FREQUENCY', 21, WHITE, 'middle', 700)
+    s.text(100, 264, 'picks the root', 21, DIM, 'middle')
+    s.line([(270, 376), (310, 376)], '#a8a8a3', 3, dash='3 9')
+    s.text(322, 383, 'V/OCT in', 21, DIM)
+    s.line([(470, 376), (510, 376)], CYAN, 7)
+    s.text(526, 383, 'notes out, here Phrygian', 21, DIM)
+    s.save(folder, 'plaits-quantizer.svg')
+
+    # Feature V/OCT: mit Quantizer transponieren, ohne Quantizer Zufall
+    s = Svg(800, 420, 'V/OCT transposes the line, or shuffles the steps')
+    cols = [CYAN, ORANGE, GREEN]
+    s.text(24, 48, 'Quantizer on', 25, WHITE, weight=700)
+    s.text(24, 78, 'the whole line moves', 21, DIM)
+    s.text(416, 48, 'Quantizer off', 25, WHITE, weight=700)
+    s.text(416, 78, 'the steps play at random', 21, DIM)
+    line, moves = [0, 7, 3, 8], [0, 3, 7]           # Halbtoene; Grundton C, E♭, G
+    s.rect(24, 98, 360, 82, CELL, 6)
+    cv = []
+    for k, m in enumerate(moves):
+        x = 24 + k * 120
+        cv += [(x + 6, 164 - m * 7), (x + 114, 164 - m * 7)]
+        s.rect(x + 1, 192, 118, 168, CELL, 6)
+        for i, v in enumerate(line):
+            s.rect(x + 9 + i * 26, 336 - (v + m) * 9.2, 22, 15, cols[k], 4)
+        s.text(x + 60, 392, 'root ' + ['C', 'E♭', 'G'][k], 22, cols[k], 'middle', 700)
+    s.line(cv, WHITE, 4)
+    s.text(34, 124, 'V/OCT', 19, DIM)
+    s.rect(416, 98, 360, 82, CELL, 6)
+    s.line([(422, 164), (536, 164), (536, 114), (656, 114), (656, 164), (770, 164)], WHITE, 4)
+    s.text(426, 124, 'V/OCT', 19, DIM)
+    s.text(596, 142, '5 V', 21, WHITE, 'middle', 700)
+    pattern = [0, 2, 0, 3, 5, 3, 7, 10, 8, 12, 8, 7]
+    order = [0, 1, 2, 3, 9, 2, 7, 4, 8, 9, 10, 11]
+    s.rect(416, 192, 360, 168, CELL, 6)
+    for k, st in enumerate(order):
+        x, c = 420 + k * 29.5, YELLOW if 4 <= k < 8 else CYAN
+        s.rect(x + 2, 296 - pattern[st] * 7.5, 24, 15, c, 4)
+        s.text(x + 14, 346, st + 1, 19, c, 'middle', 700)
+    for k, (lab, c) in enumerate((('in order', CYAN), ('random', YELLOW), ('back in time', CYAN))):
+        s.text(476 + k * 120, 392, lab, 20, c, 'middle', 700)
+    s.save(folder, 'plaits-voct.svg')
 
     # Schieberegister
     s = Svg(1200, 560, 'How the shift register makes notes')
