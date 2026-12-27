@@ -6,17 +6,20 @@
 # Aufruf (aus dem Projekt-Root oder von überall):
 #   build/build.sh               normale Firmware
 #   build/build.sh alt_sounds    Modell-Satz alt_sounds
-#   build/build.sh techno        Techno Edition (Turing Machine statt Step-Sequencer)
+#   build/build.sh techno        Modell-Satz Techno
 #   build/build.sh alle          alle drei nacheinander
 set -euo pipefail
 
 # 1.1: Step-Sequencer · 1.2: Orange-Bank, Toy statt Speech, LPG/Oktav über Abschwächer
 # 1.3: Filter statt LPG (LED 7) · 1.4: Quantizer/Skalen (LED 8) · 1.5: Pegel angeglichen
+# 2.0: alle drei mit gleichem Code (Step-Sequencer + Turing Machine, sieben Skalen,
+#      Grundton per FREQUENCY); sie unterscheiden sich nur im Rezept (Modelle)
+VERSION="2.0"
 EDITION="${1:-normal}"
 case "$EDITION" in
-  normal)     VERSION="1.5"; RECIPE_FILE="recipe.json";            NAME="padbangers-plaits" ;;
-  alt_sounds) VERSION="1.5"; RECIPE_FILE="recipe-alt_sounds.json"; NAME="padbangers-plaits-alt_sounds" ;;
-  techno)     VERSION="1.0"; RECIPE_FILE="recipe-techno.json";     NAME="padbangers-plaits-techno" ;;
+  normal)     RECIPE_FILE="recipe.json";            NAME="padbangers-plaits" ;;
+  alt_sounds) RECIPE_FILE="recipe-alt_sounds.json"; NAME="padbangers-plaits-alt_sounds" ;;
+  techno)     RECIPE_FILE="recipe-techno.json";     NAME="padbangers-plaits-techno" ;;
   alle)       for e in normal alt_sounds techno; do bash "$0" "$e"; done; exit 0 ;;
   *)          echo "Unbekannt: $EDITION (normal, alt_sounds, techno, alle)" >&2; exit 1 ;;
 esac
@@ -48,12 +51,7 @@ git -C "$PALETTE" reset -q
 rm -f "$PALETTE/plaits/step_sequencer.h" "$PALETTE/plaits/step_sequencer.cc" "$PALETTE/plaits/dsp/fx/output_filter.h" "$PALETTE/plaits/scale_quantizer.h" "$PALETTE/plaits/turing_machine.h"
 git -C "$PALETTE" apply "$PROJECT/patches/palette-padbangers.patch"
 # Neue Dateien vormerken, damit `git diff` (Patch neu erzeugen) sie enthält.
-git -C "$PALETTE" add -N plaits/step_sequencer.h plaits/step_sequencer.cc plaits/dsp/fx/output_filter.h plaits/scale_quantizer.h
-# Techno Edition: zweiter Patch auf den ersten (Turing Machine, Bloom-Skalen).
-if [ "$EDITION" = techno ]; then
-  git -C "$PALETTE" apply "$PROJECT/patches/techno-edition.patch"
-  git -C "$PALETTE" add -N plaits/turing_machine.h
-fi
+git -C "$PALETTE" add -N plaits/step_sequencer.h plaits/step_sequencer.cc plaits/dsp/fx/output_filter.h plaits/scale_quantizer.h plaits/turing_machine.h
 # resources.cc liegt fertig im Repo; neuer Zeitstempel verhindert, dass make
 # es mit Python 2 + scipy neu erzeugen will.
 touch "$PALETTE/plaits/resources.cc" "$PALETTE/plaits/resources.h"

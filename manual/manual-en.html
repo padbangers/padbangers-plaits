@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Padbangers Plaits 1.5 – Manual</title>
+<title>Padbangers Plaits 2.0 – Manual</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 18mm 15mm; background: #ecebe6; }
   :root { --bg:#ecebe6; --bg-2:#e3e1da; --panel:#f4f3ef; --edge:#c4c2ba; --edge-dark:#a6a49c; --display:#161616; --display-2:#232323; --text:#2a2a28; --text-dim:#5f6061; --cyan:#1ec8e6; --cyan-dim:#15a6c0; --orange:#ff7a00; --red:#e30613; }
@@ -55,6 +55,9 @@
   figure.fig figcaption { font-size: 8.6pt; color: var(--text-dim); margin-top: 3pt; }
   figure.fig figcaption b { color: var(--text); }
   .new { display: inline-block; background: var(--orange); color: #fff; font-size: 7.5pt; font-weight: 700; padding: 0 4pt; border-radius: 3pt; vertical-align: 1pt; }
+.wheres { margin: 1pt 0 3pt; font-size: 8pt; }
+.where { margin-right: 9pt; white-space: nowrap; }
+.toc { columns: 2; }
 </style>
 </head>
 <body>
@@ -62,53 +65,49 @@
 <!-- ============ COVER ============ -->
 <section class="cover">
   <div class="brandband"><img src="padbangers-logo.png" alt="Padbangers"></div>
-  <h1>Padbangers Plaits <span class="ver">1.5</span></h1>
+  <h1>Padbangers Plaits <span class="ver">2.0</span></h1>
   <div class="sub">Manual for the Padbangers firmware for Mutable Instruments Plaits</div>
-  <p>This firmware is based on <b>Plaits Palette</b> by Rubato Audio, which in turn builds on the original firmware 1.2 by Émilie Gillet (Mutable Instruments). It contains 23 of the <b>24 original models</b> of Plaits 1.2 (all but Speech) plus nine more models from the Palette collection, and adds:</p>
+  <p>One manual for three firmwares: <b>Original</b>, <b>Alt Sounds</b> and <b>Techno</b>. Controls and functions are the same in all of them; they differ only in their 32 models (chapter 3).</p>
   <ul>
-    <li><b>Bank/model navigation:</b> the left button changes the bank, the right button the model. Each bank remembers its last model.</li>
-    <li><b>Button gestures:</b> click, double-click and hold. A click toggles the LPG settings or the pitch range, a double-click changes bank or model. Holding left for 1 s turns the sequencer on and off, holding right for 1 s the quantizer.</li>
-    <li><b>Options menu</b> (both buttons): sub-oscillator on AUX, gate mode for TRIG, TWIST or cutoff via MODEL CV, LPG decay via LEVEL CV, randomly moving attenuverters (Drift and Step), the filter choice and the quantizer.</li>
-    <li><b>TWIST:</b> a fourth sound parameter per model, controlled through the MODEL input.</li>
-    <li><b>Extended pitch ranges:</b> an additional octave mode and a fine-tuning mode.</li>
-    <li><b>Step sequencer</b> (since 1.1): a generative 16-step sequencer that plays any of the 32 models, on its internal clock or clocked through TRIG.</li>
-    <li><b>Fourth bank (orange)</b> (since 1.2): four basic-waveform oscillators and four wavetable models. <b>Toy</b> replaces the Speech model (green 8).</li>
-    <li><b>LPG and pitch range on the attenuverters</b> (since 1.2): the four big knobs stay playable meanwhile.</li>
-    <li><b>Filters instead of the LPG</b> (since 1.3): ladder, 303, high-pass, LP↔HP and comb, each with resonance. The cutoff can also be controlled by CV through LEVEL or MODEL.</li>
-    <li><b>Quantizer with scale choice</b> (since 1.4): V/OCT snaps to minor, Hungarian minor, minor pentatonic, Lydian or Phrygian. The sequencer plays in the same scale.</li>
-    <li><span class="new">NEW in 1.5</span> <b>Matched levels:</b> the volume jumps less when you change models. Quiet models such as String Machine and Inharmonic String are louder, Chiptune is quieter. Sound and controls are the same as in 1.4.</li>
+    <li><span class="new">NEW</span> <b>Two sequencers in every firmware:</b> the generative <b>step sequencer</b> (chapter 8) and the <b>Turing Machine</b> (chapter 9). Menu LED 6 picks which one runs.</li>
+    <li><span class="new">NEW</span> <b>FREQUENCY picks the root:</b> with the quantizer on, the knob snaps to semitones, with its own fine tuning (chapter 6).</li>
+    <li><span class="new">NEW</span> <b>Seven scales:</b> Phrygian, Dorian, Minor, Minor Pentatonic, Harmonic Minor, minor seventh chord and Chromatic.</li>
+    <li><span class="new">NEW</span> <b>V/OCT plays along:</b> with the quantizer on, it transposes both sequencers in semitones. With it off, it controls chance: the order of the steps or the lock of the Turing Machine.</li>
+    <li><span class="new">NEW</span> <b>Tidier menu:</b> AUX and sub-oscillator share LED 1.</li>
+    <li><b>Five filters instead of the LPG:</b> ladder, 303, high-pass, LP↔HP and comb, each with resonance and cutoff by CV.</li>
+    <li><b>Normalized sounds:</b> the loudness of all models is measured and matched, so the level jumps far less when you change models.</li>
+    <li><b>Also on board:</b> four banks with bank memory, sub-oscillator, gate mode, TWIST as a fourth sound parameter, Drift and Step for the attenuverters, octave mode and fine tuning.</li>
   </ul>
   <div class="meta">
-    Firmware file: <span class="k">padbangers-plaits-1.5.wav</span><br>
-    Version: 1.5 · 27 December 2026 · padbangers.com<br>
-    Based on: Plaits Palette (github.com/lylepmills/eurorack, commit 83f86ae), MIT license<br>
-    Sequencer logic after DUB STAB PLAITS by Narti Live (github.com/Narti-Live/dub-base-Plaits), MIT license
+    Firmware files: <span class="k">padbangers-plaits-2.0.wav</span> (Original), <span class="k">padbangers-plaits-alt_sounds-2.0.wav</span>, <span class="k">padbangers-plaits-techno-2.0.wav</span><br>
+    Version: 2.0 · 27 December 2026 · padbangers.com<br>
+    Based on: Plaits Palette by Rubato Audio (github.com/lylepmills/eurorack, commit 83f86ae) and Plaits 1.2 by Émilie Gillet, MIT license<br>
+    Step sequencer after DUB STAB PLAITS by Narti Live (MIT license) · Turing Machine after an idea by Tom Whitwell (Music Thing Modular), written independently
   </div>
-
   <h3 style="margin-top:12pt">Contents</h3>
   <ol class="toc">
     <li>Installation</li>
     <li>Controls and basic operation</li>
-    <li>Selecting models</li>
+    <li>Sound sets and selecting models</li>
     <li>Hidden parameters (click)</li>
     <li>Pitch ranges</li>
-    <li>The options menu <span class="new">NEW</span></li>
+    <li>The options menu and the quantizer</li>
     <li>TWIST – the fourth sound parameter</li>
-    <li>The step sequencer <span class="new">NEW</span></li>
-    <li>The 32 models in detail</li>
+    <li>The step sequencer</li>
+    <li>The Turing Machine</li>
+    <li>All models in detail</li>
     <li>Patch ideas</li>
     <li>Quick reference</li>
   </ol>
 </section>
 
-<!-- ============ 1 INSTALLATION ============ -->
 <h2 class="pb">1. Installation</h2>
 <p>The firmware is installed like an official Plaits update, as an audio file.</p>
 <ol>
   <li>Connect the audio output of your computer or audio interface to the <b>MODEL</b> CV input of Plaits.</li>
   <li>Set the <b>FREQUENCY</b> knob to 12 o'clock. During the update it acts as the input gain.</li>
   <li>Power up the rack while holding the <b>left</b> button. Plaits starts in update mode.</li>
-  <li>Play <span class="k">padbangers-plaits-1.5.wav</span>: no effects, no equalizer, system sounds off.</li>
+  <li>Play the WAV file of your sound set: no effects, no equalizer, system sounds off.</li>
   <li><b>Set the level:</b> the upper 4 LEDs are the level meter (bottom to top: green, green, orange, red), the lower 4 LEDs show the progress. Set the volume so that <b>all green LEDs stay lit and the first orange LED flickers</b>. The red LED should stay off or light only rarely. If the signal is too quiet, turn up the volume on the computer or the FREQUENCY knob.
     <div class="box" style="margin-top:4pt"><span class="vu"><span style="background:#ff3b30;opacity:.25"></span><span style="background:#ff9500"></span><span class="g" style="background:#34c759"></span><span style="background:#34c759"></span></span> <b>Correct:</b> both greens lit, orange flickers, red stays off.</div></li>
   <li>When the file ends, Plaits restarts by itself.</li>
@@ -118,9 +117,9 @@
   <b>What happens after the update:</b>
   <ul>
     <li><b>The calibration is kept.</b> The V/OCT calibration lives in its own memory area that the update does not touch.</li>
-    <li><b>Coming from the original firmware</b>, all settings are reset once. The start model is Virtual Analog (green bank, LED 1).</li>
-    <li><b>Coming from an older version of Padbangers Plaits</b>, model, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards and the LPG is selected as the filter.</li>
-    <li><b>Coming from 1.0 or 1.1:</b> since 1.2 the models are numbered differently inside. If you were in the yellow bank before the update, Plaits therefore starts on the same LED of the <b>orange</b> bank. A left double-click moves on. If Speech (green 8) was selected, Toy plays there now.</li>
+    <li><b>Coming from the original firmware</b>, all settings are reset once.</li>
+    <li><b>Coming from another Padbangers firmware</b> or changing the sound set, LPG settings, tuning, bank and LED are kept. In another sound set a different model lives there. The <b>menu options</b> and both sequencers start from their default values after every update.</li>
+    <li><b>You can change the sound set at any time</b>, always in the same way.</li>
     <li>The firmware contains <b>no calibration procedure</b>. To recalibrate, install the original firmware 1.2 temporarily, calibrate there and switch back.</li>
     <li><b>Back to the original:</b> install <span class="k">plaits_1.2.wav</span> from the Mutable Instruments website in the same way.</li>
   </ul>
@@ -131,17 +130,17 @@
 <p>The controls are the same as on the original. Overview:</p>
 <table>
   <tr><th style="width:24%">Control</th><th>Function</th></tr>
-  <tr><td>Left button</td><td>Click: LPG mode on/off, i.e. LPG colour or cutoff, resonance and decay (chapter 4). Double-click: <b>next bank</b>. Hold 1 s: sequencer on/off, or back into sequencer mode (chapter 8).</td></tr>
-  <tr><td>Right button</td><td>Click: pitch range on/off (chapter 5). Double-click: <b>next model in the bank</b>. Hold 1 s: <b>quantizer on/off</b> with the last scale chosen. Confirmation: LEDs 1+3+5+7 and 2+4+6+8 blink in turn in the colour of the scale, red when it turns off (chapter 6, LED 8).</td></tr>
+  <tr><td>Left button</td><td>Click: LPG mode on/off, i.e. LPG colour or cutoff, resonance and decay (chapter 4). Double-click: <b>next bank</b>. Hold 1 s: sequencer on/off, or back into its view (chapters 8 and 9).</td></tr>
+  <tr><td>Right button</td><td>Click: pitch range on/off (chapter 5). Double-click: <b>next model in the bank</b>. Hold 1 s: <b>quantizer on/off</b> with the last scale chosen. Confirmation: LEDs 1+3+5+7 and 2+4+6+8 blink in turn in the colour of the scale, red when it turns off (chapter 6, LED 8). In the Turing view it writes bits (chapter 9).</td></tr>
   <tr><td>Both buttons</td><td>Press both briefly: open the <b>options menu</b>, or save and close it (see chapter 6).</td></tr>
   <tr><td>8 LEDs</td><td>Show the position (1–8) and bank (colour) of the model. In the special modes they show values.</td></tr>
-  <tr><td>FREQUENCY</td><td>Pitch. Its range depends on the selected pitch range.</td></tr>
-  <tr><td>HARMONICS / TIMBRE / MORPH</td><td>The three sound parameters of the active model (see chapter 9).</td></tr>
-  <tr><td>Attenuverters (3 small knobs)</td><td>Amount of the CV at FM, TIMBRE and MORPH. For TIMBRE and MORPH optionally random movement when nothing is patched (chapter 6, LED 5). In LPG mode the TIMBRE and MORPH attenuverters set LPG colour (or cutoff) and decay, and with a filter the FM attenuverter sets the resonance. In range mode the FM attenuverter selects the pitch range (chapters 4 and 5). In sequencer mode they set density, length and speed (chapter 8).</td></tr>
+  <tr><td>FREQUENCY</td><td>Pitch. Its range depends on the pitch range (chapter 5). With the quantizer on, the knob picks the root in semitones (chapter 6).</td></tr>
+  <tr><td>HARMONICS / TIMBRE / MORPH</td><td>The three sound parameters of the active model (see chapter 10).</td></tr>
+  <tr><td>Attenuverters (3 small knobs)</td><td>Amount of the CV at FM, TIMBRE and MORPH. For TIMBRE and MORPH optionally random movement when nothing is patched (chapter 6, LED 5). In LPG mode the TIMBRE and MORPH attenuverters set LPG colour (or cutoff) and decay, and with a filter the FM attenuverter sets the resonance. In range mode the FM attenuverter selects the pitch range (chapters 4 and 5). In the view of a sequencer they set its values (chapters 8 and 9).</td></tr>
   <tr><td>MODEL input</td><td>Default: model selection by CV. Alternative: TWIST or cutoff by CV (menu, LED 3).</td></tr>
-  <tr><td>TRIG input</td><td>Fires the internal envelope and the low-pass gate (LPG). Alternative: gate mode (menu, LED 2). While the sequencer runs, TRIG is its clock input (chapter 8).</td></tr>
+  <tr><td>TRIG input</td><td>Fires the internal envelope and the low-pass gate (LPG). Alternative: gate mode (menu, LED 2). While a sequencer runs, TRIG is its clock input (chapters 8 and 9).</td></tr>
   <tr><td>LEVEL input</td><td>Opens the LPG (volume and brightness); with TRIG it acts as accent/velocity. Alternative: LPG decay (menu, LED 4). With a filter (menu, LED 7) LEVEL moves the cutoff.</td></tr>
-  <tr><td>V/OCT input</td><td>Pitch, 1 V per octave.</td></tr>
+  <tr><td>V/OCT input</td><td>Pitch, 1 V per octave. While a sequencer runs with the quantizer on: root in semitones. With the quantizer off: randomness of the steps (chapter 8.7) or lock of the Turing Machine (chapter 9.4).</td></tr>
   <tr><td>FM, HARMONICS, TIMBRE, MORPH inputs</td><td>Modulation of the respective parameters.</td></tr>
   <tr><td>OUT</td><td>Main output.</td></tr>
   <tr><td>AUX</td><td>A variant or by-product of the main signal. Alternative: sub-oscillator (menu, LED 1).</td></tr>
@@ -154,41 +153,74 @@
   <li><b>Only TRIG patched:</b> every trigger "pings" the LPG and the sound decays with the set decay time.</li>
   <li><b>Only LEVEL patched:</b> the voltage at LEVEL opens the LPG directly, like a VCA with a filter.</li>
   <li><b>TRIG and LEVEL patched:</b> TRIG fires, LEVEL sets the strike strength (accent).</li>
-  <li>Inharmonic String, Modal Resonator and the three drums (red bank, LED 4–8) have their own envelope and bypass the LPG.</li>
+  <li>Some models have their own envelope and bypass the LPG: Inharmonic String, Modal Resonator, Struck Bell and all drums except Cymbal.</li>
   <li><b>Sequencer on:</b> the sequencer pings the LPG itself on every step, as if a cable were patched into TRIG.</li>
 </ul>
 
-<h3>Filters instead of the LPG <span class="new">NEW in 1.3</span></h3>
+<h3>Filters instead of the LPG</h3>
 <p>In the options menu (LED 7) you replace the LPG on the OUT output with one of five filters. The LPG's envelope stays: TRIG, gate mode, decay and the sequencer work as usual, only the sound of the filter changes.</p>
 <table>
   <tr><th style="width:20%">Menu LED 7</th><th style="width:14%">Filter</th><th>Sound</th></tr>
   <tr><td><span class="dot r"></span> Red</td><td>LPG</td><td>The original low-pass gate (default).</td></tr>
   <tr><td><span class="dot g"></span> Green</td><td>Ladder</td><td>Low-pass with 24 dB per octave, round and full in the bass. At full resonance it whistles on its own (self-oscillation).</td></tr>
-  <tr><td><span class="dot y"></span> Orange</td><td>303</td><td>Low-pass in the style of the TB-303: squelchy, squeaky resonance. Does not self-oscillate.</td></tr>
+  <tr><td><span class="dot y"></span> Yellow</td><td>303</td><td>Low-pass in the style of the TB-303: squelchy, squeaky resonance. Does not self-oscillate.</td></tr>
   <tr><td><span class="dot r blink"></span> Red blinking</td><td>High-pass</td><td>12 dB per octave, removes the bass. With resonance it emphasizes the cutoff frequency.</td></tr>
   <tr><td><span class="dot g blink"></span> Green blinking</td><td>LP↔HP</td><td>One knob like a DJ filter: low-pass to the left, open in the middle, high-pass to the right.</td></tr>
-  <tr><td><span class="dot y blink"></span> Orange blinking</td><td>Comb</td><td>Comb filter: metallic, pitched resonances from about 95 Hz to 6 kHz. Here the resonance is the feedback. Turned far up, the comb rings on like a struck string.</td></tr>
+  <tr><td><span class="dot y blink"></span> Yellow blinking</td><td>Comb</td><td>Comb filter: metallic, pitched resonances from about 95 Hz to 6 kHz. Here the resonance is the feedback. Turned far up, the comb rings on like a struck string.</td></tr>
 </table>
 <ul>
   <li><b>Setting it up:</b> click left (LPG mode, chapter 4). The TIMBRE attenuverter sets the cutoff, the FM attenuverter the resonance, the MORPH attenuverter the decay.</li>
   <li><b>Nothing in TRIG and LEVEL:</b> the filter runs continuously at the set cutoff. You turn it like a normal filter.</li>
   <li><b>TRIG patched</b> (or sequencer on): every trigger opens the filter up to the set cutoff. As the note decays it closes by up to 4½ octaves along with the volume. The high-pass gets thinner instead, and the comb keeps its pitch.</li>
   <li><b>LEVEL patched:</b> the voltage moves the cutoff, while the trigger handles the volume. This applies as long as menu LED 4 is set to level. With LPG decay, LEVEL keeps controlling the decay.</li>
-  <li><b>MODEL input:</b> with menu LED 3 on orange, the CV there moves the cutoff as well.</li>
+  <li><b>MODEL input:</b> with menu LED 3 on yellow, the CV there moves the cutoff as well.</li>
   <li>The filter only acts on <b>OUT</b>. AUX still goes through the LPG, and the sub-oscillator bypasses it as before.</li>
-  <li>Models with their own envelope (Inharmonic String, Modal Resonator, the drums) go through the filter, but without its envelope: the cutoff stays fixed there.</li>
+  <li>Models with their own envelope (see above) go through the filter, but without its envelope: the cutoff stays fixed there.</li>
 </ul>
 
 <!-- ============ 3 SELECTING MODELS ============ -->
-<h2>3. Selecting models</h2>
-<p>The 32 models sit in four banks of eight. The <b>LED colour</b> shows the bank, the <b>LED position</b> (1–8) the model within the bank.</p>
-<table>
-  <tr><th style="width:18%">Bank</th><th>Contents</th></tr>
-  <tr><td><span class="bank y">Yellow</span></td><td>The models added with firmware 1.1/1.2: VA + VCF, Phase Distortion, 3× 6-op FM, Wave Terrain, String Machine, Chiptune</td></tr>
-  <tr><td><span class="bank g">Green</span></td><td>Pitched models: Virtual Analog, Waveshaping, 2-op FM, Granular Formant, Harmonic, Wavetable, Chords, Toy</td></tr>
-  <tr><td><span class="bank r">Red</span></td><td>Noise and percussion: Swarm, Filtered Noise, Particle Noise, Inharmonic String, Modal Resonator, Bass Drum, Snare, Hi-Hat</td></tr>
-  <tr><td><span class="bank or">Orange</span></td><td>Basic waveforms and wavetables: Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic, Wavetable Scale Stack, Wavetable Diatonic Chord, Rulefield</td></tr>
+<h2>3. Sound sets and selecting models</h2>
+<p>There are three firmwares with 32 models each. Pick one and install it; you can change at any time (chapter 1). The models sit in four banks of eight. The <b>LED colour</b> shows the bank, the <b>LED position</b> (1–8) the model.</p>
+<h3>Original</h3>
+<p>The classic Plaits models (23 of the 24 from Plaits 1.2, without Speech), plus Toy and a bank of basic waves and wavetables. <span class="small"><span class="k">padbangers-plaits-2.0.wav</span></span></p>
+<table style="break-inside: avoid">
+  <tr><th style="width:6%">LED</th><th><span class="bank or">Orange</span><br><span class="small">Basic waves &amp; wavetables</span></th><th><span class="bank g">Green</span><br><span class="small">Pitched</span></th><th><span class="bank r">Red</span><br><span class="small">Noise &amp; percussion</span></th><th><span class="bank y">Yellow</span><br><span class="small">Classics &amp; FM</span></th></tr>
+  <tr><td>1</td><td>Morph</td><td>Virtual Analog</td><td>Swarm</td><td>VA + VCF</td></tr>
+  <tr><td>2</td><td>Saw Square</td><td>Waveshaping</td><td>Filtered Noise</td><td>Phase Distortion</td></tr>
+  <tr><td>3</td><td>CSaw</td><td>2-op FM</td><td>Particle Noise</td><td>6-op FM bank A</td></tr>
+  <tr><td>4</td><td>Sub Osc</td><td>Granular Formant</td><td>Inharmonic String</td><td>6-op FM bank B</td></tr>
+  <tr><td>5</td><td>Wave Paraphonic</td><td>Harmonic Oscillator</td><td>Modal Resonator</td><td>6-op FM bank C</td></tr>
+  <tr><td>6</td><td>Wavetable Scale Stack</td><td>Wavetable</td><td>Analog Bass Drum</td><td>Wave Terrain</td></tr>
+  <tr><td>7</td><td>Wavetable Diatonic Chord</td><td>Chords</td><td>Analog Snare</td><td>String Machine</td></tr>
+  <tr><td>8</td><td>Rulefield</td><td>Toy</td><td>Analog Hi-Hat</td><td>Chiptune</td></tr>
 </table>
+<h3 style="break-before:page">Alt Sounds</h3>
+<p>Pads, experimental voices, bass, lead and percussion from the Palette collection. <span class="small"><span class="k">padbangers-plaits-alt_sounds-2.0.wav</span></span></p>
+<table style="break-inside: avoid">
+  <tr><th style="width:6%">LED</th><th><span class="bank or">Orange</span><br><span class="small">Percussion</span></th><th><span class="bank g">Green</span><br><span class="small">Pads &amp; chords</span></th><th><span class="bank r">Red</span><br><span class="small">Experimental</span></th><th><span class="bank y">Yellow</span><br><span class="small">Bass &amp; lead</span></th></tr>
+  <tr><td>1</td><td>Kick</td><td>Wavetable Diatonic Chord</td><td>GENDY</td><td>Acid</td></tr>
+  <tr><td>2</td><td>Snare</td><td>Diatonic Chord</td><td>Pulsar</td><td>VA + VCF</td></tr>
+  <tr><td>3</td><td>Analog Clap</td><td>String Machine</td><td>Scanned</td><td>CSaw</td></tr>
+  <tr><td>4</td><td>Cymbal</td><td>Helix</td><td>Glisson</td><td>Saw Swarm</td></tr>
+  <tr><td>5</td><td>Analog Percussion</td><td>Phase Distortion</td><td>Loopback</td><td>Sub Osc</td></tr>
+  <tr><td>6</td><td>Skins</td><td>Wave Terrain</td><td>Undertow</td><td>Raw FM</td></tr>
+  <tr><td>7</td><td>Metalwork</td><td>Bowed</td><td>Spectral Spiral</td><td>Fold</td></tr>
+  <tr><td>8</td><td>Shakers</td><td>Reed Pipe</td><td>Rulefield</td><td>Supersaw Chords</td></tr>
+</table>
+<h3>Techno</h3>
+<p>Chosen for techno: pressure, bass and acid, stabs and industrial. <span class="small"><span class="k">padbangers-plaits-techno-2.0.wav</span></span></p>
+<table style="break-inside: avoid">
+  <tr><th style="width:6%">LED</th><th><span class="bank or">Orange</span><br><span class="small">Industrial</span></th><th><span class="bank g">Green</span><br><span class="small">Pressure</span></th><th><span class="bank r">Red</span><br><span class="small">Bass &amp; acid</span></th><th><span class="bank y">Yellow</span><br><span class="small">Stabs &amp; melodic</span></th></tr>
+  <tr><td>1</td><td>Loopback</td><td>Saw Square</td><td>Acid</td><td>Chords</td></tr>
+  <tr><td>2</td><td>Saw Comb</td><td>Virtual Analog</td><td>VA + VCF</td><td>Supersaw Chords</td></tr>
+  <tr><td>3</td><td>Ring Mod</td><td>2-op FM</td><td>Undertow</td><td>Wave Paraphonic</td></tr>
+  <tr><td>4</td><td>Modal Resonator</td><td>Sub Osc</td><td>Phase Distortion</td><td>Wavetable Diatonic Chord</td></tr>
+  <tr><td>5</td><td>Filtered Noise</td><td>CSaw</td><td>Fold</td><td>String Machine</td></tr>
+  <tr><td>6</td><td>Particle Noise</td><td>Morph</td><td>Dual Sync</td><td>Swarm</td></tr>
+  <tr><td>7</td><td>Pulsar</td><td>Triple</td><td>Saw Swarm</td><td>Wavetable</td></tr>
+  <tr><td>8</td><td>Helix</td><td>Waveshaping</td><td>Raw FM</td><td>Struck Bell</td></tr>
+</table>
+<h3>Selecting</h3>
 <ul>
   <li><b>Left button (double-click):</b> changes the bank in the order orange → green → red → yellow → orange …. You land on the model that was last active in that bank.</li>
   <li><b>Orange</b> sits between red and yellow. Plaits mixes it from the two LED colours, so it looks a little redder than the yellow of the yellow bank.</li>
@@ -206,9 +238,9 @@
 <p>An attenuverter only changes the hidden parameter once you move it a little; after that the value follows the attenuverter. While the mode is active, its modulation amount holds. When you leave the mode it does not jump to the new position: as soon as you turn the attenuverter again, it gently catches up.</p>
 <table>
   <tr><th style="width:30%">Gesture</th><th>Effect</th><th style="width:26%">Display</th></tr>
-  <tr><td>Click left, then <b>TIMBRE attenuverter</b></td><td><b>LPG colour:</b> from filtered (VCFA, gets darker as it decays) to a pure VCA (only quieter, same brightness).<br><span class="new">NEW in 1.3</span> With a filter (menu LED 7): <b>cutoff</b>. For the LP↔HP filter the middle is open.</td><td>LEDs 1–4 yellow as a bar, <b>green</b> with a filter</td></tr>
+  <tr><td>Click left, then <b>TIMBRE attenuverter</b></td><td><b>LPG colour:</b> from filtered (VCFA, gets darker as it decays) to a pure VCA (only quieter, same brightness).<br> With a filter (menu LED 7): <b>cutoff</b>. For the LP↔HP filter the middle is open.</td><td>LEDs 1–4 yellow as a bar, <b>green</b> with a filter</td></tr>
   <tr><td>Click left, then <b>MORPH attenuverter</b></td><td><b>Decay:</b> decay time of the LPG and the internal envelope, from short and percussive to long.</td><td>LEDs 5–8 yellow as a bar</td></tr>
-  <tr><td>Click left, then <b>FM attenuverter</b> <span class="small">(filters only)</span></td><td><span class="new">NEW in 1.3</span> <b>Resonance</b>, the feedback for the comb. With the LPG the FM attenuverter has no function here.</td><td>LEDs 1–4 <b>red</b> as a bar while you turn and for 1 s after</td></tr>
+  <tr><td>Click left, then <b>FM attenuverter</b> <span class="small">(filters only)</span></td><td> <b>Resonance</b>, the feedback for the comb. With the LPG the FM attenuverter has no function here.</td><td>LEDs 1–4 <b>red</b> as a bar while you turn and for 1 s after</td></tr>
   <tr><td>Click right, then <b>FM attenuverter</b></td><td><b>Pitch range</b> (octave mode etc., see chapter 5).</td><td>Pattern per range</td></tr>
 </table>
 
@@ -218,15 +250,15 @@
 <table>
   <tr><th style="width:6%">#</th><th style="width:24%">Range</th><th>FREQUENCY controls …</th><th style="width:28%">LED display</th></tr>
   <tr><td>1</td><td>Low / LFO</td><td>very low frequencies down to the LFO range. For Plaits as a modulation source or for slow, pulsing textures.</td><td>All yellow, a "gap" moves</td></tr>
-  <tr><td>2–9</td><td>C0 … C7 ± 7 semitones</td><td>±7 semitones around the C of the chosen octave. As on the original: fine-grained and hard to detune.</td><td>One LED (1–8) = octave 0–7</td></tr>
+  <tr><td>2–9</td><td>C0 … C7 ± 7 semitones</td><td>±7 semitones around the C of the chosen octave. As on the original: fine-grained and hard to detune. With the quantizer on, in semitones, so all twelve roots are within reach.</td><td>One LED (1–8) = octave 0–7</td></tr>
   <tr><td>10</td><td><b>Octave mode</b> (new)</td><td>Snaps to <b>9 octave steps</b> around a fixed root. The root is the pitch that was sounding when you entered this mode. Plaits stays reliably in tune and you only switch octaves.</td><td>LEDs blink alternately</td></tr>
-  <tr><td>11</td><td><b>Fine tuning</b> (new)</td><td>±1 semitone around the current pitch. Ideal for tuning Plaits exactly to other oscillators. The value is saved.</td><td>All LEDs pulse</td></tr>
-  <tr><td>12</td><td>Full range (default)</td><td>All 8 octaves, C0 to C8.</td><td>All LEDs lit</td></tr>
+  <tr><td>11</td><td><b>Fine tuning</b> (new)</td><td>±1 semitone around the current pitch. Ideal for tuning Plaits exactly to other oscillators. The value is saved and applies to all roots when the quantizer is on.</td><td>All LEDs pulse</td></tr>
+  <tr><td>12</td><td>Full range (default)</td><td>All 8 octaves, C0 to C8. With the quantizer on, in semitones.</td><td>All LEDs lit</td></tr>
 </table>
-<div class="box tip"><b>Tuning in two steps:</b> first pick range 11 (fine tuning) and tune Plaits exactly with FREQUENCY, for example to C with a tuner. Then switch to range 10 (octave mode). FREQUENCY now only switches clean octaves and the tuning is kept, even across power cycles.</div>
+<div class="box tip"><b>Tuning:</b> pick range 11 (fine tuning) and tune Plaits exactly with FREQUENCY, for example to C with a tuner. Then pick another range. In octave mode FREQUENCY only switches clean octaves of that note. With the quantizer on, the tuning is kept in all ranges, even across power cycles. It only changes when you turn FREQUENCY in fine tuning.</div>
 
 <!-- ============ 6 OPTIONS MENU ============ -->
-<h2>6. The options menu</h2>
+<h2>6. The options menu and the quantizer</h2>
 <h3>Operation</h3>
 <ol>
   <li><b>Open:</b> press both buttons briefly at the same time and release. All 8 LEDs become menu items.</li>
@@ -234,44 +266,47 @@
   <li><b>Change the value:</b> the right button steps the value of the selected item.</li>
   <li><b>Save and close:</b> press both buttons at the same time. The settings are kept after power-off.</li>
 </ol>
-<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> orange = drift, <span class="dot g"></span> green = step. The sub-oscillator shows the octave as a colour (<span class="dot g"></span> green = −1 octave, <span class="dot y"></span> orange = −2 octaves): steady = square, gently pulsing = sine. Throughout the menu, red stands for the original setting. Items with more than three values (LED 7) show the colours steady first and then blinking.</p>
+<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> yellow = drift, <span class="dot g"></span> green = step. Throughout the menu, red stands for the original setting. LED 6 shows <span class="dot g"></span> green = step sequencer, <span class="dot" style="background:#ff8c1a"></span> orange = Turing Machine. Items with more than three values show the colours steady first, then blinking and finally blinking fast.</p>
 
 <h3>The menu items</h3>
 <table>
   <tr><th style="width:9%">LED</th><th style="width:20%">Setting</th><th style="width:30%">Values</th><th>What it does</th></tr>
-  <tr><td><b>1</b></td><td>AUX output</td><td><span class="dot r"></span> Normal (off)<br><span class="dot g"></span> Sub-oscillator (on)</td><td><b>Normal:</b> AUX carries the model's own variant (see chapter 9).<br><b>Sub-oscillator:</b> AUX carries a simple wave that follows the pitch of Plaits. Set shape and octave under LED 6. That LED only lights while the sub-oscillator is active.</td></tr>
+  <tr><td><b>1</b></td><td>AUX output</td><td><span class="dot r"></span> Normal (default)<br><span class="dot g"></span> Sub: square, −1 octave<br><span class="dot y"></span> Sub: square, −2 octaves<br><span class="dot g blink"></span> Sub: sine, −1 octave<br><span class="dot y blink"></span> Sub: sine, −2 octaves<br><span class="small">(striped = gently pulsing)</span></td><td><b>Normal:</b> AUX carries the model's own variant (see chapter 10).<br><b>Sub:</b> AUX carries a sub-oscillator that follows the pitch of Plaits.<br><b>Important:</b> the sub-oscillator does <b>not</b> run through the LPG. It always sounds, even when OUT decays after a trigger. For percussive sub basses, send AUX through an external VCA or mix it with OUT before a VCA.</td></tr>
   <tr><td><b>2</b></td><td>TRIG input</td><td><span class="dot r"></span> Trigger (off)<br><span class="dot g"></span> Gate (on)</td><td><b>Trigger:</b> as on the original. The rising edge fires and the sound decays with the decay time, however long the signal stays high.<br><b>Gate:</b> the sound stays open as long as the gate is high and decays with the decay time after release. Plaits then behaves like a voice with sustain. Only works with a cable in TRIG.</td></tr>
-  <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST<br><span class="dot y"></span> Cutoff <span class="new">NEW</span></td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.<br><b>Cutoff:</b> the CV moves the cutoff of the filter (LED 7), or the colour of the LPG. Model selection by CV and TWIST are off.</td></tr>
+  <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST<br><span class="dot y"></span> Cutoff</td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.<br><b>Cutoff:</b> the CV moves the cutoff of the filter (LED 7), or the colour of the LPG. Model selection by CV and TWIST are off.</td></tr>
   <tr><td><b>4</b></td><td>LEVEL input</td><td><span class="dot r"></span> Level (off)<br><span class="dot g"></span> LPG decay (on)</td><td><b>Level:</b> as on the original (LPG opening or accent). With a filter (LED 7), LEVEL moves the cutoff instead.<br><b>LPG decay:</b> the CV at LEVEL is added to the set decay time, so you can modulate the decay per note, for example with a random voltage or velocity. Only works with a cable in TRIG. LEVEL then no longer controls the volume.</td></tr>
-  <tr><td><b>5</b></td><td>Unpatched attenuverters<br><span class="small">(TIMBRE and MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift (orange)<br><span class="dot g"></span> Step</td><td>Applies only to the TIMBRE and MORPH attenuverters, and only while <b>nothing is patched</b> into the matching CV input.<br><b>Original:</b> as in Plaits 1.2. With TRIG patched, the attenuverter sets how much the internal envelope modulates the parameter.<br><b>Drift:</b> the parameter wanders slowly and constantly around the knob position.<br><b>Step:</b> on every trigger at TRIG the parameter jumps to a new random value and holds it until the next trigger.<br>The attenuverter sets the amount: <b>centre = no movement</b>. The further from the centre, the wider the range, and for Drift also the faster. <b>To the left</b> the values mostly stay close to the knob position with occasional outliers. <b>To the right</b> they spread over the whole range.</td></tr>
-  <tr><td><b>6</b></td><td>Sub-oscillator<br><span class="small">(only visible when LED 1 = sub)</span></td><td><span class="dot g"></span> Square, −1 octave (default)<br><span class="dot y"></span> Square, −2 octaves<br><span class="dot g blink"></span> Sine, −1 octave<br><span class="dot y blink"></span> Sine, −2 octaves<br><span class="small">(striped = gently pulsing)</span></td><td>Waveform and octave of the sub-oscillator.<br><b>Important:</b> the sub-oscillator does <b>not</b> run through the LPG. It always sounds, even when OUT decays after a trigger. For percussive sub basses, send AUX through an external VCA or mix it with OUT before a VCA.</td></tr>
-  <tr><td><b>7</b></td><td>Filter <span class="new">NEW</span></td><td><span class="dot r"></span> LPG (default)<br><span class="dot g"></span> Ladder<br><span class="dot y"></span> 303<br><span class="dot r blink"></span> High-pass<br><span class="dot g blink"></span> LP↔HP<br><span class="dot y blink"></span> Comb<br><span class="small">(striped = blinking)</span></td><td>What works on the OUT output instead of the LPG. Chapter 2 ("Filters instead of the LPG") describes the filters and how to use them.</td></tr>
-  <tr><td><b>8</b></td><td>Quantizer <span class="new">NEW</span></td><td><span class="dot r"></span> off (default)<br><span class="dot g"></span> Minor<br><span class="dot y"></span> Hungarian minor<br><span class="dot r blink"></span> Minor pentatonic<br><span class="dot g blink"></span> Lydian<br><span class="dot y blink"></span> Phrygian<br><span class="small">(striped = blinking)</span></td><td>Snaps the pitch at V/OCT to the chosen scale. The step sequencer plays in the same scale. Details in the next section.</td></tr>
+  <tr><td><b>5</b></td><td>Unpatched attenuverters<br><span class="small">(TIMBRE and MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift<br><span class="dot g"></span> Step</td><td>Applies only to the TIMBRE and MORPH attenuverters, and only while <b>nothing is patched</b> into the matching CV input.<br><b>Original:</b> as in Plaits 1.2. With TRIG patched, the attenuverter sets how much the internal envelope modulates the parameter.<br><b>Drift:</b> the parameter wanders slowly and constantly around the knob position.<br><b>Step:</b> on every trigger at TRIG the parameter jumps to a new random value and holds it until the next trigger.<br>The attenuverter sets the amount: <b>centre = no movement</b>. The further from the centre, the wider the range, and for Drift also the faster. <b>To the left</b> the values mostly stay close to the knob position with occasional outliers. <b>To the right</b> they spread over the whole range.</td></tr>
+  <tr><td><b>6</b></td><td>Sequencer <span class="new">NEW</span></td><td><span class="dot g"></span> Step sequencer (default)<br><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>Which sequencer starts when you <b>hold left for 1 s</b>. You can also switch while one is running: the other takes over at once. Both keep their own settings (chapters 8 and 9).</td></tr>
+  <tr><td><b>7</b></td><td>Filter</td><td><span class="dot r"></span> LPG (default)<br><span class="dot g"></span> Ladder<br><span class="dot y"></span> 303<br><span class="dot r blink"></span> High-pass<br><span class="dot g blink"></span> LP↔HP<br><span class="dot y blink"></span> Comb<br><span class="small">(striped = blinking)</span></td><td>What works on the OUT output instead of the LPG. Chapter 2 ("Filters instead of the LPG") describes the filters and how to use them.</td></tr>
+  <tr><td><b>8</b></td><td>Quantizer</td><td><span class="dot r"></span> off<br><span class="dot g"></span> Phrygian<br><span class="dot y"></span> Dorian<br><span class="dot r blink"></span> Minor<br><span class="dot g blink"></span> Minor Pentatonic<br><span class="dot y blink"></span> Harmonic Minor<br><span class="dot r blink"></span> Minor seventh chord <span class="small">(fast)</span><br><span class="dot g blink"></span> Chromatic <span class="small">(fast)</span><br><span class="small">(striped = blinking)</span></td><td>Snaps V/OCT to the chosen scale and FREQUENCY to semitones. Both sequencers play in this scale. Details in the next section.</td></tr>
 </table>
 <div class="box"><b>Note:</b> the menu remembers which item you edited last and opens there next time.</div>
 
-<h3>The quantizer (LED 8) <span class="new">NEW in 1.4</span></h3>
+<h3>The quantizer (LED 8)</h3>
 <p>The quantizer snaps the voltage at <b>V/OCT</b> to the notes of a scale. A keyboard, an external sequencer or a random voltage then always plays in key. Each note moves to the nearest scale note; exactly halfway between two, the lower one wins.</p>
 <table>
   <tr><th style="width:20%">Menu LED 8</th><th style="width:22%">Scale</th><th style="width:22%">Notes (from C)</th><th>Sound</th></tr>
-  <tr><td><span class="dot r"></span> Red</td><td>off</td><td>–</td><td>No quantizing, as before. The sequencer plays Hungarian minor.</td></tr>
-  <tr><td><span class="dot g"></span> Green</td><td>Minor</td><td>C D E♭ F G A♭ B♭</td><td>Natural minor, dark and familiar.</td></tr>
-  <tr><td><span class="dot y"></span> Yellow</td><td>Hungarian minor</td><td>C D E♭ F♯ G A♭ B</td><td>Two augmented seconds, oriental.</td></tr>
-  <tr><td><span class="dot r blink"></span> Red blinking</td><td>Minor pentatonic</td><td>C E♭ F G B♭</td><td>Five notes, nothing sounds wrong. Ideal for random voltages.</td></tr>
-  <tr><td><span class="dot g blink"></span> Green blinking</td><td>Lydian</td><td>C D E F♯ G A B</td><td>Major with a raised fourth, floating and bright.</td></tr>
-  <tr><td><span class="dot y blink"></span> Yellow blinking</td><td>Phrygian</td><td>C D♭ E♭ F G A♭ B♭</td><td>Minor with a flat second, gloomy, good for dub.</td></tr>
+  <tr><td><span class="dot r"></span> Red</td><td>off</td><td>–</td><td>Continuous, no quantizing.</td></tr>
+  <tr><td><span class="dot g"></span> Green</td><td>Phrygian</td><td>C D♭ E♭ F G A♭ B♭</td><td>Minor with a flat second, gloomy.</td></tr>
+  <tr><td><span class="dot y"></span> Yellow</td><td>Dorian</td><td>C D E♭ F G A B♭</td><td>Minor with a major sixth, a little brighter.</td></tr>
+  <tr><td><span class="dot r blink"></span> Red blinking</td><td>Minor</td><td>C D E♭ F G A♭ B♭</td><td>Natural minor.</td></tr>
+  <tr><td><span class="dot g blink"></span> Green blinking</td><td>Minor Pentatonic</td><td>C E♭ F G B♭</td><td>Five notes, nothing sounds wrong.</td></tr>
+  <tr><td><span class="dot y blink"></span> Yellow blinking</td><td>Harmonic Minor</td><td>C D E♭ F G A♭ B</td><td>Minor with a leading note, dramatic.</td></tr>
+  <tr><td><span class="dot r blink"></span> Red blinking <b>fast</b></td><td>Minor seventh chord</td><td>C E♭ G B♭</td><td>Chord tones only, ideal for basslines.</td></tr>
+  <tr><td><span class="dot g blink"></span> Green blinking <b>fast</b></td><td>Chromatic</td><td>all 12 notes</td><td>Semitones, atonal.</td></tr>
 </table>
 <ul>
-  <li><b>Root:</b> 0 V at V/OCT is the root, and that comes from <b>FREQUENCY</b> (or octave mode and fine tuning). FREQUENCY itself is not quantized. With FREQUENCY on A, the quantizer snaps to A minor, A Lydian and so on.</li>
+  <li><span class="new">NEW</span> <b>Root:</b> the root comes from <b>FREQUENCY</b>, and the knob now snaps to semitones. Turn it from C to A and everything plays in A. This is easiest in one of the ranges C0 to C7 (chapter 5), where the knob covers ±7 semitones. The LFO range stays stepless.</li>
+  <li><span class="new">NEW</span> <b>Tuning:</b> in fine tuning (range 11) FREQUENCY moves the pitch steplessly by up to ±1 semitone. This tuning then applies to every root. If you go further than half a semitone, the next semitone counts as the root.</li>
   <li><b>No flutter:</b> a voltage right at the border between two notes does not jump back and forth. The note changes only once the voltage passes the border by about 0.1 semitone.</li>
-  <li><b>With the sequencer:</b> the sequencer plays in the chosen scale (section 8.7). If you transpose it through V/OCT, the result is quantized, so the melody stays in the scale.</li>
-  <li><b>Quick on and off:</b> outside the menu, <b>holding right for 1 s</b> turns the quantizer on and off, in sequencer mode too. It always comes back with the scale last chosen in the menu (minor the very first time). To confirm, LEDs 1+3+5+7 and 2+4+6+8 blink in turn in the colour of the scale, twice for the scales that blink in the menu. When it turns off they blink red.</li>
+  <li><b>With the sequencers:</b> both play in the chosen scale. V/OCT moves the root in semitones, and the pattern or loop moves in parallel. When the quantizer is off, the step sequencer plays Hungarian minor and the notes of the Turing Machine are stepless. V/OCT then controls the randomness of the steps or the lock, not the pitch.</li>
+  <li><b>Quick on and off:</b> outside the menu, <b>holding right for 1 s</b> turns the quantizer on and off, in the view of the step sequencer too. In the Turing view this gesture writes zeros; leave it with a left click first. It always comes back with the scale last chosen in the menu (Phrygian the very first time). To confirm, LEDs 1+3+5+7 and 2+4+6+8 blink in turn in the colour of the scale, twice for blinking scales and three times for fast-blinking ones. When it turns off they blink red.</li>
   <li>After a firmware update the quantizer is <b>off</b>.</li>
 </ul>
 
 <!-- ============ 7 TWIST ============ -->
 <h2>7. TWIST – the fourth sound parameter</h2>
-<p>Besides HARMONICS, TIMBRE and MORPH every model has a fourth parameter: <b>TWIST</b>. It reaches a value that is fixed in the original firmware. What TWIST does for each model is listed in chapter 9 in the "TWIST" row.</p>
+<p>Besides HARMONICS, TIMBRE and MORPH every model has a fourth parameter: <b>TWIST</b>. It reaches a value that is fixed in the original firmware. What TWIST does for each model is listed in chapter 10 in the "TWIST" row.</p>
 <p>TWIST has no knob of its own. You control it only by <b>control voltage (CV) through the MODEL input</b>.</p>
 
 <h3>Turning TWIST on</h3>
@@ -287,7 +322,7 @@
 <table>
   <tr><th style="width:32%">At the MODEL input</th><th>Result</th></tr>
   <tr><td>no cable or 0 V</td><td>TWIST in the centre: <b>exactly the original sound</b> of the model</td></tr>
-  <tr><td>positive voltage</td><td>TWIST moves towards the <b>second-named</b> end of the description in chapter 9. Example VA + VCF "from clean to overdriven": towards overdriven.</td></tr>
+  <tr><td>positive voltage</td><td>TWIST moves towards the <b>second-named</b> end of the description in chapter 10. Example VA + VCF "from clean to overdriven": towards overdriven.</td></tr>
   <tr><td>negative voltage</td><td>TWIST moves towards the <b>first-named</b> end (in the example: towards clean).</td></tr>
   <tr><td>bipolar signal (e.g. LFO ±)</td><td>TWIST swings around the original setting</td></tr>
   <tr><td>unipolar signal (e.g. envelope 0…+V)</td><td>TWIST moves in one direction only and returns to the centre</td></tr>
@@ -304,13 +339,13 @@
 
 <!-- ============ 8 STEP SEQUENCER ============ -->
 <h2 class="pb">8. The step sequencer</h2>
-<p>Padbangers Plaits contains a <b>generative step sequencer</b> with 16 steps. It plays melodies in <b>Hungarian minor</b> or in the quantizer's scale (menu LED 8), with any of the 32 models. You do not program single notes. The sequencer makes a pattern, and you shape it with three values: <b>density</b> (how many steps play), <b>length</b> (after how many steps it repeats) and <b>speed</b>. If you don't like a pattern, you roll a new one.</p>
+<p>The <b>step sequencer</b> is one of the two built-in sequencers. Menu <b>LED 6</b> is <span class="dot g"></span> green for it, which is the default. It is generative and has 16 steps. It plays melodies in <b>Hungarian minor</b> or in the quantizer's scale (menu LED 8), with any of the 32 models. You do not program single notes. The sequencer makes a pattern, and you shape it with three values: <b>density</b> (how many steps play), <b>length</b> (after how many steps it repeats) and <b>speed</b>. If you don't like a pattern, you roll a new one.</p>
 
 <h3>8.1 How the sequencer works</h3>
 <p>The sequencer behaves like an external sequencer that is already inside the module. It feeds three things to Plaits:</p>
 <ul>
   <li><b>Gate:</b> on every step that plays, the model is struck, exactly as with a cable at TRIG. A gate lasts half a step.</li>
-  <li><b>Pitch:</b> the note of the step is added to the pitch set by FREQUENCY and V/OCT.</li>
+  <li><b>Pitch:</b> the note of the step is added to the root. FREQUENCY sets the root, together with V/OCT when the quantizer is on.</li>
   <li><b>Accent:</b> accented steps sound louder and, depending on the model, brighter or harder.</li>
 </ul>
 <p>The <b>TRIG input</b> becomes the clock. With nothing patched into TRIG, the sequencer runs on its internal clock (120 BPM). The sound is still set by the selected model with all its knobs.</p>
@@ -319,7 +354,7 @@
 <h3>8.2 Turning it on and playing it</h3>
 <p>The sequencer has its own <b>sequencer mode</b>. In it the TIMBRE, FM and MORPH attenuverters belong to the sequencer, and the buttons take on other jobs. You can leave the mode without stopping the sequencer: it keeps playing, and buttons and attenuverters work as usual again.</p>
 <ol>
-  <li><b>Turn it on:</b> <b>hold the left button for 1 s</b>. The sequencer starts at step 1 right away, Plaits is in sequencer mode and the LEDs are dark.</li>
+  <li><b>Turn it on:</b> <b>hold the left button for 1 s</b>. The sequencer starts at step 1 right away, Plaits is in sequencer mode, and a green light follows the steps from LED 1 to 8, twice per pass for 16 steps.</li>
   <li><b>Set it up:</b> just turn the attenuverters, no button needed:
     <table style="margin-top:3pt">
       <tr><th style="width:28%">Attenuverter</th><th style="width:22%">Value</th><th>Display</th></tr>
@@ -327,7 +362,7 @@
       <tr><td>FM</td><td><b>Length</b> 1–16</td><td>yellow bar from the top (one LED = 2 steps)</td></tr>
       <tr><td>MORPH</td><td><b>Speed</b> 1/2 … 1/32T</td><td>red bar from the top (one LED per speed), blinking for triplets</td></tr>
     </table>
-    A value only changes once you move its attenuverter a little. The LEDs then show it for 1.5 s and go dark again. Then it is saved.</li>
+    A value only changes once you move its attenuverter a little. The LEDs then show it for 1.5 s, then the running light again. Then it is saved.</li>
   <li><b>New pattern:</b> <b>click the right button</b>. The new pattern arrives after about 0.3 s, which is how long Plaits waits for a possible double-click (next model). To confirm, the LEDs briefly blink yellow in turn. It is saved at once.</li>
   <li><b>Next model:</b> <b>double-click the right button</b>, as outside sequencer mode. The pattern keeps running.</li>
   <li><b>Next bank:</b> <b>double-click the left button</b>. The pattern keeps running.</li>
@@ -346,7 +381,7 @@
   <li><b>an accent</b> or none. Accents prefer the off-beats.</li>
   <li><b>a rank</b>: the density from which the step plays.</li>
 </ul>
-<p>There are 65,536 different patterns. Each new pattern is picked at random and saved at once. A previous pattern cannot be called back. After a firmware update the sequencer always starts with the start pattern shown in Fig. 3.</p>
+<p>There are 16,384 different patterns. Each new pattern is picked at random and saved at once. A previous pattern cannot be called back. After a firmware update the sequencer always starts with the start pattern shown in Fig. 3.</p>
 <figure class="fig"><!--FIG:pattern--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="100%" role="img" aria-label="Step sequencer" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="142.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="286.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="430.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><rect x="574.0" y="24.0" width="36.0" height="235.0" rx="0" fill="#e8f8fc" stroke="none" stroke-width="0"/><line x1="70.0" y1="28.7" x2="646.0" y2="28.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="32.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="38.1" x2="646.0" y2="38.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="41.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">B</text><line x1="70.0" y1="66.3" x2="646.0" y2="66.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="69.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">A♭</text><line x1="70.0" y1="75.7" x2="646.0" y2="75.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="79.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">G</text><line x1="70.0" y1="85.1" x2="646.0" y2="85.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="88.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">F♯</text><line x1="70.0" y1="113.3" x2="646.0" y2="113.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="116.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">E♭</text><line x1="70.0" y1="122.7" x2="646.0" y2="122.7" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="126.2" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">D</text><line x1="70.0" y1="141.5" x2="646.0" y2="141.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="145.0" font-size="9.5" fill="#e30613" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="150.9" x2="646.0" y2="150.9" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="154.4" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">B</text><line x1="70.0" y1="179.1" x2="646.0" y2="179.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="182.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">A♭</text><line x1="70.0" y1="188.5" x2="646.0" y2="188.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="192.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">G</text><line x1="70.0" y1="197.9" x2="646.0" y2="197.9" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="201.4" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">F♯</text><line x1="70.0" y1="226.1" x2="646.0" y2="226.1" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="229.6" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">E♭</text><line x1="70.0" y1="235.5" x2="646.0" y2="235.5" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="239.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">D</text><line x1="70.0" y1="254.3" x2="646.0" y2="254.3" stroke="#d9d7cf" stroke-width="0.6"/><text x="62.0" y="257.8" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="bold">C</text><line x1="70.0" y1="24.0" x2="70.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="106.0" y1="24.0" x2="106.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="142.0" y1="24.0" x2="142.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="178.0" y1="24.0" x2="178.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="214.0" y1="24.0" x2="214.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="250.0" y1="24.0" x2="250.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="286.0" y1="24.0" x2="286.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="322.0" y1="24.0" x2="322.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="358.0" y1="24.0" x2="358.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="394.0" y1="24.0" x2="394.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="430.0" y1="24.0" x2="430.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="466.0" y1="24.0" x2="466.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="502.0" y1="24.0" x2="502.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="538.0" y1="24.0" x2="538.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="574.0" y1="24.0" x2="574.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="610.0" y1="24.0" x2="610.0" y2="259.0" stroke="#c4c2ba" stroke-width="0.6"/><line x1="646.0" y1="24.0" x2="646.0" y2="259.0" stroke="#5f6061" stroke-width="1.1"/><line x1="656.0" y1="147.2" x2="656.0" y2="258.0" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="206.1" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">−1 octave</text><line x1="656.0" y1="34.4" x2="656.0" y2="145.2" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="93.3" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">root</text><line x1="656.0" y1="25.0" x2="656.0" y2="32.4" stroke="#5f6061" stroke-width="1"/><text x="662.0" y="32.2" font-size="9.5" fill="#5f6061" text-anchor="start" font-weight="normal">+1 octave</text><rect x="74.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="110.0" y="231.4" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="146.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="182.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="218.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="254.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="290.0" y="193.8" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="326.0" y="137.4" width="28.0" height="8.2" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><rect x="362.0" y="71.6" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="398.0" y="62.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="434.0" y="34.0" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="470.0" y="62.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="506.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="542.0" y="250.2" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="578.0" y="231.4" width="28.0" height="8.2" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><rect x="614.0" y="222.0" width="28.0" height="8.2" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><text x="62.0" y="275.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">Step</text><text x="62.0" y="295.0" font-size="9.5" fill="#5f6061" text-anchor="end" font-weight="normal">from density</text><text x="88.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><rect x="77.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="88.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><text x="124.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">2</text><rect x="113.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="124.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">13</text><text x="160.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">3</text><rect x="149.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="160.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">1</text><text x="196.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">4</text><rect x="185.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="196.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><text x="232.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><rect x="221.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="232.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><text x="268.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><rect x="257.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="268.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">14</text><text x="304.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">7</text><rect x="293.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="304.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">4</text><text x="340.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">8</text><rect x="329.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="340.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">9</text><text x="376.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">9</text><rect x="365.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="376.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><text x="412.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">10</text><rect x="401.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="412.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">15</text><text x="448.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">11</text><rect x="437.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="448.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">3</text><text x="484.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><rect x="473.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="484.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">6</text><text x="520.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">13</text><rect x="509.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="520.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">16</text><text x="556.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">14</text><rect x="545.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#e3e1da" stroke="#c4c2ba" stroke-width="0.7"/><text x="556.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">12</text><text x="592.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">15</text><rect x="581.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#1ec8e6" stroke="#c4c2ba" stroke-width="0.7"/><text x="592.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><text x="628.0" y="275.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">16</text><rect x="617.0" y="282.0" width="22.0" height="18.0" rx="3" fill="#9fe3f0" stroke="#c4c2ba" stroke-width="0.7"/><text x="628.0" y="295.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="normal">5</text><rect x="70.0" y="311.0" width="16.0" height="8.0" rx="2" fill="#2a2a28" stroke="none" stroke-width="0"/><text x="92.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">note</text><rect x="150.0" y="311.0" width="16.0" height="8.0" rx="2" fill="#ff7a00" stroke="none" stroke-width="0"/><text x="172.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">accent</text><rect x="240.0" y="310.0" width="16.0" height="10.0" rx="1" fill="#e8f8fc" stroke="#1ec8e6" stroke-width="0.6"/><text x="262.0" y="319.0" font-size="10" fill="#2a2a28" text-anchor="start" font-weight="normal">dub off-beat (3rd sixteenth)</text></svg><!--/FIG:pattern--><figcaption><b>Fig. 3</b> · The start pattern after an update. Vertically the notes of the scale; "C" stands for the pitch set with FREQUENCY. Bottom: the density from which each step plays. The darker, the earlier.</figcaption></figure>
 
 <h3>8.4 Density: how many steps play</h3>
@@ -370,11 +405,12 @@
 
 <h3>8.7 Pitch and scale</h3>
 <p>Without the quantizer the sequencer plays in <b>Hungarian minor</b>. The scale has two augmented seconds (♭3–♯4 and ♭6–7), which give it its dark, oriental sound. The notes range from one octave below to one octave above the set pitch.</p>
-<p><span class="new">NEW in 1.4</span> If you choose a scale under <b>LED 8</b> in the menu (chapter 6), the sequencer plays in that scale. The pattern stays the same: every step keeps its degree in the scale, only the notes change. So you hear the same melody in minor, Lydian or Phrygian. With the <b>minor pentatonic</b> (5 notes) the same 14 degrees reach further, from a little over an octave below to a little over an octave above the pitch. The new scale applies from the next step.</p>
-<figure class="fig"><!--FIG:scale--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" role="img" aria-label="scale" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="140.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="163.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="163.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text><text x="163.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="186.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="209.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="209.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><text x="209.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">D</text><rect x="232.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="278.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="324.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="347.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="347.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><text x="347.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">G</text><rect x="370.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="416.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="439.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="439.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">7</text><text x="439.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">B</text><rect x="462.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="485.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="485.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text><text x="485.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="172.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><rect x="218.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="232.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭3</text><text x="232.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">E♭</text><rect x="310.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="324.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♯4</text><text x="324.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">F♯</text><rect x="356.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="370.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭6</text><text x="370.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">A♭</text><rect x="402.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><text x="530.0" y="62.0" font-size="10" fill="#5f6061" text-anchor="start" font-weight="normal">semitones:</text><text x="530.0" y="80.0" font-size="12" fill="#2a2a28" text-anchor="start" font-weight="bold">2 – 1 – 3 – 1 – 1 – 3 – 1</text></svg><!--/FIG:scale--><figcaption><b>Fig. 8</b> · Hungarian minor on C (quantizer off). The root is always the pitch set by FREQUENCY and V/OCT. With FREQUENCY on A the sequencer plays in A Hungarian minor.</figcaption></figure>
+<p> If you choose a scale under <b>LED 8</b> in the menu (chapter 6), the sequencer plays in that scale. The pattern stays the same: every step keeps its degree in the scale, only the notes change. So you hear the same melody in minor, Dorian or Phrygian. The fewer notes a scale has, the further the same 14 degrees reach: with the <b>minor seventh chord</b> (4 notes) almost two octaves down and a good one and a half up, with <b>Chromatic</b> only about a fifth in each direction. The new scale applies from the next step.</p>
+<figure class="fig"><!--FIG:scale--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="100%" role="img" aria-label="scale" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><rect x="140.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="163.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="163.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text><text x="163.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="186.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="209.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="209.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">2</text><text x="209.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">D</text><rect x="232.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="278.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="324.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="347.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="347.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">5</text><text x="347.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">G</text><rect x="370.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#ffffff" stroke="#555" stroke-width="1"/><rect x="416.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="439.0" cy="110.0" r="11" fill="#1ec8e6" stroke="#555" stroke-width="0.6"/><text x="439.0" y="114.0" font-size="10" fill="#2a2a28" text-anchor="middle" font-weight="bold">7</text><text x="439.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">B</text><rect x="462.0" y="22.0" width="46.0" height="110.0" rx="2" fill="#bfeef8" stroke="#555" stroke-width="1"/><circle cx="485.0" cy="110.0" r="11" fill="#e30613" stroke="#555" stroke-width="0.6"/><text x="485.0" y="114.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text><text x="485.0" y="148.0" font-size="11" fill="#2a2a28" text-anchor="middle" font-weight="bold">C</text><rect x="172.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><rect x="218.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="232.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭3</text><text x="232.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">E♭</text><rect x="310.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="324.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♯4</text><text x="324.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">F♯</text><rect x="356.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#1ec8e6" stroke="#111" stroke-width="1"/><text x="370.0" y="80.0" font-size="9.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">♭6</text><text x="370.0" y="16.0" font-size="10.5" fill="#2a2a28" text-anchor="middle" font-weight="bold">A♭</text><rect x="402.0" y="22.0" width="28.0" height="68.0" rx="2" fill="#2a2a28" stroke="#111" stroke-width="1"/><text x="530.0" y="62.0" font-size="10" fill="#5f6061" text-anchor="start" font-weight="normal">semitones:</text><text x="530.0" y="80.0" font-size="12" fill="#2a2a28" text-anchor="start" font-weight="bold">2 – 1 – 3 – 1 – 1 – 3 – 1</text></svg><!--/FIG:scale--><figcaption><b>Fig. 8</b> · Hungarian minor on C (quantizer off). The root is always the pitch set by FREQUENCY. With FREQUENCY on A the sequencer plays in A Hungarian minor.</figcaption></figure>
 <ul>
-  <li><b>Choosing the key:</b> with FREQUENCY. Easiest in octave mode (chapter 5): tune the root once in fine tuning, and FREQUENCY then only switches octaves.</li>
-  <li><b>Transposing:</b> V/OCT shifts the whole pattern, for example from a keyboard or a second sequencer.</li>
+  <li><b>Choosing the key:</b> with FREQUENCY. With the quantizer on, the knob snaps to semitones (chapter 6).</li>
+  <li><span class="new">NEW</span> <b>Transposing:</b> with the quantizer on, V/OCT moves the root in semitones, for example from a keyboard or a second sequencer. All intervals of the pattern stay the same.</li>
+  <li><span class="new">NEW</span> <b>Random steps:</b> with the quantizer off, V/OCT sets how often a random step of the pattern plays instead of the next one. 0 V: normal order, about 2.5 V: every other step is random, from 5 V: all of them. Negative voltage changes nothing. Notes, accents and rests still come from the pattern. Back at 0 V it carries on at the right place in the bar, so a gate at V/OCT works as a fill.</li>
   <li>If the melody sits too low, set FREQUENCY or the octave mode one octave higher.</li>
 </ul>
 
@@ -391,7 +427,7 @@
 
 <h3>8.9 Good to know</h3>
 <ul>
-  <li>In sequencer mode the LEDs are dark. They only light up briefly when you turn one of the three attenuverters or roll a new pattern. If the LEDs show a model while notes are playing, the sequencer runs outside sequencer mode.</li>
+  <li>If the LEDs show a model while notes are playing, the sequencer runs outside sequencer mode.</li>
   <li>While the sequencer runs, TRIG is <b>only the clock</b>. A trigger there does not play an extra note.</li>
   <li>During play you change the model with a right double-click and the bank with a left double-click; the pattern keeps running. LPG mode and pitch range are reached after a left click (leave the mode); the sequencer keeps playing.</li>
   <li>After powering up the module the sequencer is always off. Pattern, density, length and speed stay saved; hold left for 1 s to start it again.</li>
@@ -399,110 +435,66 @@
 </ul>
 
 <!-- ============ 9 MODELS ============ -->
-<h2 class="pb">9. The 32 models in detail</h2>
-<p>For each model: a description, the effect of HARMONICS, TIMBRE, MORPH and TWIST, the behaviour at TRIG and the signals at OUT and AUX. If the sub-oscillator is active in the menu (LED 1), AUX carries the sub-oscillator instead of the variant listed here.</p>
 
-<h3><span class="bank y">Yellow bank</span> &nbsp;Models from firmware 1.1/1.2</h3>
+<h2 class="pb">9. The Turing Machine</h2>
+<p>The Turing Machine is the second built-in sequencer. Menu <b>LED 6</b> is <span class="dot" style="background:#ff8c1a"></span> orange for it. It is a random sequencer. It keeps inventing new notes until you hear something you like. Then you freeze the notes into a loop with one knob, and it repeats. Every clock plays one note with the selected model.</p>
 
-<div class="model"><h4>Yellow 1 · VA + VCF</h4><div class="desc">Classic oscillator waves through a resonant, analog-modelled filter. A "subtractive synth in one model".</div>
+<h3>9.1 A loop in one minute</h3>
+<ol>
+  <li>In the menu (both buttons) set <b>LED 6</b> to <span class="dot" style="background:#ff8c1a"></span> orange and pick a scale under <b>LED 8</b>, for example <span class="dot g"></span> Phrygian. Without a scale the notes are stepless. Both buttons save.</li>
+  <li><b>Hold left for 1 s.</b> The Turing Machine runs, and the LEDs show orange bits.</li>
+  <li>Patch a clock (for example 16ths) into <b>TRIG</b>. Without a cable it plays 16ths at 120 BPM.</li>
+  <li><b>FM attenuverter</b> to the centre: every pass sounds different.</li>
+  <li>When you like what you hear, turn the <b>FM attenuverter fully right</b>. All LEDs light green for a moment: the loop is frozen.</li>
+  <li><b>Click left</b> to leave the view. The loop keeps running, and buttons and attenuverters work as usual again.</li>
+</ol>
+
+<h3>9.2 Controls in the Turing view</h3>
 <table>
-<tr><td>HARMONICS</td><td>Filter character: gentle 4-pole filter, then increasingly resonant, up to a rougher 2-pole filter.</td></tr>
-<tr><td>TIMBRE</td><td>Filter cutoff.</td></tr>
-<tr><td>MORPH</td><td>Oscillator wave (classic shapes); a sub-oscillator joins at the ends.</td></tr>
-<tr><td>TWIST</td><td>Saturation of oscillator and filter: from clean to overdriven.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: low-pass output (two-stage) · AUX: high-pass output, softly limited.</td></tr>
-</table></div>
+  <tr><th style="width:30%">Control</th><th>Effect</th><th style="width:33%">Display (1.5 s after turning)</th></tr>
+  <tr><td>TIMBRE attenuverter</td><td><b>Length</b> of the loop, 1–8 steps</td><td>green bar, one LED per step</td></tr>
+  <tr><td>FM attenuverter</td><td><b>Lock:</b> frozen to the right, random in the centre, frozen at double length to the left. In between, the loop changes little by little.</td><td>right: all LEDs green, left: all blinking green, in between: red bar from the middle</td></tr>
+  <tr><td>MORPH attenuverter</td><td><b>Range</b>, 0 to 3 octaves above the root</td><td>red bar from the top</td></tr>
+  <tr><td>Right click</td><td>writes a <b>1</b> on the next step, into a frozen loop too</td><td>orange bit on LED 1</td></tr>
+  <tr><td>Hold right</td><td>writes a <b>0</b> on every step while you hold. After one pass the loop is empty.</td><td>orange bits disappear</td></tr>
+  <tr><td>Right / left double-click</td><td>next model / next bank, the loop keeps running</td><td>–</td></tr>
+  <tr><td>Left click</td><td>leave the view, the Turing Machine <b>keeps running</b></td><td>the model again</td></tr>
+  <tr><td>Hold left 1 s</td><td>Turing Machine <b>off</b>. Outside the view: back into the view.</td><td>–</td></tr>
+</table>
+<ul>
+  <li>A value only changes once you move its attenuverter a little.</li>
+  <li>The right click acts after about 0.3 s, which is how long Plaits waits for a double-click.</li>
+  <li>CV at TIMBRE, FM or MORPH still works, with the amount set before you entered the view.</li>
+</ul>
 
-<div class="model"><h4>Yellow 2 · Phase Distortion</h4><div class="desc">Phase distortion in the style of the Casio CZ synthesizers, with moving harmonic sweeps.</div>
+<h3>9.3 Where the notes come from</h3>
+<p>Inside runs a shift register, a chain of zeros and ones. On every clock it moves on by one place, and the bit at the end of the loop comes back in at the start. The <b>lock</b> sets how often that bit is flipped:</p>
 <table>
-<tr><td>HARMONICS</td><td>Frequency of the distorter or modulator, in quantized ratios.</td></tr>
-<tr><td>TIMBRE</td><td>Amount of phase distortion or phase modulation.</td></tr>
-<tr><td>MORPH</td><td>Asymmetry of the waveform.</td></tr>
-<tr><td>TWIST</td><td>Modulator ratio: one octave down, through unison, up to one octave up (centre = original).</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: hard-synced PD voice · AUX: free-running PM voice.</td></tr>
-</table></div>
+  <tr><th style="width:26%">FM attenuverter</th><th style="width:26%">Bit is flipped</th><th>Result</th></tr>
+  <tr><td>fully right</td><td>never</td><td>The loop repeats unchanged.</td></tr>
+  <tr><td>right of centre</td><td>rarely</td><td>The loop stays recognizable and slowly evolves.</td></tr>
+  <tr><td>centre</td><td>half of the time</td><td>pure chance</td></tr>
+  <tr><td>fully left</td><td>always</td><td>A loop of double length whose second half is the inverse of the first. 8 steps become 16.</td></tr>
+</table>
+<p>The eight newest bits together make the pitch. The LEDs show exactly these bits: LED 1 is the newest, and with every step they move down by one LED. The range sets how far the notes spread, and the quantizer moves them into the scale.</p>
 
-<div class="model"><h4>Yellow 3 · 6-op FM bank A</h4><div class="desc">Six-operator FM, compatible with DX7 patches. First bank with 32 factory sounds.</div>
-<table>
-<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the bank.</td></tr>
-<tr><td>TIMBRE</td><td>Brightness (scales the modulator levels). For carrier-only patches (algorithm 32): weighting from low to high carriers.</td></tr>
-<tr><td>MORPH</td><td>Envelope speed and articulation of the operator network.</td></tr>
-<tr><td>TWIST</td><td>Detunes the modulator network: darker to the left, more distorted to the right.</td></tr>
-<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
-</table></div>
+<h3>9.4 Inputs</h3>
+<ul>
+  <li><b>TRIG:</b> clock. Every rising edge is one step with one note. When the clock stops, there is silence, and the loop then carries on from the same place.</li>
+  <li><span class="new">NEW</span> <b>V/OCT with the quantizer on:</b> moves the root in semitones. The loop stays the same and moves in parallel.</li>
+  <li><b>V/OCT with the quantizer off:</b> moves the lock, <b>not</b> the pitch. 5 V cover the whole knob travel. An envelope or a gate can loosen the loop for a moment and freeze it again.</li>
+  <li><b>FREQUENCY:</b> root note, in semitones with the quantizer on (chapter 6).</li>
+  <li><b>Gate mode</b> (menu LED 2): every note is held for half a step.</li>
+</ul>
 
-<div class="model"><h4>Yellow 4 · 6-op FM bank B</h4><div class="desc">Like bank A, second bank with 32 more DX7 patches.</div>
-<table>
-<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the second bank.</td></tr>
-<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
-<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
-</table></div>
+<h3>9.5 Saving</h3>
+<p>Loop, length, lock and range are kept after power-off. They are saved as soon as you change a value, leave the view or switch the Turing Machine off. After power-up it is always off: hold left for 1 s to bring the loop back. After a firmware update it starts again with length 8, lock in the centre and two octaves.</p>
+<p class="small">The idea comes from the Turing Machine Random Looping Sequencer by Tom Whitwell (Music Thing Modular). This version is written independently and uses neither code nor circuit of the original.</p>
 
-<div class="model"><h4>Yellow 5 · 6-op FM bank C</h4><div class="desc">Like bank A, third bank with 32 more DX7 patches.</div>
-<table>
-<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the third bank.</td></tr>
-<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
-<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
-</table></div>
+<h2 class="pb">10. All models in detail</h2>
+<p>Together the three sound sets contain 61 different models, listed here alphabetically. The coloured labels show where to find a model. For each model you find the effect of HARMONICS, TIMBRE, MORPH and TWIST, its behaviour at TRIG and the signals at OUT and AUX. If the sub-oscillator is selected in the menu (LED 1), AUX carries the sub-oscillator instead.</p>
 
-<div class="model"><h4>Yellow 6 · Wave Terrain</h4><div class="desc">A path travels across a two-dimensional, constantly changing "sound landscape".</div>
-<table>
-<tr><td>HARMONICS</td><td>Selects the terrain or wave family.</td></tr>
-<tr><td>TIMBRE</td><td>Radius of the elliptical path across the terrain.</td></tr>
-<tr><td>MORPH</td><td>Shifts the path along the X axis.</td></tr>
-<tr><td>TWIST</td><td>Shifts the path along the Y axis, revealing complementary contours.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: terrain reading · AUX: alternative projection of the same path.</td></tr>
-</table></div>
-
-<div class="model"><h4>Yellow 7 · String Machine</h4><div class="desc">Divide-down ensemble strings (string machine) with chords and lush chorus.</div>
-<table>
-<tr><td>HARMONICS</td><td>Selects the chord.</td></tr>
-<tr><td>TIMBRE</td><td>Filter cutoff, chorus depth and amount together.</td></tr>
-<tr><td>MORPH</td><td>Waveform and drawbar-style registration.</td></tr>
-<tr><td>TWIST</td><td>Ensemble depth: from dry through original to fully wet.</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: mainly voices 1 and 3 · AUX: mainly voices 2 and 4. Together they give a wide stereo image.</td></tr>
-</table></div>
-
-<div class="model"><h4>Yellow 8 · Chiptune</h4><div class="desc">Three square voices with an arpeggiator and the character of old game consoles.</div>
-<table>
-<tr><td>HARMONICS</td><td>Chord or interval pattern of the square voices.</td></tr>
-<tr><td>TIMBRE</td><td>With a clock at TRIG: direction and range of the arpeggiator. Without clock: chord inversion.</td></tr>
-<tr><td>MORPH</td><td>Pulse width and sync of the voices.</td></tr>
-<tr><td>TWIST</td><td>Quantized presets for voicing and inversion.</td></tr>
-<tr><td>TRIG</td><td>Advances the arpeggiator and restarts its envelope on every pulse.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: chord or arpeggio · AUX: NES-style triangle bass.</td></tr>
-</table></div>
-
-<h3><span class="bank g">Green bank</span> &nbsp;Pitched models</h3>
-
-<div class="model"><h4>Green 1 · Virtual Analog</h4><div class="desc">Continuously variable analog waveforms with detuning and sync.</div>
-<table>
-<tr><td>HARMONICS</td><td>Detunes the two oscillators, from close beating to musical intervals.</td></tr>
-<tr><td>TIMBRE</td><td>Variable square: narrow pulse, full square, up to hard-sync formants.</td></tr>
-<tr><td>MORPH</td><td>Variable saw: triangle, saw, up to an increasingly wide notch.</td></tr>
-<tr><td>TWIST</td><td>Mix between the square and the saw part.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: mix of both variable oscillators · AUX: synced oscillator pair.</td></tr>
-</table></div>
-
-<div class="model"><h4>Green 2 · Waveshaping</h4><div class="desc">A waveshaper for clean sines, folded sounds and hard edges.</div>
-<table>
-<tr><td>HARMONICS</td><td>Waveform of the waveshaper before the signal reaches the wavefolder.</td></tr>
-<tr><td>TIMBRE</td><td>Folding: from clean to dense, folded spectra.</td></tr>
-<tr><td>MORPH</td><td>Asymmetry: from a symmetric triangle to skewed shapes.</td></tr>
-<tr><td>TWIST</td><td>Symmetry of the wavefolder: negative through centred to positive bias.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: shaped oscillator · AUX: alternative waveshaping curve.</td></tr>
-</table></div>
-
-<div class="model"><h4>Green 3 · 2-op FM</h4><div class="desc">A compact two-operator FM voice, from pure bells to metallic noise.</div>
+<div class="model"><h4>2-op FM</h4><div class="wheres"><span class="where"><span class="bank g">Green 3</span> Original</span> <span class="where"><span class="bank g">Green 3</span> Techno</span></div><div class="desc">A compact two-operator FM voice, from pure bells to metallic noise.</div>
 <table>
 <tr><td>HARMONICS</td><td>Frequency ratio of carrier to modulator.</td></tr>
 <tr><td>TIMBRE</td><td>FM index: from the pure carrier to bright sidebands.</td></tr>
@@ -512,109 +504,43 @@
 <tr><td>OUT / AUX</td><td>OUT: FM voice · AUX: the model's sub-oscillator.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 4 · Granular Formant</h4><div class="desc">Granular formants and filtered noise oscillating around the fundamental. Vocal and resonant sounds.</div>
+<div class="model"><h4>6-op FM bank A</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 3</span> Original</span></div><div class="desc">Six-operator FM, compatible with DX7 patches. First bank with 32 factory sounds.</div>
 <table>
-<tr><td>HARMONICS</td><td>Frequency ratio between the two formants.</td></tr>
-<tr><td>TIMBRE</td><td>Formant frequency, independent of the played pitch.</td></tr>
-<tr><td>MORPH</td><td>Width of the formants and shape of the grains.</td></tr>
-<tr><td>TWIST</td><td>Brings the carrier back into the texture (suppressed in the original).</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and grain articulation.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: granular formant voice · AUX: variant with filtered noise.</td></tr>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the bank.</td></tr>
+<tr><td>TIMBRE</td><td>Brightness (scales the modulator levels). For carrier-only patches (algorithm 32): weighting from low to high carriers.</td></tr>
+<tr><td>MORPH</td><td>Envelope speed and articulation of the operator network.</td></tr>
+<tr><td>TWIST</td><td>Detunes the modulator network: darker to the left, more distorted to the right.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 5 · Harmonic Oscillator</h4><div class="desc">Additive synthesis: a bank of partials with adjustable spectral balance.</div>
+<div class="model"><h4>6-op FM bank B</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 4</span> Original</span></div><div class="desc">Like bank A, second bank with 32 more DX7 patches.</div>
 <table>
-<tr><td>HARMONICS</td><td>Number of spectral "bumps" and the ripples around them.</td></tr>
-<tr><td>TIMBRE</td><td>Selects the strongest partial, similar to the cutoff of a band-pass.</td></tr>
-<tr><td>MORPH</td><td>Shape of the bumps: wide and flat to narrow and peaked.</td></tr>
-<tr><td>TWIST</td><td>Balance between odd and even partials.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: additive partial bank · AUX: organ-like subset of the partials.</td></tr>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the second bank.</td></tr>
+<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 6 · Wavetable</h4><div class="desc">A smooth journey through a large collection of built-in waveforms.</div>
+<div class="model"><h4>6-op FM bank C</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 5</span> Original</span></div><div class="desc">Like bank A, third bank with 32 more DX7 patches.</div>
 <table>
-<tr><td>HARMONICS</td><td>Selects a family within the wavetable collection.</td></tr>
-<tr><td>TIMBRE</td><td>Movement along the first dimension of the table.</td></tr>
-<tr><td>MORPH</td><td>Movement along the second dimension, smoothly interpolated.</td></tr>
-<tr><td>TWIST</td><td>Bends the oscillator phase, creating new variants of the wave.</td></tr>
-<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: interpolated wavetable · AUX: 5-bit version (rougher, lo-fi).</td></tr>
+<tr><td>HARMONICS</td><td>Selects one of the 32 patches of the third bank.</td></tr>
+<tr><td>TIMBRE / MORPH / TWIST</td><td>As in bank A: brightness, envelope speed and detuning of the modulator network.</td></tr>
+<tr><td>TRIG</td><td>Restarts the patch envelopes.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT and AUX: the same FM voice.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 7 · Chords</h4><div class="desc">Four-voice chords with selectable waveforms and inversions.</div>
+<div class="model"><h4>Acid</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 1</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 1</span> Techno</span></div><div class="desc">A bassline voice in the style of the silver box: one oscillator through a four-pole ladder filter, then a clipper.</div>
 <table>
-<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
-<tr><td>TIMBRE</td><td>Inversion and transposition across the four voices.</td></tr>
-<tr><td>MORPH</td><td>Waveform: string and organ registrations, then a wavetable scan.</td></tr>
-<tr><td>TWIST</td><td>Balance between the two internal voice groups.</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: full chord · AUX: root note or alternative voice group.</td></tr>
+<tr><td>HARMONICS</td><td>Resonance: from a plain low-pass to self-oscillation. It drops as the filter closes.</td></tr>
+<tr><td>TIMBRE</td><td>Drive after the filter. An accent at LEVEL pushes it harder.</td></tr>
+<tr><td>MORPH</td><td>Cutoff, from about 26 Hz to 4.2 kHz. With nothing in MORPH, its attenuverter becomes the envelope amount (ENV MOD).</td></tr>
+<tr><td>TWIST</td><td>Waveform: narrow pulse, saw in the centre, square.</td></tr>
+<tr><td>TRIG</td><td>Fires the envelope and the accent sweep. Without a cable the voice drones.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filter with drive · AUX: clean filter signal before the clipper.</td></tr>
 </table></div>
 
-<div class="model"><h4>Green 8 · Toy</h4><div class="desc">Lo-fi from Braids: a bit-mangled phase ramp read through a sample &amp; hold that runs free or follows the pitch.</div>
-<table>
-<tr><td>HARMONICS</td><td>Bit mangling: from a clean tone to shattered noise.</td></tr>
-<tr><td>TIMBRE</td><td>Sample &amp; hold rate: from a coarse stutter to smooth.</td></tr>
-<tr><td>MORPH</td><td>Sample &amp; hold clock: free-running to locked to the played note.</td></tr>
-<tr><td>TWIST</td><td>Shifts the fold operand, and with it which harmonics the mangling keeps.</td></tr>
-<tr><td>TRIG</td><td>Restarts the ramp and both sample &amp; hold clocks without replacing the held values.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: smoothed lo-fi stream · AUX: unfiltered, with aliasing.</td></tr>
-</table></div>
-
-<h3><span class="bank r">Red bank</span> &nbsp;Noise and percussion</h3>
-
-<div class="model"><h4>Red 1 · Swarm</h4><div class="desc">A swarm of detuned saw oscillators for supersaws and drones.</div>
-<table>
-<tr><td>HARMONICS</td><td>Amount of random detuning across the eight swarm voices.</td></tr>
-<tr><td>TIMBRE</td><td>Grain density: from sparse particles to a continuous swarm.</td></tr>
-<tr><td>MORPH</td><td>Grain duration and overlap; at maximum, continuous oscillators.</td></tr>
-<tr><td>TWIST</td><td>Spread of the grain sizes.</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and lets the swarm start again.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: saw swarm · AUX: sine swarm.</td></tr>
-</table></div>
-
-<div class="model"><h4>Red 2 · Filtered Noise</h4><div class="desc">Clocked noise through a multimode filter, for pitched or diffuse spectra.</div>
-<table>
-<tr><td>HARMONICS</td><td>Filter type, continuous: low-pass, band-pass, high-pass.</td></tr>
-<tr><td>TIMBRE</td><td>Clock frequency of the noise source.</td></tr>
-<tr><td>MORPH</td><td>Resonance: from broad noise to sharply tuned bands.</td></tr>
-<tr><td>TWIST</td><td>Shifts the filter type from HARMONICS towards low-pass or high-pass.</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and resets the noise clock.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: filtered noise · AUX: two separate band-pass voices.</td></tr>
-</table></div>
-
-<div class="model"><h4>Red 3 · Particle Noise</h4><div class="desc">Random particles excite a resonant network, from single ticks to dense clouds.</div>
-<table>
-<tr><td>HARMONICS</td><td>Random spread of the particle frequencies around the played note.</td></tr>
-<tr><td>TIMBRE</td><td>Particle density: single ticks to a continuous cloud.</td></tr>
-<tr><td>MORPH</td><td>Filter type: below the centre diffuse all-pass textures, above increasingly resonant band-passes.</td></tr>
-<tr><td>TWIST</td><td>Diffusion: from a dry particle stream to a dense cloud.</td></tr>
-<tr><td>TRIG</td><td>Restarts the envelope and particle articulation.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: resonant particles · AUX: raw particle impulses.</td></tr>
-</table></div>
-
-<div class="model"><h4>Red 4 · Inharmonic String</h4><div class="desc">A physically modelled string, from a clean pluck to inharmonic materials.</div>
-<table>
-<tr><td>HARMONICS</td><td>Dispersion: from a harmonic pluck to inharmonic material (bell, sheet metal).</td></tr>
-<tr><td>TIMBRE</td><td>Brightness of the excitation and the string.</td></tr>
-<tr><td>MORPH</td><td>Damping: short and muted to long ringing.</td></tr>
-<tr><td>TWIST</td><td>Length of the excitation: from a short strike to scraping/bowing.</td></tr>
-<tr><td>TRIG</td><td>Strikes the string. Without a cable at TRIG the string is excited constantly by noise particles.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: string · AUX: raw excitation.</td></tr>
-</table></div>
-
-<div class="model"><h4>Red 5 · Modal Resonator</h4><div class="desc">Modal synthesis for strings, plates, tubes, bells and struck objects.</div>
-<table>
-<tr><td>HARMONICS</td><td>Structure of the resonances: string, plate, tube, bell.</td></tr>
-<tr><td>TIMBRE</td><td>Brightness of the excitation and the upper resonances.</td></tr>
-<tr><td>MORPH</td><td>Damping or decay time of the resonator.</td></tr>
-<tr><td>TWIST</td><td>Focus of the excitation: from broad noise to a pitched impulse.</td></tr>
-<tr><td>TRIG</td><td>Strikes the resonator. Without a cable at TRIG it is excited constantly by noise particles.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: resonator · AUX: raw excitation.</td></tr>
-</table></div>
-
-<div class="model"><h4>Red 6 · Analog Bass Drum</h4><div class="desc">A punchy synthetic bass drum with adjustable tone, decay and overdrive.</div>
+<div class="model"><h4>Analog Bass Drum</h4><div class="wheres"><span class="where"><span class="bank r">Red 6</span> Original</span></div><div class="desc">A punchy synthetic bass drum with adjustable tone, decay and overdrive.</div>
 <table>
 <tr><td>HARMONICS</td><td>Attack hardness, pitch envelope and overdrive.</td></tr>
 <tr><td>TIMBRE</td><td>Brightness.</td></tr>
@@ -624,17 +550,17 @@
 <tr><td>OUT / AUX</td><td>OUT: analog-modelled bass drum · AUX: synthetic (808-style) variant.</td></tr>
 </table></div>
 
-<div class="model"><h4>Red 7 · Analog Snare</h4><div class="desc">A snare made of tuned shell oscillators and filtered noise.</div>
+<div class="model"><h4>Analog Clap</h4><div class="wheres"><span class="where"><span class="bank or">Orange 3</span> Alt Sounds</span></div><div class="desc">A clap in the style of the 808, from one hand to seven. Without a cable in TRIG, an audience.</div>
 <table>
-<tr><td>HARMONICS</td><td>Balance between shell tone and noise.</td></tr>
-<tr><td>TIMBRE</td><td>Balance between the shell resonances.</td></tr>
-<tr><td>MORPH</td><td>Decay of shell and noise.</td></tr>
-<tr><td>TWIST</td><td>Spread of the shell resonances: compact to strongly inharmonic.</td></tr>
-<tr><td>TRIG</td><td>Fires a hit, strength from LEVEL.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: analog-modelled snare · AUX: synthetic variant.</td></tr>
+<tr><td>HARMONICS</td><td>Number of hands; right of centre they drift apart. Without TRIG: density of the audience.</td></tr>
+<tr><td>TIMBRE</td><td>Width of the noise band, from hollow to open and crisp.</td></tr>
+<tr><td>MORPH</td><td>Length of the room, 8 ms to 1.2 s.</td></tr>
+<tr><td>TWIST</td><td>Time between the hands, 4 to 35 ms.</td></tr>
+<tr><td>TRIG</td><td>Fires a clap.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: hands with room · AUX: dry hands, higher.</td></tr>
 </table></div>
 
-<div class="model"><h4>Red 8 · Analog Hi-Hat</h4><div class="desc">Metallic oscillators and noise shaped into crisp hi-hats.</div>
+<div class="model"><h4>Analog Hi-Hat</h4><div class="wheres"><span class="where"><span class="bank r">Red 8</span> Original</span></div><div class="desc">Metallic oscillators and noise shaped into crisp hi-hats.</div>
 <table>
 <tr><td>HARMONICS</td><td>Balance between metallic oscillators and filtered noise.</td></tr>
 <tr><td>TIMBRE</td><td>High-pass cutoff: dark and closed to bright and open.</td></tr>
@@ -644,30 +570,57 @@
 <tr><td>OUT / AUX</td><td>OUT: analog-modelled hi-hat · AUX: synthetic variant.</td></tr>
 </table></div>
 
-<h3><span class="bank or">Orange bank</span> &nbsp;Basic waveforms and wavetables</h3>
-<p>The orange bank stands in for a simple analog oscillator: LEDs 1–4 are basic-waveform oscillators from Braids, LEDs 5–8 wavetable models. Wave Paraphonic, Wavetable Scale Stack and Wavetable Diatonic Chord come from Braids or from Tom Burns' Braids Renaissance firmware, Rulefield by Lyle Mills (Rubato Lab) from the Palette collection.</p>
-
-<div class="model"><h4>Orange 1 · Morph</h4><div class="desc">The Braids morph oscillator: one knob walks from triangle through saw to square and on to a narrow pulse, followed by a low-pass that tracks the pitch and a fuzz.</div>
+<div class="model"><h4>Analog Percussion</h4><div class="wheres"><span class="where"><span class="bank or">Orange 5</span> Alt Sounds</span></div><div class="desc">The tuned percussion of the 808: toms, congas, rimshot, claves and cowbell in one model.</div>
 <table>
-<tr><td>HARMONICS</td><td>Closes the low-pass towards the fundamental while raising the fuzz (both coupled, as in Braids).</td></tr>
-<tr><td>TIMBRE</td><td>Waveform: triangle → saw → square → ever narrower pulse.</td></tr>
-<tr><td>MORPH</td><td>Shifts the low-pass up or down by up to five octaves.</td></tr>
-<tr><td>TWIST</td><td>Gain into the overdrive: from soft saturation to hard clipping.</td></tr>
-<tr><td>TRIG</td><td>Resets the oscillator phase so every note starts alike.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: filtered and fuzzed voice · AUX: dry oscillator without filter and fuzz.</td></tr>
+<tr><td>HARMONICS</td><td>Noise at the strike. Without TRIG: tone against noise.</td></tr>
+<tr><td>TIMBRE</td><td>Material: from a plain tom to the cowbell on the right.</td></tr>
+<tr><td>MORPH</td><td>Length of the ring. Without TRIG: level.</td></tr>
+<tr><td>TWIST</td><td>Interval of the second tone.</td></tr>
+<tr><td>TRIG</td><td>Strikes the instrument. Without a cable it sounds continuously.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the instrument · AUX: a strike one octave lower.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 2 · Saw Square</h4><div class="desc">Variable saw and variable square from Braids, coupled to one shared knob.</div>
+<div class="model"><h4>Analog Snare</h4><div class="wheres"><span class="where"><span class="bank r">Red 7</span> Original</span></div><div class="desc">A snare made of tuned shell oscillators and filtered noise.</div>
 <table>
-<tr><td>HARMONICS</td><td>Crossfades from the saw to the square.</td></tr>
-<tr><td>TIMBRE</td><td>Opens the saw's pulse width while narrowing the square's: one knob, two waveforms.</td></tr>
-<tr><td>MORPH</td><td>Phase offset of the square against the saw.</td></tr>
-<tr><td>TWIST</td><td>Level of the square, from silent to full.</td></tr>
-<tr><td>TRIG</td><td>Realigns saw and square at the set phase offset.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: saw/square crossfade · AUX: the complementary crossfade.</td></tr>
+<tr><td>HARMONICS</td><td>Balance between shell tone and noise.</td></tr>
+<tr><td>TIMBRE</td><td>Balance between the shell resonances.</td></tr>
+<tr><td>MORPH</td><td>Decay of shell and noise.</td></tr>
+<tr><td>TWIST</td><td>Spread of the shell resonances: compact to strongly inharmonic.</td></tr>
+<tr><td>TRIG</td><td>Fires a hit, strength from LEVEL.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: analog-modelled snare · AUX: synthetic variant.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 3 · CSaw</h4><div class="desc">The signature Braids sawtooth: a notch at the start of every cycle and a bendable ramp.</div>
+<div class="model"><h4>Bowed</h4><div class="wheres"><span class="where"><span class="bank g">Green 7</span> Alt Sounds</span></div><div class="desc">A bowed string with a movable bow and an instrument body.</div>
+<table>
+<tr><td>HARMONICS</td><td>Bow position, from near the bridge to well up the neck.</td></tr>
+<tr><td>TIMBRE</td><td>Bow pressure, from a thin whistle to a hard scrape.</td></tr>
+<tr><td>MORPH</td><td>Damping, from tight and choked to loose and ringing.</td></tr>
+<tr><td>TWIST</td><td>Tilts the instrument body darker or brighter.</td></tr>
+<tr><td>TRIG</td><td>Restarts the bow stroke and silences the string first.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the string through the body · AUX: the bow noise before string and body.</td></tr>
+</table></div>
+
+<div class="model"><h4>Chiptune</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 8</span> Original</span></div><div class="desc">Three square voices with an arpeggiator and the character of old game consoles.</div>
+<table>
+<tr><td>HARMONICS</td><td>Chord or interval pattern of the square voices.</td></tr>
+<tr><td>TIMBRE</td><td>With a clock at TRIG: direction and range of the arpeggiator. Without clock: chord inversion.</td></tr>
+<tr><td>MORPH</td><td>Pulse width and sync of the voices.</td></tr>
+<tr><td>TWIST</td><td>Quantized presets for voicing and inversion.</td></tr>
+<tr><td>TRIG</td><td>Advances the arpeggiator and restarts its envelope on every pulse.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: chord or arpeggio · AUX: NES-style triangle bass.</td></tr>
+</table></div>
+
+<div class="model"><h4>Chords</h4><div class="wheres"><span class="where"><span class="bank g">Green 7</span> Original</span> <span class="where"><span class="bank y">Yellow 1</span> Techno</span></div><div class="desc">Four-voice chords with selectable waveforms and inversions.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
+<tr><td>TIMBRE</td><td>Inversion and transposition across the four voices.</td></tr>
+<tr><td>MORPH</td><td>Waveform: string and organ registrations, then a wavetable scan.</td></tr>
+<tr><td>TWIST</td><td>Balance between the two internal voice groups.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: full chord · AUX: root note or alternative voice group.</td></tr>
+</table></div>
+
+<div class="model"><h4>CSaw</h4><div class="wheres"><span class="where"><span class="bank or">Orange 3</span> Original</span> <span class="where"><span class="bank y">Yellow 3</span> Alt Sounds</span> <span class="where"><span class="bank g">Green 5</span> Techno</span></div><div class="desc">The signature Braids sawtooth: a notch at the start of every cycle and a bendable ramp.</div>
 <table>
 <tr><td>HARMONICS</td><td>Depth of the notch.</td></tr>
 <tr><td>TIMBRE</td><td>Position of the notch, from the start to the end of the cycle.</td></tr>
@@ -677,47 +630,227 @@
 <tr><td>OUT / AUX</td><td>OUT: notched sawtooth · AUX: variable-width pulse.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 4 · Sub Osc</h4><div class="desc">A shapeable main oscillator with a square sub one or two octaves down.</div>
+<div class="model"><h4>Cymbal</h4><div class="wheres"><span class="where"><span class="bank or">Orange 4</span> Alt Sounds</span></div><div class="desc">The cymbal from Braids: metallic square waves and noise through two filters.</div>
 <table>
-<tr><td>HARMONICS</td><td>Crossfades the main oscillator between square and variable saw.</td></tr>
-<tr><td>TIMBRE</td><td>Narrows the square into a pulse. At the saw end it becomes a double ramp one octave up.</td></tr>
-<tr><td>MORPH</td><td>Sub-oscillator: left of centre two octaves down, right of centre one octave down, off at centre. Louder towards the ends.</td></tr>
-<tr><td>TWIST</td><td>Narrows the sub's pulse (below centre). Above centre it stays a square.</td></tr>
-<tr><td>TRIG</td><td>The model itself ignores TRIG and its oscillators run free. The LPG still shapes the note.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: main oscillator with sub · AUX: the sub alone, at full level.</td></tr>
+<tr><td>HARMONICS</td><td>From metallic to noisy.</td></tr>
+<tr><td>TIMBRE</td><td>Cutoff of both filters, from dull to bright.</td></tr>
+<tr><td>MORPH</td><td>Spread of the metallic partials.</td></tr>
+<tr><td>TWIST</td><td>Resonance of both filters.</td></tr>
+<tr><td>TRIG</td><td>No effect on the model itself; the LPG shapes the note.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the mix · AUX: the opposite mix.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 5 · Wave Paraphonic</h4><div class="desc">Four wavetable voices play the chords of the chord table across the 33 waves of the Braids wavetable.</div>
+<div class="model"><h4>Diatonic Chord</h4><div class="wheres"><span class="where"><span class="bank g">Green 2</span> Alt Sounds</span></div><div class="desc">Chords stacked in scale degrees instead of fixed intervals, so the chord type follows the played note. From Braids Renaissance.</div>
 <table>
-<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
-<tr><td>TIMBRE</td><td>Scans the 33 waves, all voices together, smoothly crossfaded.</td></tr>
-<tr><td>MORPH</td><td>Offsets the voices against each other along the wave line, so each reads a different wave.</td></tr>
-<tr><td>TWIST</td><td>Scales every interval: from unison through the original chords (centre) to double width.</td></tr>
-<tr><td>TRIG</td><td>Randomizes the phases of all four voices and snaps them to the current chord.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: all four voices · AUX: the first chord voice alone.</td></tr>
+<tr><td>HARMONICS</td><td>Steps through sixteen chord shapes, from triads to elevenths and suspended chords.</td></tr>
+<tr><td>TIMBRE</td><td>Detunes the voices against each other and folds them while the waveform is close to a sine.</td></tr>
+<tr><td>MORPH</td><td>Waveform of all voices: sine, triangle, saw, square.</td></tr>
+<tr><td>TWIST</td><td>Selects the scale the chord is built from.</td></tr>
+<tr><td>TRIG</td><td>Realigns the voices, so every chord starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the chord · AUX: the root voice alone.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 6 · Wavetable Scale Stack</h4><div class="desc">Five voices spaced in scale degrees over a wavetable (from Braids Renaissance).</div>
+<div class="model"><h4>Dual Sync</h4><div class="wheres"><span class="where"><span class="bank r">Red 6</span> Techno</span></div><div class="desc">Hard sync from Braids: one oscillator forces a second, higher one to restart.</div>
 <table>
-<tr><td>HARMONICS</td><td>Spacing between the voices: one to sixteen scale degrees.</td></tr>
-<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
-<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
-<tr><td>TWIST</td><td>Selects the scale whose degrees set the spacing.</td></tr>
-<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: five-voice stack · AUX: the root voice alone.</td></tr>
+<tr><td>HARMONICS</td><td>Crossfades from the master to the synced oscillator.</td></tr>
+<tr><td>TIMBRE</td><td>Distance of the synced oscillator, from unison to just under 64 semitones above.</td></tr>
+<tr><td>MORPH</td><td>Waveform, from square to saw.</td></tr>
+<tr><td>TWIST</td><td>Where in its cycle the synced oscillator restarts.</td></tr>
+<tr><td>TRIG</td><td>Restarts the phases, so every note begins alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of both oscillators · AUX: the opposite mix.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 7 · Wavetable Diatonic Chord</h4><div class="desc">Diatonic chords over a wavetable (from Braids Renaissance). The chord quality follows the scale.</div>
+<div class="model"><h4>Filtered Noise</h4><div class="wheres"><span class="where"><span class="bank r">Red 2</span> Original</span> <span class="where"><span class="bank or">Orange 5</span> Techno</span></div><div class="desc">Clocked noise through a multimode filter, for pitched or diffuse spectra.</div>
 <table>
-<tr><td>HARMONICS</td><td>Selects one of 16 chord shapes built from scale degrees.</td></tr>
-<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
-<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
-<tr><td>TWIST</td><td>Selects the scale the chord is built from, and with it major, minor and so on.</td></tr>
-<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
-<tr><td>OUT / AUX</td><td>OUT: chord · AUX: the root voice alone.</td></tr>
+<tr><td>HARMONICS</td><td>Filter type, continuous: low-pass, band-pass, high-pass.</td></tr>
+<tr><td>TIMBRE</td><td>Clock frequency of the noise source.</td></tr>
+<tr><td>MORPH</td><td>Resonance: from broad noise to sharply tuned bands.</td></tr>
+<tr><td>TWIST</td><td>Shifts the filter type from HARMONICS towards low-pass or high-pass.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and resets the noise clock.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filtered noise · AUX: two separate band-pass voices.</td></tr>
 </table></div>
 
-<div class="model"><h4>Orange 8 · Rulefield</h4><div class="desc">An elementary cellular automaton: every generation becomes an evolving wave of 32 cells.</div>
+<div class="model"><h4>Fold</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 7</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 5</span> Techno</span></div><div class="desc">The two wavefolders from Braids, crossfaded against each other.</div>
+<table>
+<tr><td>HARMONICS</td><td>Crossfades from the sine folder (saturates) to the triangle folder (keeps folding).</td></tr>
+<tr><td>TIMBRE</td><td>Folding amount, from barely bent to full depth.</td></tr>
+<tr><td>MORPH</td><td>Offsets the wave into one half of the folder and adds even harmonics.</td></tr>
+<tr><td>TWIST</td><td>Holds the folders below, or pushes them past, the depth of the original.</td></tr>
+<tr><td>TRIG</td><td>Restarts the phases, so every note begins alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of the two folders · AUX: the opposite mix.</td></tr>
+</table></div>
+
+<div class="model"><h4>GENDY</h4><div class="wheres"><span class="where"><span class="bank r">Red 1</span> Alt Sounds</span></div><div class="desc">A waveform that keeps rewriting itself by chance, after an idea by Iannis Xenakis.</div>
+<table>
+<tr><td>HARMONICS</td><td>Number of points in the waveform, from three to nine.</td></tr>
+<tr><td>TIMBRE</td><td>How far the levels of the points wander.</td></tr>
+<tr><td>MORPH</td><td>How far the distances between the points wander.</td></tr>
+<tr><td>TWIST</td><td>Connection of the points: stepped, linear, smooth.</td></tr>
+<tr><td>TRIG</td><td>Creates a new waveform and restarts it.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the wave with the chosen connection · AUX: the raw stepped wave.</td></tr>
+</table></div>
+
+<div class="model"><h4>Glisson</h4><div class="wheres"><span class="where"><span class="bank r">Red 4</span> Alt Sounds</span></div><div class="desc">A cloud of grains, each gliding up or down in pitch.</div>
+<table>
+<tr><td>HARMONICS</td><td>Spreads the starting pitches around the played note.</td></tr>
+<tr><td>TIMBRE</td><td>Number of overlapping grains.</td></tr>
+<tr><td>MORPH</td><td>Direction: gliding down, static in the centre, gliding up.</td></tr>
+<tr><td>TWIST</td><td>Length of the grains and curve of the glides.</td></tr>
+<tr><td>TRIG</td><td>Restarts the cloud with new random values.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: grains in the chosen direction · AUX: grains in the opposite direction.</td></tr>
+</table></div>
+
+<div class="model"><h4>Granular Formant</h4><div class="wheres"><span class="where"><span class="bank g">Green 4</span> Original</span></div><div class="desc">Granular formants and filtered noise oscillating around the fundamental. Vocal and resonant sounds.</div>
+<table>
+<tr><td>HARMONICS</td><td>Frequency ratio between the two formants.</td></tr>
+<tr><td>TIMBRE</td><td>Formant frequency, independent of the played pitch.</td></tr>
+<tr><td>MORPH</td><td>Width of the formants and shape of the grains.</td></tr>
+<tr><td>TWIST</td><td>Brings the carrier back into the texture (suppressed in the original).</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and grain articulation.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: granular formant voice · AUX: variant with filtered noise.</td></tr>
+</table></div>
+
+<div class="model"><h4>Harmonic Oscillator</h4><div class="wheres"><span class="where"><span class="bank g">Green 5</span> Original</span></div><div class="desc">Additive synthesis: a bank of partials with adjustable spectral balance.</div>
+<table>
+<tr><td>HARMONICS</td><td>Number of spectral "bumps" and the ripples around them.</td></tr>
+<tr><td>TIMBRE</td><td>Selects the strongest partial, similar to the cutoff of a band-pass.</td></tr>
+<tr><td>MORPH</td><td>Shape of the bumps: wide and flat to narrow and peaked.</td></tr>
+<tr><td>TWIST</td><td>Balance between odd and even partials.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: additive partial bank · AUX: organ-like subset of the partials.</td></tr>
+</table></div>
+
+<div class="model"><h4>Helix</h4><div class="wheres"><span class="where"><span class="bank g">Green 4</span> Alt Sounds</span> <span class="where"><span class="bank or">Orange 8</span> Techno</span></div><div class="desc">A chord across many octaves that rises or falls endlessly (Shepard effect). Ideal for building tension.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord.</td></tr>
+<tr><td>TIMBRE</td><td>Glide: still in the centre, endlessly moving to either side.</td></tr>
+<tr><td>MORPH</td><td>Wavefolding of the sum, from clean to hard.</td></tr>
+<tr><td>TWIST</td><td>How much of it you hear, from a tight chord to a wide cloud of octaves.</td></tr>
+<tr><td>TRIG</td><td>Pings the LPG while the glide carries on underneath.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: folded chord · AUX: unfolded chord.</td></tr>
+</table></div>
+
+<div class="model"><h4>Inharmonic String</h4><div class="wheres"><span class="where"><span class="bank r">Red 4</span> Original</span></div><div class="desc">A physically modelled string, from a clean pluck to inharmonic materials.</div>
+<table>
+<tr><td>HARMONICS</td><td>Dispersion: from a harmonic pluck to inharmonic material (bell, sheet metal).</td></tr>
+<tr><td>TIMBRE</td><td>Brightness of the excitation and the string.</td></tr>
+<tr><td>MORPH</td><td>Damping: short and muted to long ringing.</td></tr>
+<tr><td>TWIST</td><td>Length of the excitation: from a short strike to scraping/bowing.</td></tr>
+<tr><td>TRIG</td><td>Strikes the string. Without a cable at TRIG the string is excited constantly by noise particles.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: string · AUX: raw excitation.</td></tr>
+</table></div>
+
+<div class="model"><h4>Kick</h4><div class="wheres"><span class="where"><span class="bank or">Orange 1</span> Alt Sounds</span></div><div class="desc">The kick from Braids: two pulses into a resonator, with a short click.</div>
+<table>
+<tr><td>HARMONICS</td><td>Brightness.</td></tr>
+<tr><td>TIMBRE</td><td>Decay, up to a long boom.</td></tr>
+<tr><td>MORPH</td><td>Balance of the two pulses: click or thump.</td></tr>
+<tr><td>TWIST</td><td>Amount of the brightening after the strike.</td></tr>
+<tr><td>TRIG</td><td>Strikes the kick.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the kick · AUX: the pulses before the resonator.</td></tr>
+</table></div>
+
+<div class="model"><h4>Loopback</h4><div class="wheres"><span class="where"><span class="bank r">Red 5</span> Alt Sounds</span> <span class="where"><span class="bank or">Orange 1</span> Techno</span></div><div class="desc">A feedback loop with amplitude modulation. Rough sidebands that never run away.</div>
+<table>
+<tr><td>HARMONICS</td><td>Modulation ratio of the feedback.</td></tr>
+<tr><td>TIMBRE</td><td>Feedback depth.</td></tr>
+<tr><td>MORPH</td><td>Delay and topology of the loop.</td></tr>
+<tr><td>TWIST</td><td>Symmetry of the feedback: negative, bipolar, positive.</td></tr>
+<tr><td>TRIG</td><td>Clears the loop and restarts its phase.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: body with feedback · AUX: the sidebands alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Metalwork</h4><div class="wheres"><span class="where"><span class="bank or">Orange 7</span> Alt Sounds</span></div><div class="desc">Struck metal: anvil, agogo, plate and gong.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the object; applies from the next strike.</td></tr>
+<tr><td>TIMBRE</td><td>From a soft mallet to a hard strike.</td></tr>
+<tr><td>MORPH</td><td>From a dry knock to a long ring.</td></tr>
+<tr><td>TWIST</td><td>Detunes a copy of every partial, for slow beating.</td></tr>
+<tr><td>TRIG</td><td>Strikes the object.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the whole object · AUX: upper partials with the dry strike.</td></tr>
+</table></div>
+
+<div class="model"><h4>Modal Resonator</h4><div class="wheres"><span class="where"><span class="bank r">Red 5</span> Original</span> <span class="where"><span class="bank or">Orange 4</span> Techno</span></div><div class="desc">Modal synthesis for strings, plates, tubes, bells and struck objects.</div>
+<table>
+<tr><td>HARMONICS</td><td>Structure of the resonances: string, plate, tube, bell.</td></tr>
+<tr><td>TIMBRE</td><td>Brightness of the excitation and the upper resonances.</td></tr>
+<tr><td>MORPH</td><td>Damping or decay time of the resonator.</td></tr>
+<tr><td>TWIST</td><td>Focus of the excitation: from broad noise to a pitched impulse.</td></tr>
+<tr><td>TRIG</td><td>Strikes the resonator. Without a cable at TRIG it is excited constantly by noise particles.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: resonator · AUX: raw excitation.</td></tr>
+</table></div>
+
+<div class="model"><h4>Morph</h4><div class="wheres"><span class="where"><span class="bank or">Orange 1</span> Original</span> <span class="where"><span class="bank g">Green 6</span> Techno</span></div><div class="desc">The Braids morph oscillator: one knob walks from triangle through saw to square and on to a narrow pulse, followed by a low-pass that tracks the pitch and a fuzz.</div>
+<table>
+<tr><td>HARMONICS</td><td>Closes the low-pass towards the fundamental while raising the fuzz (both coupled, as in Braids).</td></tr>
+<tr><td>TIMBRE</td><td>Waveform: triangle → saw → square → ever narrower pulse.</td></tr>
+<tr><td>MORPH</td><td>Shifts the low-pass up or down by up to five octaves.</td></tr>
+<tr><td>TWIST</td><td>Gain into the overdrive: from soft saturation to hard clipping.</td></tr>
+<tr><td>TRIG</td><td>Resets the oscillator phase so every note starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filtered and fuzzed voice · AUX: dry oscillator without filter and fuzz.</td></tr>
+</table></div>
+
+<div class="model"><h4>Particle Noise</h4><div class="wheres"><span class="where"><span class="bank r">Red 3</span> Original</span> <span class="where"><span class="bank or">Orange 6</span> Techno</span></div><div class="desc">Random particles excite a resonant network, from single ticks to dense clouds.</div>
+<table>
+<tr><td>HARMONICS</td><td>Random spread of the particle frequencies around the played note.</td></tr>
+<tr><td>TIMBRE</td><td>Particle density: single ticks to a continuous cloud.</td></tr>
+<tr><td>MORPH</td><td>Filter type: below the centre diffuse all-pass textures, above increasingly resonant band-passes.</td></tr>
+<tr><td>TWIST</td><td>Diffusion: from a dry particle stream to a dense cloud.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and particle articulation.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: resonant particles · AUX: raw particle impulses.</td></tr>
+</table></div>
+
+<div class="model"><h4>Phase Distortion</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 2</span> Original</span> <span class="where"><span class="bank g">Green 5</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 4</span> Techno</span></div><div class="desc">Phase distortion in the style of the Casio CZ synthesizers, with moving harmonic sweeps.</div>
+<table>
+<tr><td>HARMONICS</td><td>Frequency of the distorter or modulator, in quantized ratios.</td></tr>
+<tr><td>TIMBRE</td><td>Amount of phase distortion or phase modulation.</td></tr>
+<tr><td>MORPH</td><td>Asymmetry of the waveform.</td></tr>
+<tr><td>TWIST</td><td>Modulator ratio: one octave down, through unison, up to one octave up (centre = original).</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: hard-synced PD voice · AUX: free-running PM voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Pulsar</h4><div class="wheres"><span class="where"><span class="bank r">Red 2</span> Alt Sounds</span> <span class="where"><span class="bank or">Orange 7</span> Techno</span></div><div class="desc">Short windowed tone bursts, from single clicks to dense formant rhythms.</div>
+<table>
+<tr><td>HARMONICS</td><td>Formant, from the fundamental to high, tightly packed partials.</td></tr>
+<tr><td>TIMBRE</td><td>Window length, from a short impulse to a broad burst.</td></tr>
+<tr><td>MORPH</td><td>Number of pulse clusters per cycle.</td></tr>
+<tr><td>TWIST</td><td>Moves the pulse peaks of OUT and AUX in opposite directions: early pluck to late swell.</td></tr>
+<tr><td>TRIG</td><td>Restarts the pulsar cycle.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: main pulse train · AUX: complementary, offset pulse train.</td></tr>
+</table></div>
+
+<div class="model"><h4>Raw FM</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 6</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 8</span> Techno</span></div><div class="desc">The FM models from Braids on one axis: rougher than 2-op FM.</div>
+<table>
+<tr><td>HARMONICS</td><td>Modulator ratio, in tuned steps.</td></tr>
+<tr><td>TIMBRE</td><td>FM index: from the pure carrier to full sidebands.</td></tr>
+<tr><td>MORPH</td><td>From self-feedback through plain FM to chaotic feedback, which drops the modulator by an octave.</td></tr>
+<tr><td>TWIST</td><td>Depth of the feedback around the original value.</td></tr>
+<tr><td>TRIG</td><td>Restarts the phases and clears the feedback.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: carrier · AUX: modulator.</td></tr>
+</table></div>
+
+<div class="model"><h4>Reed Pipe</h4><div class="wheres"><span class="where"><span class="bank g">Green 8</span> Alt Sounds</span></div><div class="desc">A reed blowing into a pipe, with a movable pickup.</div>
+<table>
+<tr><td>HARMONICS</td><td>Moves the pickup through the pipe.</td></tr>
+<tr><td>TIMBRE</td><td>Breath pressure, from soft to overblown.</td></tr>
+<tr><td>MORPH</td><td>Stiffness of the reed, with more breath noise.</td></tr>
+<tr><td>TWIST</td><td>Losses and brightness of the pipe.</td></tr>
+<tr><td>TRIG</td><td>Adds a short tongue attack.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: pressure at the pickup · AUX: air flow at the reed.</td></tr>
+</table></div>
+
+<div class="model"><h4>Ring Mod</h4><div class="wheres"><span class="where"><span class="bank or">Orange 3</span> Techno</span></div><div class="desc">A carrier ring-modulated by two separately detuned sines, then saturated.</div>
+<table>
+<tr><td>HARMONICS</td><td>Detunes the first modulator, from harmonic to clangorous.</td></tr>
+<tr><td>TIMBRE</td><td>Detunes the second modulator and thickens the sidebands.</td></tr>
+<tr><td>MORPH</td><td>From the bare carrier to full ring modulation.</td></tr>
+<tr><td>TWIST</td><td>Output saturation, from clean to hard.</td></tr>
+<tr><td>TRIG</td><td>Restarts the phases, so every note begins alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: full ring modulation · AUX: the first modulator alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Rulefield</h4><div class="wheres"><span class="where"><span class="bank or">Orange 8</span> Original</span> <span class="where"><span class="bank r">Red 8</span> Alt Sounds</span></div><div class="desc">An elementary cellular automaton: every generation becomes an evolving wave of 32 cells.</div>
 <table>
 <tr><td>HARMONICS</td><td>Selects the rule of the cellular automaton.</td></tr>
 <tr><td>TIMBRE</td><td>Readout: from the cell states towards the edges between cells.</td></tr>
@@ -727,18 +860,257 @@
 <tr><td>OUT / AUX</td><td>OUT: blend of cells and edges · AUX: activity between generations.</td></tr>
 </table></div>
 
-<!-- ============ 10 PATCH IDEAS ============ -->
-<h2 class="pb">10. Patch ideas</h2>
+<div class="model"><h4>Saw Comb</h4><div class="wheres"><span class="where"><span class="bank or">Orange 2</span> Techno</span></div><div class="desc">A saw through a comb filter whose pitch can leave the played note. From Braids.</div>
+<table>
+<tr><td>HARMONICS</td><td>Feedback: inverted, a single echo, up to a ringing resonance.</td></tr>
+<tr><td>TIMBRE</td><td>Detunes the comb by up to 64 semitones down or up.</td></tr>
+<tr><td>MORPH</td><td>Exciter, from a bright saw to a narrow pulse.</td></tr>
+<tr><td>TWIST</td><td>Damps the feedback below the centre, brightens it above.</td></tr>
+<tr><td>TRIG</td><td>No effect on the model itself, the comb keeps ringing. The LPG shapes the note.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: comb filter · AUX: second tap, a fifth lower.</td></tr>
+</table></div>
 
-<h3>10.1 Fat bass with the sub-oscillator</h3>
+<div class="model"><h4>Saw Square</h4><div class="wheres"><span class="where"><span class="bank or">Orange 2</span> Original</span> <span class="where"><span class="bank g">Green 1</span> Techno</span></div><div class="desc">Variable saw and variable square from Braids, coupled to one shared knob.</div>
+<table>
+<tr><td>HARMONICS</td><td>Crossfades from the saw to the square.</td></tr>
+<tr><td>TIMBRE</td><td>Opens the saw's pulse width while narrowing the square's: one knob, two waveforms.</td></tr>
+<tr><td>MORPH</td><td>Phase offset of the square against the saw.</td></tr>
+<tr><td>TWIST</td><td>Level of the square, from silent to full.</td></tr>
+<tr><td>TRIG</td><td>Realigns saw and square at the set phase offset.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: saw/square crossfade · AUX: the complementary crossfade.</td></tr>
+</table></div>
+
+<div class="model"><h4>Saw Swarm</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 4</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 7</span> Techno</span></div><div class="desc">Seven detuned saws through a resonant filter, from Braids. Raw and wide.</div>
+<table>
+<tr><td>HARMONICS</td><td>Filter cutoff, follows the pitch.</td></tr>
+<tr><td>TIMBRE</td><td>Detuning of the seven saws, from unison to a wide, wavering chorus.</td></tr>
+<tr><td>MORPH</td><td>Filter type: low-pass, high-pass in the centre, band-pass.</td></tr>
+<tr><td>TWIST</td><td>Filter resonance, as on the original in the centre.</td></tr>
+<tr><td>TRIG</td><td>Randomizes the phases of all seven oscillators.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: filtered swarm · AUX: the same swarm with a mirrored filter position.</td></tr>
+</table></div>
+
+<div class="model"><h4>Scanned</h4><div class="wheres"><span class="where"><span class="bank r">Red 3</span> Alt Sounds</span></div><div class="desc">Scans a slowly moving network of virtual masses as a waveform.</div>
+<table>
+<tr><td>HARMONICS</td><td>Width of the excitation, stiffness and inharmonicity.</td></tr>
+<tr><td>TIMBRE</td><td>Irregular masses and a warped scan path.</td></tr>
+<tr><td>MORPH</td><td>From damped to increasingly strong wavefolding.</td></tr>
+<tr><td>TWIST</td><td>Speed of the slow movement.</td></tr>
+<tr><td>TRIG</td><td>Strikes the network. Without a cable it is driven gently all the time.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: positions of the masses · AUX: the differences between them, brighter.</td></tr>
+</table></div>
+
+<div class="model"><h4>Shakers</h4><div class="wheres"><span class="where"><span class="bank or">Orange 8</span> Alt Sounds</span></div><div class="desc">Sixteen shaken and scraped instruments after Perry Cook.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the instrument, from maraca through bells and gravel to guiro.</td></tr>
+<tr><td>TIMBRE</td><td>Collision rate while the gate is high or nothing is in TRIG.</td></tr>
+<tr><td>MORPH</td><td>How long the instrument rings on.</td></tr>
+<tr><td>TWIST</td><td>Number of objects inside, from a few large to many small ones.</td></tr>
+<tr><td>TRIG</td><td>Shakes once and rings out. A held gate keeps shaking.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the instrument · AUX: only the collisions.</td></tr>
+</table></div>
+
+<div class="model"><h4>Skins</h4><div class="wheres"><span class="where"><span class="bank or">Orange 6</span> Alt Sounds</span></div><div class="desc">A struck drum skin.</div>
+<table>
+<tr><td>HARMONICS</td><td>Tension: from a round open head to a tight, loaded skin.</td></tr>
+<tr><td>TIMBRE</td><td>Strike position: from the low centre to the bright rim.</td></tr>
+<tr><td>MORPH</td><td>From a short muted knock to a long ring.</td></tr>
+<tr><td>TWIST</td><td>Hand pressure: deeper pitch drop, fewer highs.</td></tr>
+<tr><td>TRIG</td><td>Strikes the skin.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the whole drum · AUX: the rim with a dry slap.</td></tr>
+</table></div>
+
+<div class="model"><h4>Snare</h4><div class="wheres"><span class="where"><span class="bank or">Orange 2</span> Alt Sounds</span></div><div class="desc">The snare from Braids: two tones and a noise burst.</div>
+<table>
+<tr><td>HARMONICS</td><td>Level of the noise; right of centre also longer decay.</td></tr>
+<tr><td>TIMBRE</td><td>Balance of the two tones, one octave apart.</td></tr>
+<tr><td>MORPH</td><td>Balance of tone and snap.</td></tr>
+<tr><td>TWIST</td><td>Interval between the two tones, from unison to two octaves.</td></tr>
+<tr><td>TRIG</td><td>Strikes the snare.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the snare · AUX: the snap alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Spectral Spiral</h4><div class="wheres"><span class="where"><span class="bank r">Red 7</span> Alt Sounds</span></div><div class="desc">A feedback loop that shifts the frequencies a little further on every pass.</div>
+<table>
+<tr><td>HARMONICS</td><td>Harmonics of the source.</td></tr>
+<tr><td>TIMBRE</td><td>Size of the shift per pass.</td></tr>
+<tr><td>MORPH</td><td>Feedback: more passes, longer spirals.</td></tr>
+<tr><td>TWIST</td><td>Direction: down, standing still in the centre, up.</td></tr>
+<tr><td>TRIG</td><td>Clears the loop.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: the spiral · AUX: the same loop shifted the other way.</td></tr>
+</table></div>
+
+<div class="model"><h4>String Machine</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 7</span> Original</span> <span class="where"><span class="bank g">Green 3</span> Alt Sounds</span> <span class="where"><span class="bank y">Yellow 5</span> Techno</span></div><div class="desc">Divide-down ensemble strings (string machine) with chords and lush chorus.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord.</td></tr>
+<tr><td>TIMBRE</td><td>Filter cutoff, chorus depth and amount together.</td></tr>
+<tr><td>MORPH</td><td>Waveform and drawbar-style registration.</td></tr>
+<tr><td>TWIST</td><td>Ensemble depth: from dry through original to fully wet.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and strikes the chord again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mainly voices 1 and 3 · AUX: mainly voices 2 and 4. Together they give a wide stereo image.</td></tr>
+</table></div>
+
+<div class="model"><h4>Struck Bell</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 8</span> Techno</span></div><div class="desc">A bell of eleven inharmonic partials, from Braids. It has its own envelope.</div>
+<table>
+<tr><td>HARMONICS</td><td>Detunes the partials alternately up and down.</td></tr>
+<tr><td>TIMBRE</td><td>Decay time, from short to long. Fully right, the bell rings forever.</td></tr>
+<tr><td>MORPH</td><td>Strike: soft mallet to the left, original in the centre, hard to the right.</td></tr>
+<tr><td>TWIST</td><td>How much faster high partials decay: evenly, original in the centre, exaggerated.</td></tr>
+<tr><td>TRIG</td><td>Strikes the bell.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: all eleven partials · AUX: only the five highest, bright and short.</td></tr>
+</table></div>
+
+<div class="model"><h4>Sub Osc</h4><div class="wheres"><span class="where"><span class="bank or">Orange 4</span> Original</span> <span class="where"><span class="bank y">Yellow 5</span> Alt Sounds</span> <span class="where"><span class="bank g">Green 4</span> Techno</span></div><div class="desc">A shapeable main oscillator with a square sub one or two octaves down.</div>
+<table>
+<tr><td>HARMONICS</td><td>Crossfades the main oscillator between square and variable saw.</td></tr>
+<tr><td>TIMBRE</td><td>Narrows the square into a pulse. At the saw end it becomes a double ramp one octave up.</td></tr>
+<tr><td>MORPH</td><td>Sub-oscillator: left of centre two octaves down, right of centre one octave down, off at centre. Louder towards the ends.</td></tr>
+<tr><td>TWIST</td><td>Narrows the sub's pulse (below centre). Above centre it stays a square.</td></tr>
+<tr><td>TRIG</td><td>The model itself ignores TRIG and its oscillators run free. The LPG still shapes the note.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: main oscillator with sub · AUX: the sub alone, at full level.</td></tr>
+</table></div>
+
+<div class="model"><h4>Supersaw Chords</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 8</span> Alt Sounds</span> <span class="where"><span class="bank y">Yellow 2</span> Techno</span></div><div class="desc">Chords from detuned saw stacks, with saturation. The classic techno stab.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord, as with Chords.</td></tr>
+<tr><td>TIMBRE</td><td>Saturation: more harmonics and density, not more level.</td></tr>
+<tr><td>MORPH</td><td>Detuning inside each chord tone, from tight to a wide supersaw.</td></tr>
+<tr><td>TWIST</td><td>Oscillators per chord tone, one to three.</td></tr>
+<tr><td>TRIG</td><td>Restarts all saws from the same spread of phases. Without a cable the chord drones.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: whole chord · AUX: boosted root voice.</td></tr>
+</table></div>
+
+<div class="model"><h4>Swarm</h4><div class="wheres"><span class="where"><span class="bank r">Red 1</span> Original</span> <span class="where"><span class="bank y">Yellow 6</span> Techno</span></div><div class="desc">A swarm of detuned saw oscillators for supersaws and drones.</div>
+<table>
+<tr><td>HARMONICS</td><td>Amount of random detuning across the eight swarm voices.</td></tr>
+<tr><td>TIMBRE</td><td>Grain density: from sparse particles to a continuous swarm.</td></tr>
+<tr><td>MORPH</td><td>Grain duration and overlap; at maximum, continuous oscillators.</td></tr>
+<tr><td>TWIST</td><td>Spread of the grain sizes.</td></tr>
+<tr><td>TRIG</td><td>Restarts the envelope and lets the swarm start again.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: saw swarm · AUX: sine swarm.</td></tr>
+</table></div>
+
+<div class="model"><h4>Toy</h4><div class="wheres"><span class="where"><span class="bank g">Green 8</span> Original</span></div><div class="desc">Lo-fi from Braids: a bit-mangled phase ramp read through a sample &amp; hold that runs free or follows the pitch.</div>
+<table>
+<tr><td>HARMONICS</td><td>Bit mangling: from a clean tone to shattered noise.</td></tr>
+<tr><td>TIMBRE</td><td>Sample &amp; hold rate: from a coarse stutter to smooth.</td></tr>
+<tr><td>MORPH</td><td>Sample &amp; hold clock: free-running to locked to the played note.</td></tr>
+<tr><td>TWIST</td><td>Shifts the fold operand, and with it which harmonics the mangling keeps.</td></tr>
+<tr><td>TRIG</td><td>Restarts the ramp and both sample &amp; hold clocks without replacing the held values.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: smoothed lo-fi stream · AUX: unfiltered, with aliasing.</td></tr>
+</table></div>
+
+<div class="model"><h4>Triple</h4><div class="wheres"><span class="where"><span class="bank g">Green 7</span> Techno</span></div><div class="desc">Three oscillators with two freely swept intervals, from Braids.</div>
+<table>
+<tr><td>HARMONICS</td><td>Interval of the second voice, from close detuning to musical intervals.</td></tr>
+<tr><td>TIMBRE</td><td>Interval of the third voice, independent of the second.</td></tr>
+<tr><td>MORPH</td><td>Waveform of all three voices: square, saw, triangle, sine.</td></tr>
+<tr><td>TWIST</td><td>Below the centre, narrows the pulse width and slope of all three voices.</td></tr>
+<tr><td>TRIG</td><td>Restarts the phases, so every note begins alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of the three voices · AUX: the undetuned root voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Undertow</h4><div class="wheres"><span class="where"><span class="bank r">Red 6</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 3</span> Techno</span></div><div class="desc">Six undertones below the played note, like a chain of frequency dividers.</div>
+<table>
+<tr><td>HARMONICS</td><td>Moves through five registrations of the undertones.</td></tr>
+<tr><td>TIMBRE</td><td>Waveform of the divider voices: triangle, saw, pulse.</td></tr>
+<tr><td>MORPH</td><td>Balance between the root and the undertones.</td></tr>
+<tr><td>TWIST</td><td>Contracts or expands the deepest divider ratios.</td></tr>
+<tr><td>TRIG</td><td>Aligns the phases of all divider voices.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of the undertones · AUX: hollow variant without the root.</td></tr>
+</table></div>
+
+<div class="model"><h4>VA + VCF</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 1</span> Original</span> <span class="where"><span class="bank y">Yellow 2</span> Alt Sounds</span> <span class="where"><span class="bank r">Red 2</span> Techno</span></div><div class="desc">Classic oscillator waves through a resonant, analog-modelled filter. A "subtractive synth in one model".</div>
+<table>
+<tr><td>HARMONICS</td><td>Filter character: gentle 4-pole filter, then increasingly resonant, up to a rougher 2-pole filter.</td></tr>
+<tr><td>TIMBRE</td><td>Filter cutoff.</td></tr>
+<tr><td>MORPH</td><td>Oscillator wave (classic shapes); a sub-oscillator joins at the ends.</td></tr>
+<tr><td>TWIST</td><td>Saturation of oscillator and filter: from clean to overdriven.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: low-pass output (two-stage) · AUX: high-pass output, softly limited.</td></tr>
+</table></div>
+
+<div class="model"><h4>Virtual Analog</h4><div class="wheres"><span class="where"><span class="bank g">Green 1</span> Original</span> <span class="where"><span class="bank g">Green 2</span> Techno</span></div><div class="desc">Continuously variable analog waveforms with detuning and sync.</div>
+<table>
+<tr><td>HARMONICS</td><td>Detunes the two oscillators, from close beating to musical intervals.</td></tr>
+<tr><td>TIMBRE</td><td>Variable square: narrow pulse, full square, up to hard-sync formants.</td></tr>
+<tr><td>MORPH</td><td>Variable saw: triangle, saw, up to an increasingly wide notch.</td></tr>
+<tr><td>TWIST</td><td>Mix between the square and the saw part.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: mix of both variable oscillators · AUX: synced oscillator pair.</td></tr>
+</table></div>
+
+<div class="model"><h4>Wave Paraphonic</h4><div class="wheres"><span class="where"><span class="bank or">Orange 5</span> Original</span> <span class="where"><span class="bank y">Yellow 3</span> Techno</span></div><div class="desc">Four wavetable voices play the chords of the chord table across the 33 waves of the Braids wavetable.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the chord (11 chords of the original table).</td></tr>
+<tr><td>TIMBRE</td><td>Scans the 33 waves, all voices together, smoothly crossfaded.</td></tr>
+<tr><td>MORPH</td><td>Offsets the voices against each other along the wave line, so each reads a different wave.</td></tr>
+<tr><td>TWIST</td><td>Scales every interval: from unison through the original chords (centre) to double width.</td></tr>
+<tr><td>TRIG</td><td>Randomizes the phases of all four voices and snaps them to the current chord.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: all four voices · AUX: the first chord voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Wave Terrain</h4><div class="wheres"><span class="where"><span class="bank y">Yellow 6</span> Original</span> <span class="where"><span class="bank g">Green 6</span> Alt Sounds</span></div><div class="desc">A path travels across a two-dimensional, constantly changing "sound landscape".</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects the terrain or wave family.</td></tr>
+<tr><td>TIMBRE</td><td>Radius of the elliptical path across the terrain.</td></tr>
+<tr><td>MORPH</td><td>Shifts the path along the X axis.</td></tr>
+<tr><td>TWIST</td><td>Shifts the path along the Y axis, revealing complementary contours.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: terrain reading · AUX: alternative projection of the same path.</td></tr>
+</table></div>
+
+<div class="model"><h4>Waveshaping</h4><div class="wheres"><span class="where"><span class="bank g">Green 2</span> Original</span> <span class="where"><span class="bank g">Green 8</span> Techno</span></div><div class="desc">A waveshaper for clean sines, folded sounds and hard edges.</div>
+<table>
+<tr><td>HARMONICS</td><td>Waveform of the waveshaper before the signal reaches the wavefolder.</td></tr>
+<tr><td>TIMBRE</td><td>Folding: from clean to dense, folded spectra.</td></tr>
+<tr><td>MORPH</td><td>Asymmetry: from a symmetric triangle to skewed shapes.</td></tr>
+<tr><td>TWIST</td><td>Symmetry of the wavefolder: negative through centred to positive bias.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: shaped oscillator · AUX: alternative waveshaping curve.</td></tr>
+</table></div>
+
+<div class="model"><h4>Wavetable</h4><div class="wheres"><span class="where"><span class="bank g">Green 6</span> Original</span> <span class="where"><span class="bank y">Yellow 7</span> Techno</span></div><div class="desc">A smooth journey through a large collection of built-in waveforms.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects a family within the wavetable collection.</td></tr>
+<tr><td>TIMBRE</td><td>Movement along the first dimension of the table.</td></tr>
+<tr><td>MORPH</td><td>Movement along the second dimension, smoothly interpolated.</td></tr>
+<tr><td>TWIST</td><td>Bends the oscillator phase, creating new variants of the wave.</td></tr>
+<tr><td>TRIG</td><td>Restarts the internal envelope.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: interpolated wavetable · AUX: 5-bit version (rougher, lo-fi).</td></tr>
+</table></div>
+
+<div class="model"><h4>Wavetable Diatonic Chord</h4><div class="wheres"><span class="where"><span class="bank or">Orange 7</span> Original</span> <span class="where"><span class="bank g">Green 1</span> Alt Sounds</span> <span class="where"><span class="bank y">Yellow 4</span> Techno</span></div><div class="desc">Diatonic chords over a wavetable (from Braids Renaissance). The chord quality follows the scale.</div>
+<table>
+<tr><td>HARMONICS</td><td>Selects one of 16 chord shapes built from scale degrees.</td></tr>
+<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
+<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
+<tr><td>TWIST</td><td>Selects the scale the chord is built from, and with it major, minor and so on.</td></tr>
+<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: chord · AUX: the root voice alone.</td></tr>
+</table></div>
+
+<div class="model"><h4>Wavetable Scale Stack</h4><div class="wheres"><span class="where"><span class="bank or">Orange 6</span> Original</span></div><div class="desc">Five voices spaced in scale degrees over a wavetable (from Braids Renaissance).</div>
+<table>
+<tr><td>HARMONICS</td><td>Spacing between the voices: one to sixteen scale degrees.</td></tr>
+<tr><td>TIMBRE</td><td>Spreads the voices symmetrically.</td></tr>
+<tr><td>MORPH</td><td>Scans the 33 waves of the wavetable.</td></tr>
+<tr><td>TWIST</td><td>Selects the scale whose degrees set the spacing.</td></tr>
+<tr><td>TRIG</td><td>Realigns every voice so every strike starts alike.</td></tr>
+<tr><td>OUT / AUX</td><td>OUT: five-voice stack · AUX: the root voice alone.</td></tr>
+</table></div>
+
+<h2 class="pb">11. Patch ideas</h2>
+<p>Bank and LED refer to the <b>Original</b> sound set. For the others, look the models up in chapter 10. The ideas from 11.14 on use the <b>Techno</b> sound set.</p>
+
+<h3>11.1 Fat bass with the sub-oscillator</h3>
 <ol>
   <li>Pick a model, e.g. <b>Green 1 Virtual Analog</b> or <b>Yellow 1 VA + VCF</b>.</li>
-  <li>Open the menu (both buttons), set LED 1 to <span class="dot g"></span> green (sub-oscillator).</li>
-  <li>Go to LED 6 with the left button and pick e.g. <span class="dot g"></span> green (square −1 octave) or <span class="dot g blink"></span> pulsing green (sine −1 octave). Save with both buttons.</li>
+  <li>Open the menu (both buttons) and set LED 1 to e.g. <span class="dot g"></span> green (square −1 octave) or <span class="dot g blink"></span> pulsing green (sine −1 octave). Save with both buttons.</li>
   <li>Send OUT and AUX into a mixer and run the result through a VCA with an envelope. The sub does not pass through the internal LPG.</li>
 </ol>
 
-<h3>10.2 Held notes (gate mode)</h3>
+<h3>11.2 Held notes (gate mode)</h3>
 <ol>
   <li>Gate signal (sequencer, MIDI interface, keyboard) into <b>TRIG</b>, pitch into <b>V/OCT</b>.</li>
   <li>Menu LED 2 to <span class="dot g"></span> green (gate).</li>
@@ -746,7 +1118,7 @@
   <li>Result: long gates hold the note, short ones sound percussive. Ideal for pads with <b>Green 7 Chords</b> or <b>Yellow 7 String Machine</b>.</li>
 </ol>
 
-<h3>10.3 Modulating the decay per note (LEVEL → decay)</h3>
+<h3>11.3 Modulating the decay per note (LEVEL → decay)</h3>
 <ol>
   <li>Triggers into TRIG. Menu LED 4 to <span class="dot g"></span> green (LPG decay).</li>
   <li>A random voltage, velocity or second sequencer track into <b>LEVEL</b>.</li>
@@ -754,32 +1126,32 @@
   <li>Sounds especially lively with <b>Green 3 2-op FM</b> or <b>Green 5 Harmonic</b> and sequences.</li>
 </ol>
 
-<h3>10.4 Living timbre with TWIST</h3>
+<h3>11.4 Living timbre with TWIST</h3>
 <ol>
   <li>Menu LED 3 to <span class="dot g"></span> green (TWIST).</li>
   <li>A slow LFO with a small amplitude into <b>MODEL</b>.</li>
   <li>Examples: with <b>Yellow 7 String Machine</b> the chorus "breathes", with <b>Green 6 Wavetable</b> the wave bends, with <b>Red 4 Inharmonic String</b> the excitation moves between plucking and bowing.</li>
 </ol>
 
-<h3>10.5 Generative variations (attenuverters Step/Drift)</h3>
+<h3>11.5 Generative variations (attenuverters Step/Drift)</h3>
 <ol>
   <li>Nothing patched into the TIMBRE and MORPH CV inputs.</li>
   <li>Menu LED 5 to <span class="dot g"></span> green (Step), triggers into TRIG.</li>
   <li>Turn the TIMBRE and MORPH attenuverters slightly to the left: every note gets a slightly different timbre, like a "human" player. Turned to the right, every note is different, for chaos and experiments.</li>
-  <li><span class="dot y"></span> Orange (Drift) suits drones: without triggers the sound slowly wanders by itself.</li>
+  <li><span class="dot y"></span> Yellow (Drift) suits drones: without triggers the sound slowly wanders by itself.</li>
   <li>Very effective with <b>Red 5 Modal Resonator</b> and <b>Red 8 Hi-Hat</b> (every hat different) or <b>Yellow 3–5 6-op FM</b>.</li>
 </ol>
 
-<h3>10.6 Stable tuning live</h3>
+<h3>11.6 Stable tuning live</h3>
 <ol>
   <li>Click right, FM attenuverter to range 11 (all LEDs pulse), press a button. Tune exactly with FREQUENCY.</li>
   <li>Go on to range 10 (LEDs blink alternately). FREQUENCY now only selects octaves; accidental detuning is impossible.</li>
 </ol>
 
-<h3>10.7 Stereo-like width without a stereo mode</h3>
+<h3>11.7 Stereo-like width without a stereo mode</h3>
 <p>Many models deliver related but different signals at OUT and AUX. Pan OUT left and AUX right. It gets especially wide with <b>Yellow 7 String Machine</b> (voices 1/3 against 2/4), <b>Yellow 2 Phase Distortion</b> and <b>Red 1 Swarm</b> (saw against sine swarm).</p>
 
-<h3>10.8 Generative bass line with the sequencer</h3>
+<h3>11.8 Generative bass line with the sequencer</h3>
 <ol>
   <li>Pick a model, e.g. <b>Yellow 1 VA + VCF</b> or <b>Green 3 2-op FM</b>. Set the pitch range to octave mode and FREQUENCY one or two octaves lower. Click left + MORPH attenuverter: short decay for snappy notes.</li>
   <li>Hold left for 1 s (sequencer mode). Density around 6, length 16, speed 1/16.</li>
@@ -788,20 +1160,20 @@
   <li>Don't like the line? Click the right button → new pattern.</li>
 </ol>
 
-<h3>10.9 Lively percussion</h3>
+<h3>11.9 Lively percussion</h3>
 <ol>
   <li>Pick <b>Red 8 Hi-Hat</b> or <b>Red 5 Modal Resonator</b>, sequencer mode on (hold left 1 s), density 10–14, speed 1/16 or 1/16T.</li>
   <li>Menu LED 5 to <span class="dot g"></span> green (Step): every step gets a new timbre. Turn the TIMBRE and MORPH attenuverters slightly off centre.</li>
   <li>The accents of the pattern make single hits louder and brighter.</li>
 </ol>
 
-<h3>10.10 A different model on every step</h3>
+<h3>11.10 A different model on every step</h3>
 <ol>
   <li>Sequencer on, MODEL input on <span class="dot r"></span> model select (LED 3).</li>
   <li>A random voltage or a second sequencer track into <b>MODEL</b>. The sequencer samples MODEL again on every step, so every note jumps to a different model.</li>
 </ol>
 
-<h3>10.11 Basic waveforms instead of an analog VCO</h3>
+<h3>11.11 Basic waveforms instead of an analog VCO</h3>
 <ol>
   <li>Double-click left until you reach the <b>orange bank</b>. With nothing at TRIG and LEVEL the tone plays continuously, like a VCO.</li>
   <li><b>Orange 2 Saw Square:</b> HARMONICS crossfades from saw to square, TIMBRE sets the pulse width. <b>Orange 1 Morph</b> walks with TIMBRE from triangle through saw to a narrow pulse.</li>
@@ -809,38 +1181,69 @@
   <li>For envelopes, run OUT through an external VCA or use the built-in LPG via TRIG.</li>
 </ol>
 
-<h3>10.12 Acid bass with the 303 filter <span class="new">NEW in 1.3</span></h3>
+<h3>11.12 Acid bass with the 303 filter</h3>
 <ol>
-  <li>Menu LED 7 to <span class="dot y"></span> orange (303), with a model rich in harmonics such as orange 3 CSaw.</li>
+  <li>Menu LED 7 to <span class="dot y"></span> yellow (303), with a model rich in harmonics such as orange 3 CSaw.</li>
   <li>Triggers into TRIG, or turn the sequencer on (hold left for 1 s).</li>
   <li>Click left: TIMBRE attenuverter = cutoff rather low, FM attenuverter = resonance far up, MORPH attenuverter = decay short. One more press saves.</li>
   <li>An envelope or LFO into <b>LEVEL</b>: it moves the cutoff while the triggers keep playing. This way you sweep the filter like the cutoff knob on the original.</li>
 </ol>
 
-<h3>10.13 Pitched resonances with the comb <span class="new">NEW in 1.3</span></h3>
+<h3>11.13 Pitched resonances with the comb</h3>
 <ol>
   <li>Menu LED 7 to <span class="dot y blink"></span> blinking orange (comb). Pick a noisy model, for example red 2 Filtered Noise or red 3 Particle Noise.</li>
   <li>Click left: FM attenuverter = resonance far up. The TIMBRE attenuverter tunes the comb, from low and droning to high and metallic.</li>
   <li>Short triggers into TRIG: every hit excites the comb, and it rings out like a plucked string.</li>
 </ol>
 
-<!-- ============ 11 QUICK REFERENCE ============ -->
-<h2 class="pb">11. Quick reference</h2>
+<h3>11.14 An acid line by chance</h3>
+<ol>
+  <li>Select <b>red 1 Acid</b> with a low pitch. Click left, MORPH attenuverter: short decay. Either button ends the edit.</li>
+  <li>Scale <span class="dot g"></span> Phrygian (menu LED 8), 16th clock into TRIG.</li>
+  <li>Menu LED 6 on <span class="dot" style="background:#ff8c1a"></span> orange. Hold left for 1 s, length 8, range about one octave, lock in the centre. When the notes are good, turn it fully right.</li>
+  <li>Click left and play the filter: MORPH = cutoff, HARMONICS = resonance.</li>
+</ol>
+<h3>11.15 Rolling bass</h3>
+<ol>
+  <li><b>Green 4 Sub Osc</b> or <b>red 3 Undertow</b>, scale minor seventh chord (<span class="dot r blink"></span> red blinking fast).</li>
+  <li>Turing Machine with length 3 or 5 against a straight 4/4 beat: the loop shifts against the kick.</li>
+  <li>Keep the range small. Menu LED 7 on <span class="dot g"></span> ladder for weight.</li>
+</ol>
+<h3>11.16 Dub stab</h3>
+<ol>
+  <li><b>Yellow 2 Supersaw Chords</b> or <b>yellow 1 Chords</b>, HARMONICS on a minor chord.</li>
+  <li>303 or ladder filter (menu LED 7), click left: cutoff in the middle, medium decay.</li>
+  <li>Trigger on the off-beat into TRIG, OUT into a delay.</li>
+</ol>
+<h3>11.17 A loop that opens up in the break</h3>
+<ol>
+  <li>Freeze a loop (lock fully right).</li>
+  <li>Switch the quantizer off (hold right for 1 s, outside the Turing view). The notes are then stepless.</li>
+  <li>Send a negative voltage to <b>V/OCT</b>, for example an inverted gate: at about −2.5 V the lock sits in the centre and the loop is rolled anew.</li>
+  <li>When the voltage goes away, the new notes are frozen.</li>
+</ol>
+<h3>11.18 Endless riser</h3>
+<p><b>Orange 8 Helix</b> with nothing in TRIG, TIMBRE slightly off centre: the chord glides endlessly in one direction. Slowly turn up MORPH for more bite.</p>
+<h3>11.19 Industrial texture</h3>
+<p><b>Orange 1 Loopback</b> or <b>orange 3 Ring Mod</b>, menu LED 5 on <span class="dot g"></span> Step, TIMBRE and MORPH attenuverters slightly off centre. Every step of the Turing Machine sounds different.</p>
+
+<h2 class="pb">12. Quick reference</h2>
 <h3>Gestures</h3>
 <table>
   <tr><th style="width:42%">Gesture</th><th>Function</th></tr>
   <tr><td>Left double-click</td><td>Next bank (orange → green → red → yellow), with bank memory</td></tr>
   <tr><td>Right double-click</td><td>Next model in the bank</td></tr>
-  <tr><td>Hold right 1 s</td><td>Quantizer on/off with the last scale chosen (LEDs blink in turn in the scale colour, red = off), in sequencer mode too</td></tr>
+  <tr><td>Hold right 1 s</td><td>Quantizer on/off with the last scale chosen (LEDs blink in turn in the scale colour, red = off), not in the Turing view</td></tr>
   <tr><td>Left click</td><td>LPG mode on/off: TIMBRE attenuverter = LPG colour (VCFA ↔ VCA) or cutoff, MORPH attenuverter = decay, FM attenuverter = resonance (filters only)</td></tr>
   <tr><td>Right click</td><td>Pitch-range mode on/off: FM attenuverter = range (12 steps)</td></tr>
   <tr><td>In LPG or range mode: either button</td><td>Leave the mode and save</td></tr>
-  <tr><td>Hold left 1 s</td><td>Sequencer on (sequencer mode); if it already runs: back into sequencer mode</td></tr>
-  <tr><td>Sequencer mode: attenuverters TIMBRE / FM / MORPH</td><td>Density / length / speed (bar green / yellow / red, 1.5 s)</td></tr>
-  <tr><td>Sequencer mode: right click</td><td>New pattern</td></tr>
-  <tr><td>Sequencer mode: right / left double-click</td><td>Next model / next bank</td></tr>
-  <tr><td>Sequencer mode: left click</td><td>Leave the mode, the sequencer keeps playing</td></tr>
-  <tr><td>Sequencer mode: hold left 1 s</td><td>Sequencer off</td></tr>
+  <tr><td>Hold left 1 s</td><td>Sequencer on (menu LED 6: step or Turing); if it already runs: back into its view; in the view: off</td></tr>
+  <tr><td>In the view: left click</td><td>Leave the view, the sequencer keeps playing</td></tr>
+  <tr><td>In the view: right / left double-click</td><td>Next model / next bank</td></tr>
+  <tr><td>Step view: attenuverters TIMBRE / FM / MORPH</td><td>Density 1–16 / length 1–16 / speed (bar green / yellow / red)</td></tr>
+  <tr><td>Step view: right click</td><td>New pattern</td></tr>
+  <tr><td>Turing view: attenuverters TIMBRE / FM / MORPH</td><td>Length 1–8 / lock / range 0–3 octaves</td></tr>
+  <tr><td>Turing view: right click / hold</td><td>Write a 1 / write 0s (empty the loop)</td></tr>
   <tr><td>Both short</td><td>Open options menu / save and close</td></tr>
   <tr><td>In the menu: left / right</td><td>Select item / change value</td></tr>
   <tr><td>Power up holding the left button</td><td>Firmware update mode</td></tr>
@@ -849,30 +1252,18 @@
 <h3>Options menu</h3>
 <table>
   <tr><th style="width:8%">LED</th><th style="width:22%">Setting</th><th>Value 1</th><th>Value 2</th><th>Value 3</th></tr>
-  <tr><td>1</td><td>AUX output</td><td><span class="dot r"></span> Normal</td><td><span class="dot g"></span> Sub-oscillator</td><td>–</td></tr>
+  <tr><td>1</td><td>AUX output</td><td><span class="dot r"></span> Normal</td><td><span class="dot g"></span> Sub square −1 oct.<br><i>pulsing: sine −1</i></td><td><span class="dot y"></span> Sub square −2 oct.<br><i>pulsing: sine −2</i></td></tr>
   <tr><td>2</td><td>TRIG</td><td><span class="dot r"></span> Trigger</td><td><span class="dot g"></span> Gate</td><td>–</td></tr>
   <tr><td>3</td><td>MODEL CV</td><td><span class="dot r"></span> Model select</td><td><span class="dot g"></span> TWIST</td><td><span class="dot y"></span> Cutoff</td></tr>
   <tr><td>4</td><td>LEVEL CV</td><td><span class="dot r"></span> Level</td><td><span class="dot g"></span> LPG decay</td><td>–</td></tr>
   <tr><td>5</td><td>Attenuverters (unpatched)</td><td><span class="dot r"></span> Original</td><td><span class="dot y"></span> Drift</td><td><span class="dot g"></span> Step</td></tr>
-  <tr><td>6</td><td>Sub-oscillator</td><td><span class="dot g"></span> Square −1 oct.<br><i>pulsing: sine −1</i></td><td><span class="dot y"></span> Square −2 oct.<br><i>pulsing: sine −2</i></td><td>–</td></tr>
+  <tr><td>6</td><td>Sequencer</td><td><span class="dot g"></span> Step sequencer</td><td><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>–</td></tr>
   <tr><td>7</td><td>Filter</td><td><span class="dot r"></span> LPG<br><i>blinking: high-pass</i></td><td><span class="dot g"></span> Ladder<br><i>blinking: LP↔HP</i></td><td><span class="dot y"></span> 303<br><i>blinking: comb</i></td></tr>
-  <tr><td>8</td><td>Quantizer</td><td><span class="dot r"></span> off<br><i>blinking: minor pentatonic</i></td><td><span class="dot g"></span> Minor<br><i>blinking: Lydian</i></td><td><span class="dot y"></span> Hungarian minor<br><i>blinking: Phrygian</i></td></tr>
+  <tr><td>8</td><td>Quantizer</td><td><span class="dot r"></span> off<br><i>blinking: Minor<br>fast: minor seventh chord</i></td><td><span class="dot g"></span> Phrygian<br><i>blinking: Minor Pentatonic<br>fast: Chromatic</i></td><td><span class="dot y"></span> Dorian<br><i>blinking: Harmonic Minor</i></td></tr>
 </table>
 
-<h3>Model overview</h3>
-<table style="break-inside: avoid">
-  <tr><th style="width:6%">LED</th><th><span class="bank y">Yellow</span></th><th><span class="bank g">Green</span></th><th><span class="bank r">Red</span></th><th><span class="bank or">Orange</span></th></tr>
-  <tr><td>1</td><td>VA + VCF</td><td>Virtual Analog</td><td>Swarm</td><td>Morph</td></tr>
-  <tr><td>2</td><td>Phase Distortion</td><td>Waveshaping</td><td>Filtered Noise</td><td>Saw Square</td></tr>
-  <tr><td>3</td><td>6-op FM A</td><td>2-op FM</td><td>Particle Noise</td><td>CSaw</td></tr>
-  <tr><td>4</td><td>6-op FM B</td><td>Granular Formant</td><td>Inharmonic String</td><td>Sub Osc</td></tr>
-  <tr><td>5</td><td>6-op FM C</td><td>Harmonic</td><td>Modal Resonator</td><td>Wave Paraphonic</td></tr>
-  <tr><td>6</td><td>Wave Terrain</td><td>Wavetable</td><td>Bass Drum</td><td>WT Scale Stack</td></tr>
-  <tr><td>7</td><td>String Machine</td><td>Chords</td><td>Snare</td><td>WT Diatonic Chord</td></tr>
-  <tr><td>8</td><td>Chiptune</td><td>Toy</td><td>Hi-Hat</td><td>Rulefield</td></tr>
-</table>
 
-<p class="small" style="margin-top:14pt">Plaits is a product of Mutable Instruments (Émilie Gillet). Plaits Palette is by Rubato Audio. Both firmwares are released under the MIT license. The sequencer logic follows DUB STAB PLAITS by Narti Live (MIT license). Toy, Morph, Saw Square, CSaw, Sub Osc and Wave Paraphonic come from Braids (Émilie Gillet), Wavetable Scale Stack and Wavetable Diatonic Chord from Braids Renaissance (Tom Burns), Rulefield is by Lyle Mills (Rubato Lab), each as ported by Plaits Palette. All parts are MIT licensed; the full copyright notices come with the firmware as CREDITS-LICENSES.txt. This modified version is a private, unofficial variant and is provided without warranty.</p>
+<p class="small" style="margin-top:14pt">Plaits is a product of Mutable Instruments (Émilie Gillet). Plaits Palette is by Rubato Audio. The models are by Émilie Gillet, Lyle Mills (Rubato Lab), Tom Burns (Braids Renaissance), Dylan Bolink (with parts of Open303 by Robin Schmidt), Dirk Hoppmann, and Perry R. Cook and Gary P. Scavone (Shakers, after the STK). The step sequencer follows DUB STAB PLAITS by Narti Live, the Turing Machine an idea by Tom Whitwell (Music Thing Modular). Who wrote which model, and all licenses, are listed in CREDITS-LICENSES.txt, which comes with the firmware. This modified version is a private, unofficial variant and is provided without warranty.</p>
 
 </body>
 </html>

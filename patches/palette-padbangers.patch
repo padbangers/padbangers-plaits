@@ -454,13 +454,13 @@ index aaa7f37..e4b4948 100755
  $(BUILD_DIR)user_data_receiver.o \
 diff --git a/plaits/scale_quantizer.h b/plaits/scale_quantizer.h
 new file mode 100644
-index 0000000..ec5223e
+index 0000000..39dcd96
 --- /dev/null
 +++ b/plaits/scale_quantizer.h
-@@ -0,0 +1,110 @@
-+// Padbangers Plaits: scales shared by the V/OCT quantizer and the step
-+// sequencer. Menu light 8 picks one; "off" leaves the pitch alone and keeps
-+// the sequencer on its original Hungarian minor.
+@@ -0,0 +1,148 @@
++// Padbangers Plaits: the scales of the quantizer, in the order
++// of Padbangers' Qu-Bit Bloom firmware. Menu light 8 picks one; "off" is
++// unquantized and keeps the step sequencer on its original Hungarian minor.
 +
 +#ifndef PLAITS_SCALE_QUANTIZER_H_
 +#define PLAITS_SCALE_QUANTIZER_H_
@@ -471,27 +471,31 @@ index 0000000..ec5223e
 +
 +enum QuantizerScale {
 +  SCALE_OFF,
-+  SCALE_MINOR,
-+  SCALE_HUNGARIAN_MINOR,
-+  SCALE_MINOR_PENTATONIC,
-+  SCALE_LYDIAN,
 +  SCALE_PHRYGIAN,
++  SCALE_DORIAN,
++  SCALE_MINOR,
++  SCALE_MINOR_PENTATONIC,
++  SCALE_HARMONIC_MINOR,
++  SCALE_MINOR_SEVENTH,
++  SCALE_CHROMATIC,
 +  SCALE_LAST
 +};
 +
-+const int kScaleMaxNotes = 7;
++const int kScaleMaxNotes = 12;
 +const float kQuantizerHysteresis = 0.1f;  // semitones
 +
-+// Semitones of each scale; the sequencer plays Hungarian minor when off.
++// Semitones of each scale.
 +static const int8_t kScaleNotes[SCALE_LAST][kScaleMaxNotes] = {
-+  { 0, 2, 3, 6, 7, 8, 11 },  // off (sequencer: Hungarian minor)
-+  { 0, 2, 3, 5, 7, 8, 10 },  // minor
-+  { 0, 2, 3, 6, 7, 8, 11 },  // Hungarian minor
-+  { 0, 3, 5, 7, 10, 0, 0 },  // minor pentatonic
-+  { 0, 2, 4, 6, 7, 9, 11 },  // Lydian
-+  { 0, 1, 3, 5, 7, 8, 10 },  // Phrygian
++  { 0, 2, 3, 6, 7, 8, 11, 0, 0, 0, 0, 0 },   // off (sequencer: Hungarian minor)
++  { 0, 1, 3, 5, 7, 8, 10, 0, 0, 0, 0, 0 },   // Phrygian
++  { 0, 2, 3, 5, 7, 9, 10, 0, 0, 0, 0, 0 },   // Dorian
++  { 0, 2, 3, 5, 7, 8, 10, 0, 0, 0, 0, 0 },   // minor
++  { 0, 3, 5, 7, 10, 0, 0, 0, 0, 0, 0, 0 },   // minor pentatonic
++  { 0, 2, 3, 5, 7, 8, 11, 0, 0, 0, 0, 0 },   // harmonic minor
++  { 0, 3, 7, 10, 0, 0, 0, 0, 0, 0, 0, 0 },   // minor seventh chord
++  { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 },  // chromatic
 +};
-+static const uint8_t kScaleSize[SCALE_LAST] = { 7, 7, 7, 5, 7, 7 };
++static const uint8_t kScaleSize[SCALE_LAST] = { 7, 7, 7, 7, 5, 7, 4, 12 };
 +
 +// Floor division, also for negative numerators.
 +inline int ScaleFloorDiv(int a, int b) {
@@ -565,14 +569,48 @@ index 0000000..ec5223e
 +  DISALLOW_COPY_AND_ASSIGN(NoteQuantizer);
 +};
 +
++// With the quantizer on, FREQUENCY picks the root in semitones. The tuning, a
++// fraction of a semitone set in the fine-tune range, shifts all roots alike.
++const float kRootHysteresis = 0.2f;  // semitones past the midpoint
++
++class RootQuantizer {
++ public:
++  RootQuantizer() { }
++  ~RootQuantizer() { }
++
++  void Init() { note_ = -1000.0f; }
++
++  // The tuning (-0.5 .. 0.5) that a pitch tuned by ear stands for.
++  static inline float Tuning(float note) { return note - Round(note); }
++
++  float Process(float note, float tuning) {
++    const float x = note - tuning;
++    const float distance = x - note_;
++    if (distance > 0.5f + kRootHysteresis ||
++        distance < -0.5f - kRootHysteresis) {
++      note_ = Round(x);
++    }
++    return note_ + tuning;
++  }
++
++ private:
++  static inline float Round(float x) {
++    return static_cast<float>(static_cast<int>(x + 1000.5f) - 1000);
++  }
++
++  float note_;
++
++  DISALLOW_COPY_AND_ASSIGN(RootQuantizer);
++};
++
 +}  // namespace plaits
 +
 +#endif  // PLAITS_SCALE_QUANTIZER_H_
 diff --git a/plaits/settings.cc b/plaits/settings.cc
-index c4762cf..ce9bbbd 100644
+index c4762cf..8edc157 100644
 --- a/plaits/settings.cc
 +++ b/plaits/settings.cc
-@@ -114,11 +114,12 @@ bool Settings::Init() {
+@@ -114,21 +114,16 @@ bool Settings::Init() {
    CONSTRAIN(attenuverter_mode, 0, 2);
    state_.engine = static_cast<uint8_t>(
        saved_engine | (attenuverter_mode << 5));
@@ -581,27 +619,30 @@ index c4762cf..ce9bbbd 100644
 -      0,
 -      3 + PLAITS_BUILD_ENABLE_ONE_KNOB_ENVELOPE);
 -  CONSTRAIN(state_.trig_response_option, 0, 3);
+-  CONSTRAIN(
+-      state_.model_cv_option,
+-      0,
+-      3 + PLAITS_BUILD_ENABLE_SYNC_INPUT);
+-  CONSTRAIN(state_.level_cv_option, 0, 2);
+-  CONSTRAIN(state_.aux_output_option, 0, 2);
+-  CONSTRAIN(state_.aux_subosc_option, 0, 5);
+-  CONSTRAIN(state_.chord_set_option, 0, PLAITS_CHORD_TABLE_COUNT - 1);
+-  CONSTRAIN(state_.hold_on_trigger_option, 0, 1);
+-  CONSTRAIN(state_.locked_octave, 0, 8);
 +  // Padbangers: locked_frequency_pot_option's byte holds the low byte of the
 +  // sequencer seed (the option itself is pinned in Ui::LoadState), so it is
 +  // not clamped here.
 +  // Padbangers: bits 4-6 hold the last quantizer scale and bit 7 whether it is
 +  // on (checked in Ui::LoadState); only bits 0-1 are the stock TRIG option.
 +  state_.trig_response_option &= 0xf3;
-   CONSTRAIN(
-       state_.model_cv_option,
-       0,
-@@ -126,8 +127,8 @@ bool Settings::Init() {
-   CONSTRAIN(state_.level_cv_option, 0, 2);
-   CONSTRAIN(state_.aux_output_option, 0, 2);
-   CONSTRAIN(state_.aux_subosc_option, 0, 5);
--  CONSTRAIN(state_.chord_set_option, 0, PLAITS_CHORD_TABLE_COUNT - 1);
--  CONSTRAIN(state_.hold_on_trigger_option, 0, 1);
++  // Padbangers 2.0: the upper bits of the MODEL, LEVEL and AUX options and the
++  // locked octave carry the step sequencer; Ui::LoadState checks all of them.
 +  // Padbangers: chord_set_option and hold_on_trigger_option carry the
 +  // sequencer settings (both options are pinned in Ui::LoadState).
-   CONSTRAIN(state_.locked_octave, 0, 8);
  
    if (apply_build_options) {
-@@ -194,6 +195,7 @@ void Settings::InitState() {
+     SaveState();
+@@ -194,6 +189,7 @@ void Settings::InitState() {
  
    state_.tuned_root_q8 = EncodeTunedRoot(kDefaultTunedRootNote);
    state_.tuned_root_valid = 0;
@@ -610,13 +651,18 @@ index c4762cf..ce9bbbd 100644
  
  void Settings::SavePersistentData() {
 diff --git a/plaits/settings.h b/plaits/settings.h
-index ac04355..7f67a69 100644
+index ac04355..c5b51ca 100644
 --- a/plaits/settings.h
 +++ b/plaits/settings.h
-@@ -94,9 +94,19 @@ struct State {
+@@ -94,9 +94,24 @@ struct State {
    int16_t tuned_root_q8;
    uint8_t tuned_root_valid;
  
++  // Padbangers 2.0: these bytes keep the Turing Machine (see Ui::LoadState).
++  // The step sequencer sits in the upper bits of model_cv_option (density),
++  // level_cv_option (length), aux_subosc_option (speed, which sequencer) and
++  // aux_output_option plus locked_octave (pattern seed).
++  //
 +  // Padbangers step sequencer. This byte takes the struct's former trailing
 +  // padding, so sizeof(State) and every saved setting survive the update.
 +  // The bytes of three options this build pins are reused as well:
@@ -635,16 +681,18 @@ index ac04355..7f67a69 100644
    Settings() { }
 diff --git a/plaits/step_sequencer.cc b/plaits/step_sequencer.cc
 new file mode 100644
-index 0000000..285b92f
+index 0000000..bd8b390
 --- /dev/null
 +++ b/plaits/step_sequencer.cc
-@@ -0,0 +1,204 @@
+@@ -0,0 +1,213 @@
 +// Generative step sequencer for Padbangers Plaits.
 +//
 +// Pattern generation and clocking after DUB STAB PLAITS by Narti Live
 +// (MIT license, Copyright 2026 Narti Live). See step_sequencer.h.
 +
 +#include "plaits/step_sequencer.h"
++
++#include "stmlib/utils/random.h"
 +
 +namespace plaits {
 +
@@ -679,7 +727,9 @@ index 0000000..285b92f
 +};
 +
 +void StepSequencer::Init(uint16_t seed) {
++  position_ = -1;
 +  step_ = -1;
++  random_ = 0.0f;
 +  scale_ = SCALE_OFF;
 +  note_ = 0.0f;
 +  accent_ = false;
@@ -748,7 +798,11 @@ index 0000000..285b92f
 +
 +bool StepSequencer::FireStep(int density, int length) {
 +  CONSTRAIN(length, 1, kSeqNumSteps);
-+  step_ = (step_ + 1) % length;
++  position_ = (position_ + 1) % length;
++  step_ = position_;
++  if (stmlib::Random::GetFloat() < random_) {
++    step_ = ((stmlib::Random::GetWord() >> 16) * length) >> 16;
++  }
 +  if (rank_[step_] >= density) {
 +    return false;
 +  }
@@ -791,6 +845,7 @@ index 0000000..285b92f
 +      }
 +    }
 +    if (waiting_) {
++      position_ = -1;
 +      step_ = -1;
 +      clock_count_ = 0;
 +      pending_substeps_ = 0;
@@ -845,10 +900,10 @@ index 0000000..285b92f
 +}  // namespace plaits
 diff --git a/plaits/step_sequencer.h b/plaits/step_sequencer.h
 new file mode 100644
-index 0000000..2382f6f
+index 0000000..3d16cbb
 --- /dev/null
 +++ b/plaits/step_sequencer.h
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,106 @@
 +// Generative step sequencer for Padbangers Plaits.
 +//
 +// The pattern generation and clocking follow DUB STAB PLAITS by Narti Live
@@ -909,10 +964,16 @@ index 0000000..2382f6f
 +  // effect on the next step.
 +  inline void set_scale(int scale) { scale_ = scale; }
 +
++  // Probability (0..1) that a step is replaced by a random one of the loop. The
++  // position keeps counting underneath, so at 0 the pattern is back in time.
++  inline void set_random(float random) { random_ = random; }
++
 +  // Pitch of the step that last played, in semitones from the panel pitch,
 +  // in the scale: degrees 0..13 around the root (degree 7).
 +  inline float note() const { return note_; }
 +  inline bool accent() const { return accent_; }
++  // The step that last played, 0..15, or -1 before the first one.
++  inline int step() const { return step_; }
 +  // Length of the current step, for the gate.
 +  inline int32_t step_blocks() const { return step_blocks_; }
 +
@@ -923,7 +984,9 @@ index 0000000..2382f6f
 +  uint8_t rank_[kSeqNumSteps];   // a step plays when rank < density
 +  uint16_t accents_;             // one bit per step
 +
-+  int step_;
++  int position_;  // in the loop, -1 before the first step
++  int step_;      // the step played there
++  float random_;
 +  int scale_;
 +  float note_;
 +  bool accent_;
@@ -947,8 +1010,151 @@ index 0000000..2382f6f
 +}  // namespace plaits
 +
 +#endif  // PLAITS_STEP_SEQUENCER_H_
+diff --git a/plaits/turing_machine.h b/plaits/turing_machine.h
+new file mode 100644
+index 0000000..2ebba2b
+--- /dev/null
++++ b/plaits/turing_machine.h
+@@ -0,0 +1,137 @@
++// Padbangers Plaits: a looping random sequencer after the
++// Turing Machine by Tom Whitwell (Music Thing Modular). An independent
++// implementation of the idea, no code or circuit of the original is used.
++//
++// A 16-bit shift register moves one place per clock. The bit that leaves the
++// loop comes back in at the start, flipped with a probability set by LOCK:
++//   fully right  never flipped: the loop is locked
++//   noon         flipped half the time: every bit is random
++//   fully left   always flipped: locked, but twice as long (the second pass
++//                is the first one inverted)
++// The eight newest bits, read as a number, are the pitch.
++
++#ifndef PLAITS_TURING_MACHINE_H_
++#define PLAITS_TURING_MACHINE_H_
++
++#include "stmlib/stmlib.h"
++
++namespace plaits {
++
++const int kTuringMaxLength = 8;
++const float kTuringMaxRange = 36.0f;          // semitones, RANGE fully right
++
++const int32_t kTuringInternalPeriod = 500;    // a 16th at 120 BPM, in blocks
++const int32_t kTuringMaxPeriod = 4000;        // 1 s
++
++// Everything here counts in audio blocks (Ui::Poll rate, 4 kHz).
++class TuringMachine {
++ public:
++  TuringMachine() { }
++  ~TuringMachine() { }
++
++  void Init(uint16_t contents) {
++    register_ = contents;
++    random_state_ = contents * 2654435761u + 0x9e3779b9u;
++    trigger_state_ = false;
++    was_patched_ = false;
++    write_ = false;
++    blocks_since_step_ = kTuringMaxPeriod;
++    period_ = kTuringInternalPeriod;
++  }
++
++  // Mixes true randomness into the generator (called on user actions).
++  inline void Stir(uint32_t entropy) { random_state_ ^= entropy; }
++
++  // The next clock writes a 1, whatever LOCK says.
++  inline void WriteOne() { write_ = true; }
++
++  // Probability that the returning bit is flipped, for a LOCK of 0..1. Both
++  // ends and noon have some width, so that they are easy to hit; in between,
++  // the loop slips rarely near the ends and more often towards noon.
++  static float FlipProbability(float lock) {
++    float x = 2.0f * lock - 1.0f;
++    const bool inverted = x < 0.0f;
++    if (inverted) {
++      x = -x;
++    }
++    x = (x - 0.08f) * (1.0f / 0.84f);
++    CONSTRAIN(x, 0.0f, 1.0f);
++    const float p = 0.5f * (1.0f - x) * (1.0f - x);
++    return inverted ? 1.0f - p : p;
++  }
++
++  // Once per block. Every rising edge on TRIG is a step; without a cable an
++  // internal clock plays 16ths at 120 BPM. While clear is set, each step
++  // writes a 0. Returns true when a step plays.
++  bool Process(
++      float trigger, bool trigger_patched, int length, float lock,
++      bool clear) {
++    if (blocks_since_step_ < kTuringMaxPeriod) {
++      ++blocks_since_step_;
++    }
++    bool step = false;
++    if (trigger_patched) {
++      if (!was_patched_) {
++        trigger_state_ = false;
++      }
++      if (!trigger_state_) {
++        if (trigger > 0.3f) {
++          trigger_state_ = true;
++          step = true;
++        }
++      } else if (trigger < 0.1f) {
++        trigger_state_ = false;
++      }
++    } else {
++      step = blocks_since_step_ >= kTuringInternalPeriod;
++    }
++    was_patched_ = trigger_patched;
++    if (step) {
++      period_ = blocks_since_step_;
++      blocks_since_step_ = 0;
++      Shift(length, lock, clear);
++    }
++    return step;
++  }
++
++  // 0 .. 1, from the eight newest bits.
++  inline float value() const {
++    return static_cast<float>(register_ & 0xff) * (1.0f / 255.0f);
++  }
++  inline uint16_t contents() const { return register_; }
++  // Time between the last two steps, for the gate.
++  inline int32_t period() const { return period_; }
++
++ private:
++  void Shift(int length, float lock, bool clear) {
++    CONSTRAIN(length, 1, kTuringMaxLength);
++    random_state_ = random_state_ * 1664525u + 1013904223u;
++    const float r =
++        static_cast<float>(random_state_ >> 8) * (1.0f / 16777216.0f);
++    uint16_t bit = (register_ >> (length - 1)) & 1;
++    if (r < FlipProbability(lock)) {
++      bit ^= 1;
++    }
++    if (clear) {
++      bit = 0;
++    } else if (write_) {
++      bit = 1;
++    }
++    write_ = false;
++    register_ = static_cast<uint16_t>((register_ << 1) | bit);
++  }
++
++  uint16_t register_;
++  uint32_t random_state_;
++  bool trigger_state_;
++  bool was_patched_;
++  bool write_;
++  int32_t blocks_since_step_;
++  int32_t period_;
++
++  DISALLOW_COPY_AND_ASSIGN(TuringMachine);
++};
++
++}  // namespace plaits
++
++#endif  // PLAITS_TURING_MACHINE_H_
 diff --git a/plaits/ui.cc b/plaits/ui.cc
-index 00a1f76..354f3c8 100644
+index 00a1f76..ae9fa18 100644
 --- a/plaits/ui.cc
 +++ b/plaits/ui.cc
 @@ -35,6 +35,7 @@
@@ -959,7 +1165,7 @@ index 00a1f76..354f3c8 100644
  #include "plaits/alternate_parameter_leds.h"
  #include "plaits/build_config.h"
  #include "plaits/bank_navigation.h"
-@@ -44,7 +45,32 @@ namespace plaits {
+@@ -44,7 +45,33 @@ namespace plaits {
  using namespace std;
  using namespace stmlib;
  
@@ -984,7 +1190,8 @@ index 00a1f76..354f3c8 100644
 +// red bar for this long (ms) instead of the cutoff.
 +static const int16_t kResonanceShowTime = 1000;
 +
-+// The attenuverters that LEFT hands to the sequencer: density, length, speed.
++// The attenuverters handed to the running sequencer. Step sequencer: density,
++// length, speed. Turing Machine: length, lock, range.
 +static const PotsAdcChannel kSequencerPots[3] = {
 +  POTS_ADC_CHANNEL_TIMBRE_ATTENUVERTER,
 +  POTS_ADC_CHANNEL_FM_ATTENUVERTER,
@@ -993,7 +1200,7 @@ index 00a1f76..354f3c8 100644
  
  // Ui::Poll runs once per 12-sample audio block, or 4,000 times per second.
  // Waiting two seconds after the last quantized pitch change coalesces an entire
-@@ -78,15 +104,19 @@ static const uint8_t kEngineRows[] = PLAITS_ENGINE_ROWS;
+@@ -78,15 +105,19 @@ static const uint8_t kEngineRows[] = PLAITS_ENGINE_ROWS;
  // chains below are indexed by this (the LED render and the value cycler), so
  // they are named rather than numbered - a silent disagreement between them
  // would be the whole hazard of reordering.
@@ -1010,13 +1217,13 @@ index 00a1f76..354f3c8 100644
    OPTION_LIGHT_LEVEL_CV,
 -  OPTION_LIGHT_HOLD_ON_TRIGGER,
    OPTION_LIGHT_ATTENUVERTER_MODE,
-+  OPTION_LIGHT_SUBOSC,
++  OPTION_LIGHT_SEQUENCER,  // Padbangers 2.0: the sub-oscillator light before
 +  OPTION_LIGHT_FILTER,  // Padbangers: LED 7, the FREQUENCY-knob light before
 +  OPTION_LIGHT_SCALE,
    OPTION_LIGHT_LAST
  };
  
-@@ -112,7 +142,6 @@ static const uint8_t kNumLevelCVOptions = 3;
+@@ -112,7 +143,6 @@ static const uint8_t kNumLevelCVOptions = 3;
  // and octave together - square/sine crossed with 0, -1 and -2 octaves.
  static const uint8_t kNumAuxOutputOptions = 3;
  static const uint8_t kNumSuboscOptions = 6;
@@ -1024,7 +1231,7 @@ index 00a1f76..354f3c8 100644
  static const uint8_t kNumAttenuverterModes = ATTENUVERTER_MODE_LAST;
  
  // Steps an option by delta, wrapping at either end. delta is +/-1; the Ro'Ved
-@@ -127,6 +156,46 @@ static int CycleOption(int value, int num_values, int delta) {
+@@ -127,6 +157,62 @@ static int CycleOption(int value, int num_values, int delta) {
    return result;
  }
  
@@ -1066,23 +1273,45 @@ index 00a1f76..354f3c8 100644
 +// while the build carries a single chord table.
 +typedef char SingleChordTable[PLAITS_CHORD_TABLE_COUNT == 1 ? 1 : -1];
 +
++// Steps the AUX light through regular (red) and the four suboscillators of
++// kSuboscMenuOrder.
++static void CycleAux(Patch* patch, int delta) {
++  int choice = 0;
++  for (int i = 0; patch->aux_is_subosc() && i < 4; ++i) {
++    if (kSuboscMenuOrder[i] == patch->aux_subosc_option) {
++      choice = i + 1;
++    }
++  }
++  choice = CycleOption(choice, 5, delta);
++  patch->aux_output_option = choice ? 2 : 0;
++  if (choice) {
++    patch->aux_subosc_option = kSuboscMenuOrder[choice - 1];
++  }
++}
++
 +#define ALLOWED_COUNT(a) static_cast<int>(sizeof(a) / sizeof(a[0]))
 +
  void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
    patch_ = patch;
    modulations_ = modulations;
-@@ -146,9 +215,32 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
+@@ -146,9 +232,38 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
  
    octave_quantizer_.Init(9, 0.01f, false);
    chord_table_quantizer_.Init(PLAITS_CHORD_TABLE_COUNT, 0.01f, false);
-+  seq_density_quantizer_.Init(16, 0.25f, true);
-+  seq_length_quantizer_.Init(16, 0.25f, true);
-+  seq_speed_quantizer_.Init(kSeqNumSpeeds, 0.25f, false);
++  seq_length_quantizer_.Init(kTuringMaxLength, 0.25f, true);
++  step_density_quantizer_.Init(kSeqNumSteps, 0.25f, true);
++  step_length_quantizer_.Init(kSeqNumSteps, 0.25f, true);
++  step_speed_quantizer_.Init(kSeqNumSpeeds, 0.25f, false);
  
    LoadState();
  
 +  note_quantizer_.Init();
-+  sequencer_.Init(seq_seed_);
++  transpose_quantizer_.Init();
++  root_quantizer_.Init();
++  root_tuning_touched_ = false;
++  sequencer_.Init(step_seed_);
++  seq_note_ = 0.0f;
++  seq_clear_ = false;
 +  seq_display_ = 1;
 +  seq_turning_ = 0;
 +  seq_show_ = 0;
@@ -1104,11 +1333,26 @@ index 00a1f76..354f3c8 100644
    // Bind pots to parameters.
    pots_[POTS_ADC_CHANNEL_FREQUENCY_POT].Init(
        &transposition_, NULL, 0.005f, 2.0f, -1.0f);
-@@ -266,15 +358,63 @@ void Ui::LoadState() {
+@@ -231,9 +346,6 @@ void Ui::Init(Patch* patch, Modulations* modulations, Settings* settings) {
+ // shape and octave only matter while the aux output IS a suboscillator; rather
+ // than show a light that does nothing, the menu darkens it and walks past it.
+ bool Ui::OptionInert(int index) const {
+-  if (index == OPTION_LIGHT_SUBOSC && !patch_->aux_is_subosc()) {
+-    return true;
+-  }
+ #if PLAITS_BUILD_FAST_FM
+   // SDADC2 is dedicated to the continuous FM stream, so no LEVEL setting can
+   // have an effect in this build.
+@@ -266,21 +378,88 @@ void Ui::LoadState() {
    octave_ = static_cast<float>(state.octave) / 256.0f;
    // alt firmware
    patch_->locked_frequency_pot_option = state.locked_frequency_pot_option;
 -  patch_->trig_response_option = state.trig_response_option;
+-  patch_->model_cv_option = state.model_cv_option;
+-  patch_->level_cv_option = state.level_cv_option;
+-  patch_->aux_output_option = state.aux_output_option;
+-  patch_->aux_subosc_option = state.aux_subosc_option;
+-  patch_->chord_set_option = state.chord_set_option;
 +  // Padbangers: bits 4-6 of the TRIG byte hold the quantizer scale.
 +  patch_->trig_response_option = state.trig_response_option & 3;
 +  // Bits 4-6: the last scale chosen, bit 7: quantizer on.
@@ -1117,14 +1361,17 @@ index 00a1f76..354f3c8 100644
 +    quantizer_last_ = SCALE_OFF;
 +  }
 +  quantizer_scale_ = (state.trig_response_option & 0x80) ? quantizer_last_ : 0;
-   patch_->model_cv_option = state.model_cv_option;
-   patch_->level_cv_option = state.level_cv_option;
-   patch_->aux_output_option = state.aux_output_option;
-   patch_->aux_subosc_option = state.aux_subosc_option;
--  patch_->chord_set_option = state.chord_set_option;
++  // Padbangers 2.0: the options themselves need only the lowest bits of their
++  // bytes; the rest carries the step sequencer (below).
++  patch_->model_cv_option = state.model_cv_option & 3;
++  patch_->level_cv_option = state.level_cv_option & 3;
++  patch_->aux_output_option = state.aux_output_option & 3;
++  patch_->aux_subosc_option = state.aux_subosc_option & 7;
 +  // Custom build: one chord table, so its byte carries sequencer settings.
 +  patch_->chord_set_option = 0;
    patch_->hold_on_trigger_option = state.hold_on_trigger_option;
+-  locked_octave_ = state.locked_octave;
+-  tuned_root_note_ = state.tuned_root_valid == 1
 +
 +  // Custom build: options removed from the menu are pinned to their stock
 +  // value, and the rest are clamped into the values the menu can reach.
@@ -1147,18 +1394,29 @@ index 00a1f76..354f3c8 100644
 +      kSuboscMenuOrder, ALLOWED_COUNT(kSuboscMenuOrder));
 +
 +  // Custom build: the bytes of the two pinned options carry the sequencer.
-+  // Encoded so that all-zero bytes (fresh install) mean off, density 8,
-+  // length 16 and 1/16.
-+  // The sequencer always starts switched off; its settings are kept.
++  // Encoded so that all-zero bytes (fresh install) mean length 8, lock at
++  // noon (random) and two octaves. The Turing Machine always starts switched
++  // off; its settings and the contents of its register are kept.
 +  seq_enabled_ = 0;
-+  seq_values_[0] = ((state.chord_set_option & 15) ^ 7) + 1;
-+  seq_values_[1] = 16 - (state.chord_set_option >> 4);
-+  seq_values_[2] = ((state.hold_on_trigger_option >> 1) & 7) ^ 4;
-+  seq_seed_ = static_cast<uint16_t>(
++  seq_length_ = ((state.chord_set_option & 7) ^ 7) + 1;
++  seq_lock_ = static_cast<float>((state.chord_set_option >> 3) ^ 16) / 31.0f;
++  seq_range_ =
++      static_cast<float>((state.hold_on_trigger_option & 15) ^ 10) / 15.0f;
++  uint16_t contents = static_cast<uint16_t>(
 +      state.locked_frequency_pot_option | (state.seq_seed_high << 8));
++  // An empty register would lock into a single note: start with a pattern.
++  turing_.Init(contents ? contents : 0x5a93);
++  // Zero bits mean step sequencer, density 8, length 16 and 1/16.
++  seq_type_ = (state.aux_subosc_option & 0x40)
++      ? SEQUENCER_TURING
++      : SEQUENCER_STEP;
++  step_values_[0] = (((state.model_cv_option >> 2) & 15) ^ 7) + 1;
++  step_values_[1] = kSeqNumSteps - ((state.level_cv_option >> 2) & 15);
++  step_values_[2] = ((state.aux_subosc_option >> 3) & 7) ^ 4;
++  step_seed_ = static_cast<uint16_t>(
++      state.locked_octave | ((state.aux_output_option >> 2) << 8));
 +
-   locked_octave_ = state.locked_octave;
--  tuned_root_note_ = state.tuned_root_valid == 1
++  locked_octave_ = 4;  // not reachable in this build; its byte is reused
 +  // Padbangers: bit 0 of tuned_root_valid is the validity flag, bits 1-7
 +  // the filter resonance; the filter type sits in hold_on_trigger_option.
 +  patch_->filter_type = (state.hold_on_trigger_option >> 4) & 7;
@@ -1171,12 +1429,23 @@ index 00a1f76..354f3c8 100644
        ? DecodeTunedRoot(state.tuned_root_q8)
        : kDefaultTunedRootNote;
  
-@@ -294,23 +434,35 @@ void Ui::SaveState() {
+   for (int i = 0; i < 4; ++i) {
+-    bank_last_row_[i] = state.bank_last_row[i];
++    bank_last_row_[i] = state.bank_last_row[i] & 7;
+   }
++  // Padbangers 2.0: the upper halves of the first two rows hold the tuning, in
++  // 1/256 semitone. Unlike the menu options, it survives a firmware update.
++  root_tuning_ = static_cast<float>(static_cast<int8_t>(
++      (state.bank_last_row[0] >> 4) | (state.bank_last_row[1] & 0xf0))) /
++      256.0f;
+   // Keep the current bank's remembered row consistent with the restored engine
+   // (e.g. if the engine was clamped after a rebuild changed the bank sizes).
+   bank_last_row_[BankOfEngine(kBankSizes, kNumBanks, patch_->engine)] =
+@@ -294,27 +473,50 @@ void Ui::SaveState() {
    state->lpg_colour = static_cast<uint8_t>(patch_->lpg_colour * 256.0f);
    state->decay = static_cast<uint8_t>(patch_->decay * 256.0f);
    state->octave = static_cast<uint8_t>(octave_ * 256.0f);
 -  state->trig_response_option = patch_->trig_response_option;
-+  // The sequencer adds the velocity bit while it runs; it is not a setting.
 +  // Bits 4-6 carry the last scale chosen, bit 7 whether it is on.
 +  if (quantizer_scale_ != SCALE_OFF) {
 +    quantizer_last_ = quantizer_scale_;
@@ -1191,20 +1460,33 @@ index 00a1f76..354f3c8 100644
  
    // alt firmware
 -  state->locked_frequency_pot_option = patch_->locked_frequency_pot_option;
-+  // Custom build: the pinned options' bytes carry the sequencer (see LoadState).
-+  state->locked_frequency_pot_option = static_cast<uint8_t>(seq_seed_ & 0xff);
-+  state->seq_seed_high = static_cast<uint8_t>(seq_seed_ >> 8);
-+  state->hold_on_trigger_option = static_cast<uint8_t>(
-+      seq_enabled_ | ((seq_values_[2] ^ 4) << 1) | (patch_->filter_type << 4));
-+  state->chord_set_option = static_cast<uint8_t>(
-+      ((seq_values_[0] - 1) ^ 7) | ((16 - seq_values_[1]) << 4));
-   state->model_cv_option = patch_->model_cv_option;
-   state->level_cv_option = patch_->level_cv_option;
-   state->aux_output_option = patch_->aux_output_option;
-   state->aux_subosc_option = patch_->aux_subosc_option;
+-  state->model_cv_option = patch_->model_cv_option;
+-  state->level_cv_option = patch_->level_cv_option;
+-  state->aux_output_option = patch_->aux_output_option;
+-  state->aux_subosc_option = patch_->aux_subosc_option;
 -  state->chord_set_option = patch_->chord_set_option;
 -  state->hold_on_trigger_option = patch_->hold_on_trigger_option;
-   state->locked_octave = locked_octave_;
+-  state->locked_octave = locked_octave_;
++  // Custom build: the pinned options' bytes carry the sequencer (see LoadState).
++  state->locked_frequency_pot_option = static_cast<uint8_t>(
++      turing_.contents() & 0xff);
++  state->seq_seed_high = static_cast<uint8_t>(turing_.contents() >> 8);
++  state->hold_on_trigger_option = static_cast<uint8_t>(
++      (static_cast<int>(seq_range_ * 15.0f + 0.5f) ^ 10) |
++      (patch_->filter_type << 4));
++  state->chord_set_option = static_cast<uint8_t>(
++      ((seq_length_ - 1) ^ 7) |
++      ((static_cast<int>(seq_lock_ * 31.0f + 0.5f) ^ 16) << 3));
++  state->model_cv_option = static_cast<uint8_t>(
++      patch_->model_cv_option | (((step_values_[0] - 1) ^ 7) << 2));
++  state->level_cv_option = static_cast<uint8_t>(
++      patch_->level_cv_option | ((kSeqNumSteps - step_values_[1]) << 2));
++  state->aux_subosc_option = static_cast<uint8_t>(
++      patch_->aux_subosc_option | ((step_values_[2] ^ 4) << 3) |
++      (seq_type_ == SEQUENCER_TURING ? 0x40 : 0));
++  state->aux_output_option = static_cast<uint8_t>(
++      patch_->aux_output_option | ((step_seed_ >> 8) << 2));
++  state->locked_octave = static_cast<uint8_t>(step_seed_ & 0xff);
    state->tuned_root_q8 = EncodeTunedRoot(tuned_root_note_);
 -  state->tuned_root_valid = 1;
 +  state->tuned_root_valid = static_cast<uint8_t>(
@@ -1212,7 +1494,36 @@ index 00a1f76..354f3c8 100644
  
    for (int i = 0; i < 4; ++i) {
      state->bank_last_row[i] = bank_last_row_[i];
-@@ -475,6 +627,48 @@ void Ui::UpdateLEDs() {
+   }
++  int tuning = static_cast<int>(root_tuning_ * 256.0f + 128.5f) - 128;
++  CONSTRAIN(tuning, -128, 127);
++  state->bank_last_row[0] |= static_cast<uint8_t>((tuning & 15) << 4);
++  state->bank_last_row[1] |= static_cast<uint8_t>(tuning & 0xf0);
+ 
+   settings_->SaveState();
+ #if PLAITS_BUILD_FAST_FM
+@@ -323,6 +525,11 @@ void Ui::SaveState() {
+   precision_root_save_.MarkSaved(EncodeTunedRoot(tuned_root_note_));
+ }
+ 
++// Orange, as distinct from the yellow of the 1-bit LED channels.
++LedColor Ui::OrangeColor() const {
++  return (pwm_counter_ & 3) ? LED_COLOR_RED : LED_COLOR_YELLOW;
++}
++
+ uint32_t Ui::BankToColor(int bank) {
+ #if PLAITS_BUILD_COLOR_BLIND_MODE
+   // One hue, four brightness levels. The generated registry is ordered amber,
+@@ -347,7 +554,7 @@ uint32_t Ui::BankToColor(int bank) {
+     // blend red with quarter-duty green by dithering at the poll rate — far
+     // above flicker fusion, it reads as a steady color between red and the
+     // full-duty yellow of the amber bank.
+-    return (pwm_counter_ & 3) ? LED_COLOR_RED : LED_COLOR_YELLOW;
++    return OrangeColor();
+   }
+   static const uint32_t kThreeBankColors[3] = {
+     LED_COLOR_YELLOW, LED_COLOR_GREEN, LED_COLOR_RED
+@@ -475,6 +682,26 @@ void Ui::UpdateLEDs() {
    }
  #endif  // PLAITS_BUILD_ENABLE_CALIBRATION
  
@@ -1231,37 +1542,15 @@ index 00a1f76..354f3c8 100644
 +    return;
 +  }
 +
-+  // Custom build: in the sequencer view the lights stay dark, except for a
-+  // moment after an attenuverter moved: then they show its value as a bar
-+  // growing from the top. Density green and length yellow (two steps per
-+  // light), speed red (one light per speed, blinking for the triplets).
 +  if (seq_pots_locked_ && mode_ == UI_MODE_NORMAL) {
-+    const int v = seq_values_[seq_display_ - 1];
-+    const bool triplet = seq_display_ == 3 && (v & 1) && v > 1;
-+    for (int i = 0; i < kNumLEDs; ++i) {
-+      LedColor color = LED_COLOR_OFF;
-+      if (seq_show_ <= 0 || (triplet && (pwm_counter_ & 128))) {
-+        // dark
-+      } else if (seq_display_ == 3) {
-+        if (i <= v) {
-+          color = LED_COLOR_RED;
-+        }
-+      } else if (2 * i < v) {
-+        color = seq_display_ == 1 ? LED_COLOR_GREEN : LED_COLOR_YELLOW;
-+      }
-+      leds_.set(i, color);
-+    }
-+    leds_.Write();
-+    if (seq_show_ > 0 && --seq_show_ == 0) {
-+      SaveState();
-+    }
++    UpdateSequencerLeds();
 +    return;
 +  }
 +
    switch (mode_) {
      case UI_MODE_NORMAL:
        {
-@@ -510,16 +704,37 @@ void Ui::UpdateLEDs() {
+@@ -510,16 +737,37 @@ void Ui::UpdateLEDs() {
  
      case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
        {
@@ -1303,7 +1592,7 @@ index 00a1f76..354f3c8 100644
              value -= 0.25f;
            }
          }
-@@ -646,19 +861,25 @@ void Ui::UpdateLEDs() {
+@@ -646,19 +894,23 @@ void Ui::UpdateLEDs() {
  
          int option_value = 0;
          if (i == OPTION_LIGHT_TRIG_RESPONSE) {
@@ -1311,14 +1600,14 @@ index 00a1f76..354f3c8 100644
 +          option_value = TrigResponseLedValue(patch_->trig_response_option & 1);
          } else if (i == OPTION_LIGHT_AUX_OUTPUT) {
 -          option_value = patch_->aux_output_option;
-+          // Custom build: two choices, shown red (regular) / green (subosc).
-+          option_value = patch_->aux_output_option == 2
-+              ? 1
-+              : patch_->aux_output_option;
-         } else if (i == OPTION_LIGHT_SUBOSC) {
-           option_value = patch_->aux_subosc_option;
+-        } else if (i == OPTION_LIGHT_SUBOSC) {
+-          option_value = patch_->aux_subosc_option;
 -        } else if (i == OPTION_LIGHT_FREQUENCY_POT) {
 -          option_value = patch_->locked_frequency_pot_option;
++          // Red for the regular output, or the suboscillator's colour.
++          option_value = patch_->aux_is_subosc()
++              ? patch_->aux_subosc_option
++              : 0;
          } else if (i == OPTION_LIGHT_MODEL_CV) {
 -          option_value = patch_->model_cv_option;
 +          // Model red, TWIST green, LPG colour / cutoff yellow.
@@ -1336,7 +1625,7 @@ index 00a1f76..354f3c8 100644
          } else if (i == OPTION_LIGHT_ATTENUVERTER_MODE) {
            option_value = patch_->attenuverter_mode;
          }
-@@ -674,15 +895,42 @@ void Ui::UpdateLEDs() {
+@@ -674,15 +926,46 @@ void Ui::UpdateLEDs() {
            color = LED_COLOR_YELLOW;
          }
  #else
@@ -1355,7 +1644,9 @@ index 00a1f76..354f3c8 100644
 +            LED_COLOR_RED, LED_COLOR_YELLOW, LED_COLOR_GREEN
 +          };
 +          color = kAttenuverterColors[option_value % 3];
-+        } else if (i == OPTION_LIGHT_SUBOSC) {
++        } else if (i == OPTION_LIGHT_SEQUENCER) {
++          color = seq_type_ == SEQUENCER_STEP ? LED_COLOR_GREEN : OrangeColor();
++        } else if (i == OPTION_LIGHT_AUX_OUTPUT && patch_->aux_is_subosc()) {
 +          static const LedColor kOctaveColors[3] = {
 +            LED_COLOR_GREEN, LED_COLOR_GREEN, LED_COLOR_YELLOW
 +          };
@@ -1370,7 +1661,9 @@ index 00a1f76..354f3c8 100644
 +            LED_COLOR_RED, LED_COLOR_GREEN, LED_COLOR_YELLOW
 +          };
 +          color = kValueColors[option_value % 3];
-+          if (option_value >= 3 && (pwm_counter_ & 128)) {
++          // Values 6 and 7 (scales) blink four times as fast.
++          if (option_value >= 3 &&
++              (pwm_counter_ & (option_value >= 6 ? 32 : 128))) {
 +            color = LED_COLOR_OFF;
 +          }
          }
@@ -1383,7 +1676,73 @@ index 00a1f76..354f3c8 100644
  
          // Dim the other lights
          if ((i != option_index_) && (pwm_counter & 7)) {
-@@ -838,6 +1086,7 @@ void Ui::ReadSwitches() {
+@@ -721,6 +1004,65 @@ void Ui::UpdateLEDs() {
+   PLAITS_PROBE_MARK(3);
+ }
+ 
++// The view of the running sequencer. For a moment after an attenuverter moved
++// the lights show its value, otherwise what is playing.
++//
++// Step sequencer: the current step in green, twice down the panel for 16
++// steps. Values: density as a green bar and length as a yellow one (two steps
++// per light), speed as a red one (one light per speed, blinking for triplets).
++//
++// Turing Machine: the eight newest bits of the register in orange, moving down
++// one light per step. Values: length as a green bar (one light per step); lock
++// as a red bar from the middle towards the bottom (right) or the top (left),
++// all green once locked, all green blinking once locked at double length;
++// range as a red bar from the top.
++void Ui::UpdateSequencerLeds() {
++  const bool turing = seq_type_ == SEQUENCER_TURING;
++  const bool blink = pwm_counter_ & 128;
++  const float flip = TuringMachine::FlipProbability(seq_lock_);
++  const int position = static_cast<int>(seq_lock_ * 7.99f);
++  const int v = step_values_[seq_display_ - 1];
++  for (int i = 0; i < kNumLEDs; ++i) {
++    bool on = false;
++    LedColor color = LED_COLOR_GREEN;
++    if (seq_show_ <= 0) {
++      if (turing) {
++        on = (turing_.contents() >> i) & 1;
++        color = OrangeColor();
++      } else {
++        on = sequencer_.step() >= 0 && (sequencer_.step() & 7) == i;
++      }
++    } else if (!turing) {
++      if (seq_display_ == 3) {
++        on = i <= v && !(blink && (v & 1) && v > 1);
++        color = LED_COLOR_RED;
++      } else {
++        on = 2 * i < v;
++        color = seq_display_ == 1 ? LED_COLOR_GREEN : LED_COLOR_YELLOW;
++      }
++    } else if (seq_display_ == 1) {
++      on = i < seq_length_;
++    } else if (seq_display_ == 2) {
++      if (flip <= 0.0f) {
++        on = true;
++      } else if (flip >= 1.0f) {
++        on = !blink;
++      } else {
++        on = (i >= 4 && i <= position) || (i <= 3 && i >= position);
++        color = LED_COLOR_RED;
++      }
++    } else {
++      on = static_cast<float>(i) < seq_range_ * 8.0f - 0.25f;
++      color = LED_COLOR_RED;
++    }
++    leds_.set(i, on ? color : LED_COLOR_OFF);
++  }
++  leds_.Write();
++  if (seq_show_ > 0 && --seq_show_ == 0) {
++    SaveState();
++  }
++}
++
+ void Ui::Navigate(int button) {
+   contextual_control_target_ = CONTEXTUAL_CONTROL_NONE;
+   for (int i = 0; i < SWITCH_LAST; ++i) {
+@@ -838,6 +1180,7 @@ void Ui::ReadSwitches() {
            if (OptionInert(option_index_)) {
              StepOptionIndex(1);
            }
@@ -1391,7 +1750,7 @@ index 00a1f76..354f3c8 100644
            mode_ = UI_MODE_CHANGE_OPTIONS_PRE_RELEASE;
            break;
          }
-@@ -910,80 +1159,80 @@ void Ui::ReadSwitches() {
+@@ -910,80 +1253,95 @@ void Ui::ReadSwitches() {
            Navigate(2);
          }
  #else  // PLAITS_ROVED_PANEL
@@ -1424,12 +1783,15 @@ index 00a1f76..354f3c8 100644
 +        //                    its view
 +        //              RIGHT click: pitch-range/octave mode (toggle) · double:
 +        //                    next model · hold 1 s: quantizer on/off
-+        //   sequencer  LEFT  click: leave the view (keeps running) · double:
-+        //   view             next bank · hold 1 s: sequencer off
-+        //              RIGHT click: new pattern · double: next model · hold
-+        //                    1 s: quantizer on/off
-+        //              The TIMBRE/FM/MORPH attenuverters set density, length
-+        //              and speed.
++        //   step view  LEFT  as in the Turing view · RIGHT click: new pattern
++        //              · double: next model · hold 1 s: quantizer on/off. The
++        //              attenuverters set density, length and speed.
++        //   Turing     LEFT  click: leave the view (keeps running) · double:
++        //   view             next bank · hold 1 s: Turing Machine off
++        //              RIGHT click: write a 1 · double: next model · hold:
++        //                    write 0s
++        //              The TIMBRE/FM/MORPH attenuverters set length, lock
++        //              and range.
 +        // A single click acts once kDoubleClickTime has passed without a
 +        // second press, so a double-click never also does the click's job.
 +        for (int i = 0; i < 2; ++i) {
@@ -1469,11 +1831,20 @@ index 00a1f76..354f3c8 100644
 +                } else {
 +                  SetSequencerMode(!seq_enabled_);
 +                }
++              } else if (i && seq_pots_locked_ &&
++                         seq_type_ == SEQUENCER_TURING) {
++                if (gesture_time_[i] >= kLongPressTime) {
++                  hold_done_[i] = true;
++                  seq_clear_ = true;
++                }
 +              } else if (i && gesture_time_[i] >= kQuantizerHoldTime) {
 +                hold_done_[i] = true;
 +                ToggleQuantizer();
 +              }
 +            }
++          }
++          if (i && !switches_.pressed(sw)) {
++            seq_clear_ = false;
 +          }
 +          if (switches_.released(sw) && !ignore_release_[i]) {
 +            if (hold_done_[i]) {
@@ -1494,10 +1865,13 @@ index 00a1f76..354f3c8 100644
 +            click_pending_[i] = false;
 +            if (!seq_pots_locked_) {
 +              EnterToggledMode(i);
++            } else if (i && seq_type_ == SEQUENCER_TURING) {
++              // Turing view, RIGHT click: the next step writes a 1.
++              turing_.WriteOne();
 +            } else if (i) {
-+              // Sequencer view, RIGHT click: a new pattern (yellow flash).
-+              seq_seed_ = static_cast<uint16_t>(Random::GetWord() >> 16);
-+              sequencer_.Generate(seq_seed_);
++              // Step view, RIGHT click: a new pattern (yellow flash).
++              step_seed_ = static_cast<uint16_t>(Random::GetWord() >> 18);
++              sequencer_.Generate(step_seed_);
 +              StartFlash(LED_COLOR_YELLOW, 2);
 +              SaveState();
 +            } else {
@@ -1544,7 +1918,7 @@ index 00a1f76..354f3c8 100644
          }
  #endif  // PLAITS_ROVED_PANEL
        }
-@@ -991,6 +1240,23 @@ void Ui::ReadSwitches() {
+@@ -991,6 +1349,23 @@ void Ui::ReadSwitches() {
  
      case UI_MODE_DISPLAY_ALTERNATE_PARAMETERS:
      case UI_MODE_DISPLAY_OCTAVE:
@@ -1568,7 +1942,7 @@ index 00a1f76..354f3c8 100644
        for (int i = 0; i < SWITCH_LAST; ++i) {
          if (switches_.released(Switch(i))) {
  #if PLAITS_BUILD_QUICK_RETUNE
-@@ -1070,6 +1336,7 @@ void Ui::ReadSwitches() {
+@@ -1070,6 +1445,7 @@ void Ui::ReadSwitches() {
  #else  // PLAITS_ROVED_PANEL
          if (switches_.pressed(Switch(0)) && switches_.pressed(Switch(1))) {
            ignore_release_[0] = ignore_release_[1] = true;
@@ -1576,14 +1950,15 @@ index 00a1f76..354f3c8 100644
            SaveState();
            mode_ = UI_MODE_NORMAL;
            break;
-@@ -1087,34 +1354,47 @@ void Ui::ReadSwitches() {
+@@ -1087,34 +1463,44 @@ void Ui::ReadSwitches() {
          if (value_delta) {
            uint8_t* value = NULL;
            int num_values = 0;
 +          const uint8_t* allowed = NULL;  // Custom build: restricted values.
            switch (option_index_) {
              case OPTION_LIGHT_TRIG_RESPONSE:
-+              // Drop the sequencer's velocity bit; it comes back next block.
++              // Drop the step sequencer's velocity bit; it comes back next
++              // block.
 +              patch_->trig_response_option &= 1;
                value = &patch_->trig_response_option;
                num_values = kNumTrigResponseOptions;
@@ -1591,20 +1966,21 @@ index 00a1f76..354f3c8 100644
 +              num_values = ALLOWED_COUNT(kAllowedTrigResponse);
                break;
              case OPTION_LIGHT_AUX_OUTPUT:
-               value = &patch_->aux_output_option;
-               num_values = kNumAuxOutputOptions;
-+              allowed = kAllowedAuxOutput;
-+              num_values = ALLOWED_COUNT(kAllowedAuxOutput);
-               break;
-             case OPTION_LIGHT_SUBOSC:
-               value = &patch_->aux_subosc_option;
-               num_values = kNumSuboscOptions;
+-              value = &patch_->aux_output_option;
+-              num_values = kNumAuxOutputOptions;
 -              break;
+-            case OPTION_LIGHT_SUBOSC:
+-              value = &patch_->aux_subosc_option;
+-              num_values = kNumSuboscOptions;
++              CycleAux(patch_, value_delta);
+               break;
 -            case OPTION_LIGHT_FREQUENCY_POT:
 -              value = &patch_->locked_frequency_pot_option;
 -              num_values = kNumLockedFrequencyPotOptions;
-+              allowed = kSuboscMenuOrder;
-+              num_values = ALLOWED_COUNT(kSuboscMenuOrder);
++            case OPTION_LIGHT_SEQUENCER:
++              SelectSequencer(seq_type_ == SEQUENCER_STEP
++                  ? SEQUENCER_TURING
++                  : SEQUENCER_STEP);
                break;
              case OPTION_LIGHT_MODEL_CV:
                value = &patch_->model_cv_option;
@@ -1631,7 +2007,7 @@ index 00a1f76..354f3c8 100644
                break;
              case OPTION_LIGHT_ATTENUVERTER_MODE:
                value = &patch_->attenuverter_mode;
-@@ -1123,34 +1403,10 @@ void Ui::ReadSwitches() {
+@@ -1123,34 +1509,10 @@ void Ui::ReadSwitches() {
            }
            if (value) {
              const int old_value = *value;
@@ -1670,7 +2046,7 @@ index 00a1f76..354f3c8 100644
              *value = static_cast<uint8_t>(new_value);
            }
          }
-@@ -1230,12 +1486,167 @@ void Ui::DetectNormalization() {
+@@ -1230,12 +1592,266 @@ void Ui::DetectNormalization() {
            normalization_detection_mismatches_[i] >= 2);
        normalization_detection_mismatches_[i] = 0;
      }
@@ -1729,11 +2105,13 @@ index 00a1f76..354f3c8 100644
 +    click_pending_[i] = second_click_[i] = false;
 +    hold_done_[i] = true;
 +  }
++  seq_clear_ = false;
 +}
 +
 +// RIGHT held: the quantizer off, or on again with the last scale chosen in
-+// the menu (minor if none was). The LEDs flash in the scale's menu colour,
-+// twice as long for the scales that blink in the menu; red when off.
++// the menu (Phrygian if none was). The LEDs flash in the scale's menu colour,
++// two, four or six times for steady, blinking and fast-blinking scales; red
++// when off.
 +void Ui::ToggleQuantizer() {
 +  if (quantizer_scale_ != SCALE_OFF) {
 +    quantizer_last_ = quantizer_scale_;
@@ -1742,12 +2120,12 @@ index 00a1f76..354f3c8 100644
 +  } else {
 +    quantizer_scale_ = quantizer_last_ != SCALE_OFF
 +        ? quantizer_last_
-+        : static_cast<uint8_t>(SCALE_MINOR);
++        : static_cast<uint8_t>(SCALE_PHRYGIAN);
 +    static const LedColor kScaleColors[3] = {
 +      LED_COLOR_RED, LED_COLOR_GREEN, LED_COLOR_YELLOW
 +    };
 +    StartFlash(kScaleColors[quantizer_scale_ % 3],
-+               quantizer_scale_ >= 3 ? 4 : 2);
++               2 + 2 * (quantizer_scale_ / 3));
 +  }
 +  SaveState();
 +}
@@ -1758,23 +2136,104 @@ index 00a1f76..354f3c8 100644
 +  flash_timer_ = kFlashPhaseTime;
 +}
 +
-+// Sequencer on starts the pattern from step 1 and opens its view; off also
-+// leaves the view.
++// Starts the selected sequencer: the step sequencer from step 1; the Turing
++// Machine carries on with the register it had, and no two starts are alike when
++// it is not locked.
++void Ui::StartSequencer() {
++  if (seq_type_ == SEQUENCER_STEP) {
++    sequencer_.Init(step_seed_);
++    note_quantizer_.Init();
++    transpose_quantizer_.Init();
++  } else {
++    turing_.Init(turing_.contents());
++    turing_.Stir(Random::GetWord() ^ static_cast<uint32_t>(pwm_counter_));
++  }
++  seq_gate_ = 0;
++  seq_show_ = 0;
++  seq_display_ = 1;
++  seq_clear_ = false;
++}
++
++// Switching the sequencer on opens its view; off also leaves the view.
 +void Ui::SetSequencerMode(bool on) {
 +  seq_enabled_ = on;
++  StartSequencer();
 +  if (on) {
-+    sequencer_.Init(seq_seed_);
 +    LockSequencerPots();
 +  } else if (seq_pots_locked_) {
 +    UnlockSequencerPots();
 +  }
-+  seq_show_ = 0;
 +  SaveState();
 +}
 +
-+// Once per block, after the inputs are read. With the sequencer on it plays
-+// the part of an external sequencer: TRIG becomes its clock, and the voice
-+// gets the sequencer's gate on TRIG and its notes on top of V/OCT.
++// Menu light 6. A running sequencer hands over to the other one at once; with
++// the view open, the attenuverters have to move again before they set anything
++// in the new one.
++void Ui::SelectSequencer(uint8_t type) {
++  seq_type_ = type;
++  if (seq_enabled_) {
++    StartSequencer();
++    if (seq_pots_locked_) {
++      UnlockSequencerPots();
++      LockSequencerPots();
++    }
++  }
++}
++
++// Show the value when the knob first catches and whenever it changes.
++void Ui::ShowSequencerValue(int index, bool changed) {
++  if (changed || !(seq_turning_ & (1 << index))) {
++    seq_turning_ |= 1 << index;
++    seq_display_ = index + 1;
++    seq_show_ = kSequencerShowTime;
++  }
++}
++
++// Density, length, speed; 1/16 sits at noon on the speed control.
++void Ui::ProcessStepControl(int index) {
++  HysteresisQuantizer2* quantizer[3] = {
++    &step_density_quantizer_,
++    &step_length_quantizer_,
++    &step_speed_quantizer_
++  };
++  const float control = seq_control_[index] + (index == 2 ? 0.0625f : 0.0f);
++  const uint8_t value = static_cast<uint8_t>(
++      quantizer[index]->Process(control) + (index == 2 ? 0 : 1));
++  const bool changed = value != step_values_[index];
++  step_values_[index] = value;
++  ShowSequencerValue(index, changed);
++}
++
++// Length, lock, range.
++void Ui::ProcessTuringControl(int index) {
++  float control = seq_control_[index];
++  // The ends of the knob are exact.
++  if (control < 0.015f) {
++    control = 0.0f;
++  } else if (control > 0.985f) {
++    control = 1.0f;
++  }
++  bool changed = false;
++  if (index == 0) {
++    const uint8_t length = static_cast<uint8_t>(
++        seq_length_quantizer_.Process(control) + 1);
++    changed = length != seq_length_;
++    seq_length_ = length;
++  } else {
++    float* value = index == 1 ? &seq_lock_ : &seq_range_;
++    const float delta = control - *value;
++    changed = delta > 0.01f || delta < -0.01f ||
++        (delta != 0.0f && (control == 0.0f || control == 1.0f));
++    if (changed) {
++      *value = control;
++    }
++  }
++  ShowSequencerValue(index, changed);
++}
++
++// Once per block, after the inputs are read. A running sequencer plays the
++// part of an external one: TRIG becomes its clock, and the voice gets its gate
++// on TRIG and its notes as pitch.
 +void Ui::ProcessSequencer() {
 +  if (!seq_enabled_) {
 +    modulations_->trigger_patched = trigger_jack_patched_;
@@ -1784,82 +2243,120 @@ index 00a1f76..354f3c8 100644
 +    return;
 +  }
 +
-+  // In the sequencer view the attenuverters set density, length and speed. A
-+  // value follows its knob only once that knob has moved (PotController's
-+  // hidden-parameter catch). 1/16 sits at noon on the speed control.
-+  HysteresisQuantizer2* quantizer[3] = {
-+    &seq_density_quantizer_,
-+    &seq_length_quantizer_,
-+    &seq_speed_quantizer_
-+  };
++  // In the view the attenuverters set the sequencer. A value follows its knob
++  // only once that knob has moved (PotController's hidden-parameter catch).
 +  for (int i = 0; seq_pots_locked_ && i < 3; ++i) {
 +    if (!pots_[kSequencerPots[i]].editing_hidden_parameter()) {
 +      continue;
 +    }
-+    const float control = seq_control_[i] + (i == 2 ? 0.0625f : 0.0f);
-+    const uint8_t value = static_cast<uint8_t>(
-+        quantizer[i]->Process(control) + (i == 2 ? 0 : 1));
-+    // Show the value when the knob first catches and whenever it changes.
-+    if (value != seq_values_[i] || !(seq_turning_ & (1 << i))) {
-+      seq_turning_ |= 1 << i;
-+      seq_values_[i] = value;
-+      seq_display_ = i + 1;
-+      seq_show_ = kSequencerShowTime;
++    if (seq_type_ == SEQUENCER_STEP) {
++      ProcessStepControl(i);
++    } else {
++      ProcessTuringControl(i);
 +    }
 +  }
 +
-+  sequencer_.set_scale(quantizer_scale_);
-+  if (sequencer_.Process(
-+          modulations_->trigger,
-+          trigger_jack_patched_,
-+          seq_values_[0],
-+          seq_values_[1],
-+          seq_values_[2])) {
-+    // Gate for half a step (at least 5 ms), so that Gate mode is legato-free.
-+    seq_gate_ = std::max(sequencer_.step_blocks() >> 1, static_cast<int32_t>(20));
++  // With the quantizer on, V/OCT transposes the root in semitones, so the whole
++  // pattern or loop moves in parallel. With it off, V/OCT plays the sequencer
++  // instead: how random the steps are, or LOCK. 5 V cover the whole range.
++  float transpose = 0.0f;
++  float play_cv = 0.0f;
++  if (quantizer_scale_ == SCALE_OFF) {
++    play_cv = modulations_->note * (1.0f / 60.0f);
++  } else {
++    transpose = transpose_quantizer_.Process(
++        modulations_->note, SCALE_CHROMATIC);
 +  }
 +
-+  // The accent is a velocity: the voice's velocity path scales the LPG ping
-+  // and the engines' accent with it.
-+  modulations_->trigger = seq_gate_ > 0
-+      ? (sequencer_.accent() ? 1.0f : 0.7f)
-+      : 0.0f;
++  float velocity = 1.0f;
++  if (seq_type_ == SEQUENCER_STEP) {
++    sequencer_.set_scale(quantizer_scale_);
++    // Some width at both ends: 0 V is never random, 5 V always.
++    sequencer_.set_random((play_cv - 0.05f) * (1.0f / 0.9f));
++    if (sequencer_.Process(
++            modulations_->trigger, trigger_jack_patched_,
++            step_values_[0], step_values_[1], step_values_[2])) {
++      seq_note_ = sequencer_.note();
++      // Gate for half a step (at least 5 ms), so that Gate mode is
++      // legato-free.
++      seq_gate_ = std::max(
++          sequencer_.step_blocks() >> 1, static_cast<int32_t>(20));
++    }
++    // The accent is a velocity: the voice's velocity path scales the LPG ping
++    // and the engines' accent with it.
++    patch_->trig_response_option |= 2;
++    velocity = sequencer_.accent() ? 1.0f : 0.7f;
++  } else {
++    float lock = seq_lock_ + play_cv;
++    CONSTRAIN(lock, 0.0f, 1.0f);
++    if (turing_.Process(
++            modulations_->trigger, trigger_jack_patched_, seq_length_, lock,
++            seq_clear_)) {
++      // Each step is quantized afresh, without the hysteresis a CV needs, so a
++      // locked loop always repeats the same notes.
++      note_quantizer_.Init();
++      seq_note_ = note_quantizer_.Process(
++          turing_.value() * seq_range_ * kTuringMaxRange, quantizer_scale_);
++      seq_gate_ = std::max(turing_.period() >> 1, static_cast<int32_t>(20));
++    }
++    patch_->trig_response_option &= 1;
++  }
++  modulations_->note = seq_note_ + transpose;
++
++  modulations_->trigger = seq_gate_ > 0 ? velocity : 0.0f;
 +  if (seq_gate_ > 0) {
 +    --seq_gate_;
 +  }
 +  modulations_->trigger_patched = true;
-+  // V/OCT and the step's note are quantized together, so a transposition by
-+  // V/OCT keeps the melody in the scale.
-+  modulations_->note = note_quantizer_.Process(
-+      modulations_->note + sequencer_.note(), quantizer_scale_);
-+  patch_->trig_response_option |= 2;
 +}
 +
  void Ui::ReadAudioRateFm(float* destination, size_t size) {
    cv_adc_.CopyAudioRateFm(destination, size);
    const ChannelCalibrationData& calibration =
 diff --git a/plaits/ui.h b/plaits/ui.h
-index 382d80e..59709f3 100644
+index 382d80e..d32c249 100644
 --- a/plaits/ui.h
 +++ b/plaits/ui.h
-@@ -44,6 +44,8 @@
+@@ -44,6 +44,9 @@
  #include "plaits/pitch_range.h"
  #include "plaits/pot_controller.h"
  #include "plaits/settings.h"
 +#include "plaits/scale_quantizer.h"
 +#include "plaits/step_sequencer.h"
++#include "plaits/turing_machine.h"
  
  namespace plaits {
  
-@@ -291,6 +293,52 @@ class Ui {
+@@ -76,6 +79,12 @@ enum FactoryTestingCommand {
+   FACTORY_TESTING_READ_NORMALIZATION,
+ };
+ 
++enum SequencerType {
++  SEQUENCER_STEP,
++  SEQUENCER_TURING,
++  SEQUENCER_LAST
++};
++
+ class Ui {
+  public:
+   Ui() { }
+@@ -291,6 +300,79 @@ class Ui {
    stmlib::HysteresisQuantizer2 octave_quantizer_;
    stmlib::HysteresisQuantizer2 chord_table_quantizer_;
  
-+  // Padbangers step sequencer. While it runs, TRIG is its clock. Holding
-+  // LEFT for 1 s switches it on (and opens its view); in the view the TIMBRE
-+  // / FM / MORPH attenuverters set density, length and speed. A LEFT click
-+  // leaves the view (the sequencer keeps running), LEFT held brings the view
-+  // back, LEFT held in the view switches the sequencer off.
++  // Menu light 6 picks which of the two sequencers LEFT held switches on: the
++  // step sequencer (green) or the Turing Machine (orange).
++  //
++  // Step sequencer: TRIG is its clock, V/OCT transposes it. In its view the
++  // TIMBRE / FM / MORPH attenuverters set density, length and speed and a
++  // RIGHT click makes a new pattern.
++  //
++  // Turing Machine: while it runs, TRIG is its clock and V/OCT its
++  // CV input (added to LOCK). Holding LEFT for 1 s switches it on (and opens
++  // its view); in the view the TIMBRE / FM / MORPH attenuverters set length,
++  // lock and range, a RIGHT click writes a 1 and RIGHT held writes 0s. A LEFT
++  // click leaves the view (it keeps running), LEFT held brings the view back,
++  // LEFT held in the view switches it off.
 +  void ProcessSequencer();
 +  void SetSequencerMode(bool on);
 +  void LockSequencerPots();
@@ -1869,17 +2366,36 @@ index 382d80e..59709f3 100644
 +  void ResetButtonGestures();
 +  void ToggleQuantizer();
 +  void StartFlash(LedColor color, int phases);
++  void UpdateSequencerLeds();
++  LedColor OrangeColor() const;
++  void ProcessStepControl(int index);
++  void ProcessTuringControl(int index);
++  void ShowSequencerValue(int index, bool changed);
++  void StartSequencer();
++  void SelectSequencer(uint8_t type);
 +  StepSequencer sequencer_;
++  stmlib::HysteresisQuantizer2 step_density_quantizer_;
++  stmlib::HysteresisQuantizer2 step_length_quantizer_;
++  stmlib::HysteresisQuantizer2 step_speed_quantizer_;
++  uint16_t step_seed_;          // 14 bits
++  uint8_t step_values_[3];      // density 1..16, length 1..16, speed 0..7
++  uint8_t seq_type_;            // a SequencerType
++  TuringMachine turing_;
 +  // Padbangers quantizer: menu light 8, a QuantizerScale.
 +  NoteQuantizer note_quantizer_;
++  NoteQuantizer transpose_quantizer_;  // V/OCT while a sequencer runs
++  RootQuantizer root_quantizer_;       // FREQUENCY while the quantizer is on
++  float root_tuning_;                  // -0.5 .. 0.5 semitones
++  bool root_tuning_touched_;           // FREQUENCY moved since fine tuning began
 +  uint8_t quantizer_scale_;     // active scale, SCALE_OFF when off
 +  uint8_t quantizer_last_;      // last scale chosen, for RIGHT held
-+  stmlib::HysteresisQuantizer2 seq_density_quantizer_;
 +  stmlib::HysteresisQuantizer2 seq_length_quantizer_;
-+  stmlib::HysteresisQuantizer2 seq_speed_quantizer_;
-+  uint16_t seq_seed_;
 +  uint8_t seq_enabled_;
-+  uint8_t seq_values_[3];       // density 1..16, length 1..16, speed 0..7
++  uint8_t seq_length_;          // 1..8
++  float seq_lock_;              // 0 double length, 0.5 random, 1 locked
++  float seq_range_;             // 0..1, of kTuringMaxRange
++  float seq_note_;              // pitch of the step that last played
++  bool seq_clear_;              // RIGHT held in the view: write 0s
 +  uint8_t seq_display_;         // value shown after a turn: 1..3
 +  uint8_t seq_turning_;         // bit per attenuverter that has caught
 +  int16_t seq_show_;            // ms left showing that value
@@ -1905,7 +2421,7 @@ index 382d80e..59709f3 100644
  
    DISALLOW_COPY_AND_ASSIGN(Ui);
 diff --git a/plaits/ui_poll.cc b/plaits/ui_poll.cc
-index 5cd6127..aedb677 100644
+index 5cd6127..c8bd693 100644
 --- a/plaits/ui_poll.cc
 +++ b/plaits/ui_poll.cc
 @@ -118,6 +118,9 @@ void Ui::Poll() {
@@ -1931,7 +2447,28 @@ index 5cd6127..aedb677 100644
        previous_pitch_range_,
        patch_->note,
        tuned_root_note_);
-@@ -178,7 +184,8 @@ void Ui::Poll() {
+@@ -145,6 +151,7 @@ void Ui::Poll() {
+       // arriving from octave switching, that pitch includes the octave the
+       // player selected, and moving the anchor off it would jump the tuning.
+       precision_anchor_note_ = patch_->note;
++      root_tuning_touched_ = false;
+       precision_catch_up_.Init(
+           0.5f, 0.5f * transposition_ + 0.5f);
+     } else if (pitch_range == PITCH_RANGE_OCTAVES) {
+@@ -173,12 +180,21 @@ void Ui::Poll() {
+     patch_->note = PrecisionRangeNote(
+         precision_anchor_note_, 2.0f * fine_control - 1.0f);
+     tuned_root_note_ = patch_->note;
++    // Padbangers 2.0: only turning FREQUENCY here changes the tuning, not
++    // passing through this range on the way to another one.
++    if (fine_control > 0.505f || fine_control < 0.495f) {
++      root_tuning_touched_ = true;
++    }
++    if (root_tuning_touched_) {
++      root_tuning_ = RootQuantizer::Tuning(patch_->note);
++    }
+     if (precision_root_save_.Process(EncodeTunedRoot(tuned_root_note_))) {
+       SaveState();
      }
    } else if (pitch_range == PITCH_RANGE_OCTAVES) {
      patch_->note = tuned_root_note_;
@@ -1941,3 +2478,19 @@ index 5cd6127..aedb677 100644
        const float octave_control = octave_catch_up_.Process(
            0.5f * transposition_ + 0.5f);
        patch_->note += 12.0f * static_cast<float>(
+@@ -193,6 +209,15 @@ void Ui::Poll() {
+   } else {
+     patch_->note = WideRangeNote(pitch_range, transposition_);
+   }
++
++  // Padbangers 2.0: with the quantizer on, FREQUENCY picks the root in
++  // semitones, tuned by the fine-tune range. The LFO range and fine tuning stay
++  // stepless; octave switching moves that root by octaves.
++  if (quantizer_scale_ != SCALE_OFF &&
++      pitch_range != PITCH_RANGE_LOW &&
++      pitch_range != PITCH_RANGE_PRECISION) {
++    patch_->note = root_quantizer_.Process(patch_->note, root_tuning_);
++  }
+ }
+ 
+ }  // namespace plaits

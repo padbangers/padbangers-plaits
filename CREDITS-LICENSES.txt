@@ -1,5 +1,4 @@
-Padbangers Plaits / Padbangers Plaits alt_sounds / Padbangers Plaits Techno
-Edition
+Padbangers Plaits (sound sets: Original, Alt Sounds, Techno)
 Credits and licenses
 =================================================
 
@@ -26,22 +25,22 @@ TWIST, sub-oscillator, attenuverter drift/step and more)
 Models
 ------
 Braids models: Toy, Morph, Saw Square, CSaw, Sub Osc, Wave Paraphonic
-  (standard set); CSaw, Sub Osc, Raw FM, Fold, Saw Swarm, Bowed, Kick, Snare,
-  Cymbal (alt_sounds); Saw Square, Sub Osc, CSaw, Morph, Triple, Fold, Dual
+  (Original); CSaw, Sub Osc, Raw FM, Fold, Saw Swarm, Bowed, Kick, Snare,
+  Cymbal (Alt Sounds); Saw Square, Sub Osc, CSaw, Morph, Triple, Fold, Dual
   Sync, Saw Swarm, Raw FM, Wave Paraphonic, Struck Bell, Saw Comb, Ring Mod
-  (Techno Edition)
+  (Techno)
   Copyright (c) 2012 Emilie Gillet (Mutable Instruments)
 
 Braids Renaissance models: Wavetable Scale Stack, Wavetable Diatonic Chord
-  (standard set); Wavetable Diatonic Chord, Diatonic Chord (alt_sounds);
-  Wavetable Diatonic Chord (Techno Edition)
+  (Original); Wavetable Diatonic Chord, Diatonic Chord (Alt Sounds);
+  Wavetable Diatonic Chord (Techno)
   Copyright (c) 2012 Emilie Gillet
   Copyright (c) 2018 Tom Burns
 
-Rubato Lab models: Rulefield (standard set); Rulefield, GENDY, Pulsar,
+Rubato Lab models: Rulefield (Original); Rulefield, GENDY, Pulsar,
   Scanned, Glisson, Loopback, Undertow, Spectral Spiral, Helix, Reed Pipe,
-  Skins, Metalwork, Shakers (alt_sounds); Undertow, Loopback, Pulsar, Helix
-  (Techno Edition)
+  Skins, Metalwork, Shakers (Alt Sounds); Undertow, Loopback, Pulsar, Helix
+  (Techno)
   Copyright (c) 2026 Lyle Mills
 
 Shakers is derived from The Synthesis ToolKit in C++ (STK)
@@ -50,26 +49,26 @@ Shakers is derived from The Synthesis ToolKit in C++ (STK)
   STK asks (not as a binding provision) that modifications be sent to the
   original developer so they can be incorporated into the canonical version.
 
-Acid, Analog Clap, Analog Percussion (alt_sounds); Acid (Techno Edition)
+Acid, Analog Clap, Analog Percussion (Alt Sounds); Acid (Techno)
   Copyright (c) 2026 Dylan Bolink
 
 Acid: feedback-path highpass, feedback waveshaper and resonance taper from
   Open303
   Copyright (c) 2009 Robin Schmidt (www.rs-met.com)
 
-Supersaw Chords (alt_sounds, Techno Edition), modified from Chords by Emilie Gillet
+Supersaw Chords (Alt Sounds, Techno), modified from Chords by Emilie Gillet
   Copyright (c) 2026 Dirk Hoppmann
 
 
-Step sequencer (standard set, alt_sounds)
-----------------------------------------
+Step sequencer
+--------------
 Pattern generation and clocking follow DUB STAB PLAITS
   Copyright (c) 2026 Narti Live
   https://github.com/Narti-Live/dub-base-Plaits
 
 
-Turing Machine (Techno Edition)
--------------------------------
+Turing Machine
+--------------
 The idea of the looping random shift register comes from the Turing Machine
 by Tom Whitwell (Music Thing Modular), https://www.musicthing.co.uk
 Independent implementation; no code or circuit of the original is used.

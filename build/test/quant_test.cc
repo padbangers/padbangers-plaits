@@ -48,20 +48,23 @@ int main() {
   EXPECT_Q(SCALE_MINOR_PENTATONIC, 1.4f, 0.0f);
   EXPECT_Q(SCALE_MINOR_PENTATONIC, 1.6f, 3.0f);
   EXPECT_Q(SCALE_MINOR_PENTATONIC, -1.2f, -2.0f);
-  EXPECT_Q(SCALE_LYDIAN, 5.0f, 4.0f);
+  EXPECT_Q(SCALE_DORIAN, 8.6f, 9.0f);
+  EXPECT_Q(SCALE_HARMONIC_MINOR, 10.6f, 11.0f);
+  EXPECT_Q(SCALE_MINOR_SEVENTH, 5.2f, 7.0f);
+  EXPECT_Q(SCALE_CHROMATIC, 5.6f, 6.0f);
   EXPECT_Q(SCALE_PHRYGIAN, 0.6f, 1.0f);
-  EXPECT_Q(SCALE_HUNGARIAN_MINOR, 4.6f, 6.0f);
   EXPECT_Q(SCALE_OFF, 3.3f, 3.3f);
 
   // Every output of a sweep lies in the scale, and is the nearest note.
-  for (int s = SCALE_MINOR; s < SCALE_LAST; ++s) {
+  for (int s = SCALE_PHRYGIAN; s < SCALE_LAST; ++s) {
     for (float x = -30.0f; x < 30.0f; x += 0.037f) {
       const float r = Q(s, x);
       int pc = ((int)r % 12 + 12) % 12;
       bool in = false;
       for (int i = 0; i < kScaleSize[s]; ++i) in = in || kScaleNotes[s][i] == pc;
       CHECK(in && r == floorf(r), "scale %d: %.3f -> %.3f not in scale", s, x, r);
-      CHECK(fabsf(r - x) <= 1.5f, "scale %d: %.3f -> %.3f too far", s, x, r);
+      // Largest gap: four semitones in the minor seventh chord, else three.
+      CHECK(fabsf(r - x) <= (s == SCALE_MINOR_SEVENTH ? 2.0f : 1.5f), "scale %d: %.3f -> %.3f too far", s, x, r);
     }
   }
 

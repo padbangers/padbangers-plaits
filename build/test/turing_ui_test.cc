@@ -19,7 +19,7 @@ static bool loops(int L){run(125*24);notes.clear();run(125*40);for(size_t i=L;i<
 static void show(const char*n){printf("%-26s",n);for(int i=0;i<8;i++)printf("%c",g_led[i]==0?'.':g_led[i]==0xff0000?'R':g_led[i]==0x00ff00?'G':'Y');printf("\n");}
 int main(){
  for(int i=0;i<7;i++)g_pot[i]=.5f; 
- boot();run(500); CHECK(!ui->seq_enabled_,"off at power-up"); CHECK(ui->seq_length_==8&&fabsf(ui->seq_lock_-16/31.f)<.01f&&fabsf(ui->seq_range_-10/15.f)<.01f,"defaults %d %g %g",ui->seq_length_,ui->seq_lock_,ui->seq_range_);
+ boot();ui->seq_type_=SEQUENCER_TURING;run(500); CHECK(!ui->seq_enabled_,"off at power-up"); CHECK(ui->seq_length_==8&&fabsf(ui->seq_lock_-16/31.f)<.01f&&fabsf(ui->seq_range_-10/15.f)<.01f,"defaults %d %g %g",ui->seq_length_,ui->seq_lock_,ui->seq_range_);
  voct(1);run(100);CHECK(fabsf(mod.note-12)<.05f,"V/OCT plays pitch when off: %g",mod.note);CHECK(!mod.trigger_patched,"trig");
  voct(0);
  press(0,1100);CHECK(ui->seq_enabled_&&ui->seq_pots_locked_,"LEFT 1 s = on"); 

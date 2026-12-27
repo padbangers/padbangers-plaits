@@ -102,7 +102,7 @@ int main() {
 
   // Other scales: every note in the scale, pentatonic spans -17..15.
   {
-    static const int kScales[3] = { SCALE_LYDIAN, SCALE_MINOR_PENTATONIC, SCALE_PHRYGIAN };
+    static const int kScales[3] = { SCALE_DORIAN, SCALE_MINOR_PENTATONIC, SCALE_PHRYGIAN };
     for (int k = 0; k < 3; ++k) {
       const int sc = kScales[k];
       bool ok = true;
