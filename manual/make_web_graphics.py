@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Grafiken der Website-Seite /plaits.html (SVG): Banner, Turing Machine, Skalen.
-Aufruf: python3 make_techno_web.py ZIELORDNER
+"""Grafiken der Website-Seite /plaits.html (SVG): Hauptgrafik, Filter, Turing Machine, Skalen.
+Aufruf: python3 make_web_graphics.py ZIELORDNER
 
 Die Noten stammen aus einer Nachbildung von plaits/turing_machine.h und
 plaits/scale_quantizer.h, LED-Anzeigen folgen Ui::UpdateSequencerLeds().
@@ -127,11 +127,52 @@ def settled(length, seed):
     return t.reg
 
 
+def db(h):
+    return 20 * math.log10(max(abs(h), 1e-6))
+
+
+def lowpass(poles, k, fc):
+    """Kaskade aus Einpolern mit Rueckkopplung k, wie Ladder und 303."""
+    return lambda u: db((1 + k) / ((1 + 1j * 2 ** ((u - fc) * 8)) ** poles + k))
+
+
+def svf(r, fc, high=False):
+    def f(u):
+        w = 2 ** ((u - fc) * 8)
+        return db((-w * w if high else 1) / (1 - w * w + 1j * r * w))
+    return f
+
+
+# Name, Zusatz, LED-Farbe, blinkend, Kurve, zweite Kurve (gestrichelt)
+FILTERS = [
+    ('Ladder', '24 dB low-pass', GREEN, False, lowpass(4, 2.7, 0.52), None),
+    ('303', 'acid low-pass', YELLOW, False, lowpass(3, 4.6, 0.46), None),
+    ('High-pass', 'thins out the low end', RED, True, svf(0.3, 0.5, True), None),
+    ('LP ↔ HP', 'DJ filter on one knob', GREEN, True, svf(1.3, 0.62), svf(1.3, 0.38, True)),
+    ('Comb', 'metallic and tuned', YELLOW, True,
+     lambda u: db(0.36 / (1 - 0.8 * complex(math.cos(u * 10 * math.pi), math.sin(u * 10 * math.pi)))) - 1, None),
+    ('LPG', 'the original', RED, False, svf(1.8, 0.45), None),
+]
+
+
+def curve(s, x, y, w, h, f, color, width, dash=''):
+    """Frequenzgang -30...+15 dB im Rechteck, durchgezogen mit Flaeche."""
+    pts = []
+    for k in range(161):
+        v = min(15.0, f(k / 160.0))
+        if v >= -30:
+            pts.append((x + w * k / 160.0, y + h * (15 - v) / 45.0))
+    if not dash:
+        s.add('<path d="M%.1f %.1f L%s L%.1f %.1f Z" fill="%s" fill-opacity="0.18"/>' % (
+            pts[0][0], y + h, ' L'.join('%.1f %.1f' % q for q in pts), pts[-1][0], y + h, color))
+    s.line(pts, color, width, dash=dash)
+
+
 def main(folder):
     seed = 0x5a93  # Start-Pattern der Firmware
 
     # Hauptgrafik: vier Felder
-    s = Svg(1200, 760, 'Padbangers Plaits: step sequencer, Turing Machine, quantizer and four sound banks')
+    s = Svg(1200, 760, 'Padbangers Plaits: step sequencer, Turing Machine, quantizer and filters')
     def tile(col, row, title, sub):
         x, y = 24 + col * 584, 24 + row * 364
         s.rect(x, y, 568, 348, '#262625', 16, 'stroke="#3a3a38" stroke-width="2"')
@@ -186,19 +227,29 @@ def main(folder):
     s.line(pts, '#8a8a86', 3, dash='3 9')
     s.line(out, CYAN, 7)
 
-    # Vier Baenke mit je acht Modellen
-    x, y = tile(1, 1, '4 sound banks', '3 sound sets with 32 models each')
-    for k, c in enumerate((ORANGE, GREEN, RED, YELLOW)):
-        cx = x + 28 + k * 130
-        s.rect(cx, y + 108, 122, 150, CELL, 10)
-        for m in range(8):
-            s.add('<circle cx="%d" cy="%d" r="11" fill="%s"%s/>' % (
-                cx + 34 + (m // 4) * 54, y + 129 + (m % 4) * 36, c,
-                ' filter="url(#glow)"' if m == (0, 5, 2, 7)[k] else ' fill-opacity="0.45"'))
-    for k, name in enumerate(('Original', 'Alt Sounds', 'Techno')):
-        s.rect(x + 28 + k * 174, y + 274, 164, 50, '#34342f', 25)
-        s.text(x + 110 + k * 174, y + 308, name, 25, WHITE, 'middle', 700)
+    # Filter: fuenf Typen und das Low-Pass Gate
+    x, y = tile(1, 1, 'Filters', '5 types with resonance, plus the LPG')
+    for k, (name, _, c, _, f, f2) in enumerate(FILTERS):
+        cx, cy = x + 28 + (k % 3) * 173, y + 104 + (k // 3) * 112
+        s.rect(cx, cy, 166, 106, CELL, 8)
+        s.text(cx + 12, cy + 27, name, 23, WHITE, weight=700)
+        if f2:
+            curve(s, cx + 10, cy + 32, 146, 66, f2, c, 3, '3 7')
+        curve(s, cx + 10, cy + 32, 146, 66, f, c, 5)
     s.save(folder, 'plaits-banks.svg')
+
+    # Feature Filter: 2 x 3 Frequenzgaenge, LED-Farben wie im Menue (LED 7)
+    s = Svg(800, 600, 'Frequency responses of the six filter settings')
+    for k, (name, sub, c, blink, f, f2) in enumerate(FILTERS):
+        x, y = 20 + (k % 3) * 256, 20 + (k // 3) * 284
+        s.rect(x, y, 248, 276, CELL, 12)
+        s.led(x + 28, y + 34, c, 10, blink)
+        s.text(x + 50, y + 43, name, 27, WHITE, weight=700)
+        s.text(x + 18, y + 76, sub, 21, DIM)
+        if f2:
+            curve(s, x + 16, y + 92, 216, 168, f2, c, 4, '3 9')
+        curve(s, x + 16, y + 92, 216, 168, f, c, 6)
+    s.save(folder, 'plaits-filters.svg')
 
     # Feature Turing Machine: erst Zufall, dann Lock
     s = Svg(800, 420, 'Random notes, then locked into a loop')
