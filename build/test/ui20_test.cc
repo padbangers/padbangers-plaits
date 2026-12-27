@@ -34,7 +34,7 @@ int main(){
   run(300);if(k%5==0)CHECK(ledR[0]&&!ledG[0]&&!ledY[0],"aux red");else if(k%2)CHECK(ledG[0]&&!ledR[0]&&!ledY[0],"aux green %d",k);else CHECK(ledY[0]&&!ledG[0]&&!ledR[0],"aux orange %d",k);
   press(1,60);run(50);}
  // light 6 is always there
- light(5);run(300);CHECK(ledG[5]&&!ledR[5],"default step");press(1,60);run(300);CHECK(ledR[5]&&ledY[5]&&!ledG[5],"light 6 orange = Turing");
+ light(5);run(300);CHECK(ledG[5]&&!ledR[5],"default step");press(1,60);run(300);CHECK(!ledR[5]&&ledY[5]&&!ledG[5],"light 6 yellow = Turing");
  press(1,60);CHECK(ui->seq_type_==SEQUENCER_STEP,"step chosen");run(300);CHECK(ledG[5]&&!ledR[5]&&!ledY[5],"light 6 green = step");
  both();CHECK(ui->mode_==UI_MODE_NORMAL&&!ui->seq_enabled_,"menu left, still off");
  // step sequencer
@@ -61,7 +61,7 @@ int main(){
  both();light(5);press(1,60);both();CHECK(ui->seq_enabled_&&ui->seq_type_==SEQUENCER_TURING&&ui->seq_pots_locked_,"handed over, view kept");
  run(500);CHECK(ui->seq_length_==8&&near(ui->seq_lock_,16/31.f)&&near(ui->seq_range_,10/15.f),"no jump %d %g %g",ui->seq_length_,ui->seq_lock_,ui->seq_range_);
  CHECK(!(patch.trig_response_option&2),"no velocity in Turing");
- run(4000);{bool y=false,g=false;for(int i=0;i<8;i++){y|=ledY[i]&&ledR[i];g|=ledG[i];}CHECK(y&&!g,"bits orange");}
+ run(4000);{bool y=false,g=false;for(int i=0;i<8;i++){y|=ledY[i];g|=ledG[i]||ledR[i];}CHECK(y&&!g,"bits yellow");}
  g_pot[5]=1;run(2000);CHECK(ui->seq_lock_==1,"lock");CHECK(ui->step_values_[0]==sv[0]&&ui->step_values_[1]==sv[1]&&ui->step_values_[2]==sv[2],"step settings kept");
  // Turing with the quantizer: V/OCT moves the root, not the lock
  run(2000);notes.clear();run(1000);a=notes;CHECK(a.size()==8,"loop");for(int v=-30;v<=30;v+=5){voct(v+.2f);run(1000);notes.clear();run(1000);CHECK(notes.size()==8,"n");for(size_t i=0;i<notes.size();i++)CHECK(notes[i]==a[i]+v,"root %d: %g %g",v,a[i],notes[i]);}voct(0);

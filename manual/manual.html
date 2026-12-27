@@ -266,7 +266,7 @@
   <li><b>Wert ändern:</b> rechter Taster schaltet den Wert des gewählten Punkts weiter.</li>
   <li><b>Speichern und schließen:</b> beide Taster gleichzeitig drücken. Die Einstellungen bleiben auch nach dem Ausschalten erhalten.</li>
 </ol>
-<p><b>Farbcode der Werte:</b> Bei allen Ein/Aus-Punkten gilt <span class="dot r"></span> <b>Rot = aus</b> (Verhalten der Original-Firmware) und <span class="dot g"></span> <b>Grün = an</b>. Die Abschwächer zeigen <span class="dot r"></span> Rot = Original, <span class="dot y"></span> Gelb = Drift, <span class="dot g"></span> Grün = Step. Rot steht im ganzen Menü für die Original-Einstellung. LED 6 zeigt <span class="dot g"></span> Grün = Step-Sequencer, <span class="dot" style="background:#ff8c1a"></span> Orange = Turing Machine. Punkte mit mehr als drei Werten zeigen die Farben erst ruhig, dann blinkend und zuletzt schnell blinkend.</p>
+<p><b>Farbcode der Werte:</b> Bei allen Ein/Aus-Punkten gilt <span class="dot r"></span> <b>Rot = aus</b> (Verhalten der Original-Firmware) und <span class="dot g"></span> <b>Grün = an</b>. Die Abschwächer zeigen <span class="dot r"></span> Rot = Original, <span class="dot y"></span> Gelb = Drift, <span class="dot g"></span> Grün = Step. Rot steht im ganzen Menü für die Original-Einstellung. LED 6 zeigt <span class="dot g"></span> Grün = Step-Sequencer, <span class="dot y"></span> Gelb = Turing Machine. Punkte mit mehr als drei Werten zeigen die Farben erst ruhig, dann blinkend und zuletzt schnell blinkend.</p>
 
 <h3>Die Menüpunkte</h3>
 <table>
@@ -276,7 +276,7 @@
   <tr><td><b>3</b></td><td>MODEL-Eingang</td><td><span class="dot r"></span> Modellwahl (aus)<br><span class="dot g"></span> TWIST<br><span class="dot y"></span> Cutoff</td><td><b>Modellwahl:</b> wie im Original. Die CV wählt das Modell.<br><b>TWIST:</b> Die CV steuert den vierten Klangparameter des aktiven Modells (siehe Kapitel 7). Die Modellwahl per CV entfällt, die Taster wählen weiter normal.<br><b>Cutoff:</b> Die CV verschiebt den Cutoff des Filters (LED 7), mit dem LPG dessen Farbe. Modellwahl per CV und TWIST entfallen.</td></tr>
   <tr><td><b>4</b></td><td>LEVEL-Eingang</td><td><span class="dot r"></span> Pegel (aus)<br><span class="dot g"></span> LPG-Decay (an)</td><td><b>Pegel:</b> wie im Original (LPG-Öffnung bzw. Akzent). Mit Filter (LED 7) verschiebt LEVEL stattdessen den Cutoff.<br><b>LPG-Decay:</b> Die CV an LEVEL wird zur eingestellten Decay-Zeit addiert. So modulierst du die Ausklingzeit pro Note, zum Beispiel mit einer Zufallsspannung oder Velocity. Wirkt nur, wenn an TRIG ein Kabel steckt. LEVEL steuert dann nicht mehr die Lautstärke.</td></tr>
   <tr><td><b>5</b></td><td>Unbelegte Abschwächer<br><span class="small">(TIMBRE und MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift<br><span class="dot g"></span> Step</td><td>Gilt nur für die Abschwächer von TIMBRE und MORPH, und nur, solange im zugehörigen CV-Eingang <b>kein Kabel</b> steckt.<br><b>Original:</b> wie in Plaits 1.2. Ist TRIG gesteckt, bestimmt der Abschwächer, wie stark die interne Hüllkurve den Parameter moduliert.<br><b>Drift:</b> Der Parameter wandert langsam und ständig zufällig um die Reglerstellung.<br><b>Step:</b> Bei jedem Trigger an TRIG springt der Parameter auf einen neuen zufälligen Wert und hält ihn bis zum nächsten Trigger.<br>Der Abschwächer bestimmt dabei die Stärke: <b>Mitte = keine Bewegung</b>. Je weiter weg von der Mitte, desto größer der Bereich, bei Drift auch das Tempo. <b>Nach links</b> bleiben die Werte meist nah an der Reglerstellung, mit gelegentlichen Ausreißern. <b>Nach rechts</b> streuen sie über den ganzen Bereich.</td></tr>
-  <tr><td><b>6</b></td><td>Sequencer <span class="new">NEU</span></td><td><span class="dot g"></span> Step-Sequencer (Standard)<br><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>Welcher Sequencer mit <b>links 1 s halten</b> startet. Du kannst auch umschalten, während einer läuft: Der andere übernimmt sofort. Beide behalten ihre eigenen Einstellungen (Kapitel 8 und 9).</td></tr>
+  <tr><td><b>6</b></td><td>Sequencer <span class="new">NEU</span></td><td><span class="dot g"></span> Step-Sequencer (Standard)<br><span class="dot y"></span> Turing Machine</td><td>Welcher Sequencer mit <b>links 1 s halten</b> startet. Du kannst auch umschalten, während einer läuft: Der andere übernimmt sofort. Beide behalten ihre eigenen Einstellungen (Kapitel 8 und 9).</td></tr>
   <tr><td><b>7</b></td><td>Filter</td><td><span class="dot r"></span> LPG (Standard)<br><span class="dot g"></span> Ladder<br><span class="dot y"></span> 303<br><span class="dot r blink"></span> Hochpass<br><span class="dot g blink"></span> LP↔HP<br><span class="dot y blink"></span> Comb<br><span class="small">(gestreift = blinkend)</span></td><td>Was am Ausgang OUT statt des LPG arbeitet. Die Filter und ihre Bedienung beschreibt Kapitel 2 („Filter statt LPG“).</td></tr>
   <tr><td><b>8</b></td><td>Quantizer</td><td><span class="dot r"></span> aus<br><span class="dot g"></span> Phrygisch<br><span class="dot y"></span> Dorisch<br><span class="dot r blink"></span> Moll<br><span class="dot g blink"></span> Moll-Pentatonik<br><span class="dot y blink"></span> Harmonisch Moll<br><span class="dot r blink"></span> Moll-Septakkord <span class="small">(schnell)</span><br><span class="dot g blink"></span> Chromatisch <span class="small">(schnell)</span><br><span class="small">(gestreift = blinkend)</span></td><td>Rastet V/OCT auf die gewählte Skala und FREQUENCY auf Halbtöne ein. Beide Sequencer spielen in dieser Skala. Details im nächsten Abschnitt.</td></tr>
 </table>
@@ -440,12 +440,12 @@
 <!-- ============ 9 MODELLE ============ -->
 
 <h2 class="pb">9. Die Turing Machine</h2>
-<p>Die Turing Machine ist der zweite eingebaute Sequencer. Menü <b>LED 6</b> steht dafür auf <span class="dot" style="background:#ff8c1a"></span> Orange. Sie ist ein Zufalls-Sequencer. Sie erfindet laufend neue Töne, bis dir etwas gefällt. Dann frierst du die Tonfolge mit einem Regler als Loop ein, und sie wiederholt sich. Jeder Takt spielt einen Ton mit dem gewählten Modell.</p>
+<p>Die Turing Machine ist der zweite eingebaute Sequencer. Menü <b>LED 6</b> steht dafür auf <span class="dot y"></span> Gelb. Sie ist ein Zufalls-Sequencer. Sie erfindet laufend neue Töne, bis dir etwas gefällt. Dann frierst du die Tonfolge mit einem Regler als Loop ein, und sie wiederholt sich. Jeder Takt spielt einen Ton mit dem gewählten Modell.</p>
 
 <h3>9.1 In einer Minute zum Loop</h3>
 <ol>
-  <li>Im Menü (beide Taster) <b>LED 6</b> auf <span class="dot" style="background:#ff8c1a"></span> Orange stellen und unter <b>LED 8</b> eine Skala wählen, zum Beispiel <span class="dot g"></span> Phrygisch. Ohne Skala sind die Töne stufenlos. Beide Taster speichern.</li>
-  <li><b>Links 1 s halten.</b> Die Turing Machine läuft, die LEDs zeigen orange Bits.</li>
+  <li>Im Menü (beide Taster) <b>LED 6</b> auf <span class="dot y"></span> Gelb stellen und unter <b>LED 8</b> eine Skala wählen, zum Beispiel <span class="dot g"></span> Phrygisch. Ohne Skala sind die Töne stufenlos. Beide Taster speichern.</li>
+  <li><b>Links 1 s halten.</b> Die Turing Machine läuft, die LEDs zeigen gelbe Bits.</li>
   <li>Clock (zum Beispiel 16tel) an <b>TRIG</b>. Ohne Kabel läuft sie intern mit 16teln bei 120 BPM.</li>
   <li><b>FM-Abschwächer</b> in die Mitte: Jeder Durchlauf klingt anders.</li>
   <li>Gefällt dir eine Folge, den <b>FM-Abschwächer ganz nach rechts</b> drehen. Alle LEDs leuchten kurz grün: Der Loop ist eingefroren.</li>
@@ -458,8 +458,8 @@
   <tr><td>TIMBRE-Abschwächer</td><td><b>Länge</b> des Loops, 1–8 Schritte</td><td>grüner Balken, eine LED pro Schritt</td></tr>
   <tr><td>FM-Abschwächer</td><td><b>Lock:</b> rechts eingefroren, Mitte zufällig, links eingefroren mit doppelter Länge. Dazwischen ändert sich der Loop nach und nach.</td><td>rechts alle LEDs grün, links alle grün blinkend, dazwischen roter Balken ab der Mitte</td></tr>
   <tr><td>MORPH-Abschwächer</td><td><b>Tonumfang</b>, 0 bis 3 Oktaven über dem Grundton</td><td>roter Balken von oben</td></tr>
-  <tr><td>Rechts Klick</td><td>schreibt beim nächsten Schritt eine <b>1</b>, auch in einen eingefrorenen Loop</td><td>oranges Bit an LED 1</td></tr>
-  <tr><td>Rechts halten</td><td>schreibt bei jedem Schritt eine <b>0</b>, solange du hältst. Nach einem Durchlauf ist der Loop leer.</td><td>orange Bits verschwinden</td></tr>
+  <tr><td>Rechts Klick</td><td>schreibt beim nächsten Schritt eine <b>1</b>, auch in einen eingefrorenen Loop</td><td>gelbes Bit an LED 1</td></tr>
+  <tr><td>Rechts halten</td><td>schreibt bei jedem Schritt eine <b>0</b>, solange du hältst. Nach einem Durchlauf ist der Loop leer.</td><td>gelbe Bits verschwinden</td></tr>
   <tr><td>Rechts / links doppelt</td><td>nächstes Modell / nächste Bank, der Loop läuft weiter</td><td>–</td></tr>
   <tr><td>Links Klick</td><td>Ansicht verlassen, die Turing Machine <b>läuft weiter</b></td><td>wieder das Modell</td></tr>
   <tr><td>Links 1 s halten</td><td>Turing Machine <b>aus</b>. Außerhalb der Ansicht: zurück in die Ansicht.</td><td>–</td></tr>
@@ -1203,7 +1203,7 @@
 <ol>
   <li><b>Rot 1 Acid</b> wählen, Tonhöhe tief. Klick links, MORPH-Abschwächer: kurzes Decay. Ein Taster beendet die Einstellung.</li>
   <li>Skala <span class="dot g"></span> Phrygisch (Menü LED 8), 16tel-Clock an TRIG.</li>
-  <li>Menü LED 6 auf <span class="dot" style="background:#ff8c1a"></span> Orange. Links 1 s halten, Länge 8, Tonumfang etwa eine Oktave, Lock Mitte. Bei einer guten Folge ganz nach rechts.</li>
+  <li>Menü LED 6 auf <span class="dot y"></span> Gelb. Links 1 s halten, Länge 8, Tonumfang etwa eine Oktave, Lock Mitte. Bei einer guten Folge ganz nach rechts.</li>
   <li>Links klicken und am Filter schrauben: MORPH = Cutoff, HARMONICS = Resonanz.</li>
 </ol>
 <h3>11.15 Rollender Bass</h3>
@@ -1260,7 +1260,7 @@
   <tr><td>3</td><td>MODEL-CV</td><td><span class="dot r"></span> Modellwahl</td><td><span class="dot g"></span> TWIST</td><td><span class="dot y"></span> Cutoff</td></tr>
   <tr><td>4</td><td>LEVEL-CV</td><td><span class="dot r"></span> Pegel</td><td><span class="dot g"></span> LPG-Decay</td><td>–</td></tr>
   <tr><td>5</td><td>Abschwächer (ohne Kabel)</td><td><span class="dot r"></span> Original</td><td><span class="dot y"></span> Drift</td><td><span class="dot g"></span> Step</td></tr>
-  <tr><td>6</td><td>Sequencer</td><td><span class="dot g"></span> Step-Sequencer</td><td><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>–</td></tr>
+  <tr><td>6</td><td>Sequencer</td><td><span class="dot g"></span> Step-Sequencer</td><td><span class="dot y"></span> Turing Machine</td><td>–</td></tr>
   <tr><td>7</td><td>Filter</td><td><span class="dot r"></span> LPG<br><i>blinkend: Hochpass</i></td><td><span class="dot g"></span> Ladder<br><i>blinkend: LP↔HP</i></td><td><span class="dot y"></span> 303<br><i>blinkend: Comb</i></td></tr>
   <tr><td>8</td><td>Quantizer</td><td><span class="dot r"></span> aus<br><i>blinkend: Moll<br>schnell: Moll-Septakkord</i></td><td><span class="dot g"></span> Phrygisch<br><i>blinkend: Moll-Pentatonik<br>schnell: Chromatisch</i></td><td><span class="dot y"></span> Dorisch<br><i>blinkend: Harmonisch Moll</i></td></tr>
 </table>

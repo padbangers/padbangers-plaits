@@ -266,7 +266,7 @@
   <li><b>Change the value:</b> the right button steps the value of the selected item.</li>
   <li><b>Save and close:</b> press both buttons at the same time. The settings are kept after power-off.</li>
 </ol>
-<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> yellow = drift, <span class="dot g"></span> green = step. Throughout the menu, red stands for the original setting. LED 6 shows <span class="dot g"></span> green = step sequencer, <span class="dot" style="background:#ff8c1a"></span> orange = Turing Machine. Items with more than three values show the colours steady first, then blinking and finally blinking fast.</p>
+<p><b>Colour code of the values:</b> for all on/off items <span class="dot r"></span> <b>red = off</b> (behaviour of the original firmware) and <span class="dot g"></span> <b>green = on</b>. The attenuverters show <span class="dot r"></span> red = original, <span class="dot y"></span> yellow = drift, <span class="dot g"></span> green = step. Throughout the menu, red stands for the original setting. LED 6 shows <span class="dot g"></span> green = step sequencer, <span class="dot y"></span> yellow = Turing Machine. Items with more than three values show the colours steady first, then blinking and finally blinking fast.</p>
 
 <h3>The menu items</h3>
 <table>
@@ -276,7 +276,7 @@
   <tr><td><b>3</b></td><td>MODEL input</td><td><span class="dot r"></span> Model select (off)<br><span class="dot g"></span> TWIST<br><span class="dot y"></span> Cutoff</td><td><b>Model select:</b> as on the original. The CV selects the model.<br><b>TWIST:</b> the CV controls the fourth sound parameter of the active model (see chapter 7). Model selection by CV is off; the buttons still select as usual.<br><b>Cutoff:</b> the CV moves the cutoff of the filter (LED 7), or the colour of the LPG. Model selection by CV and TWIST are off.</td></tr>
   <tr><td><b>4</b></td><td>LEVEL input</td><td><span class="dot r"></span> Level (off)<br><span class="dot g"></span> LPG decay (on)</td><td><b>Level:</b> as on the original (LPG opening or accent). With a filter (LED 7), LEVEL moves the cutoff instead.<br><b>LPG decay:</b> the CV at LEVEL is added to the set decay time, so you can modulate the decay per note, for example with a random voltage or velocity. Only works with a cable in TRIG. LEVEL then no longer controls the volume.</td></tr>
   <tr><td><b>5</b></td><td>Unpatched attenuverters<br><span class="small">(TIMBRE and MORPH)</span></td><td><span class="dot r"></span> Original<br><span class="dot y"></span> Drift<br><span class="dot g"></span> Step</td><td>Applies only to the TIMBRE and MORPH attenuverters, and only while <b>nothing is patched</b> into the matching CV input.<br><b>Original:</b> as in Plaits 1.2. With TRIG patched, the attenuverter sets how much the internal envelope modulates the parameter.<br><b>Drift:</b> the parameter wanders slowly and constantly around the knob position.<br><b>Step:</b> on every trigger at TRIG the parameter jumps to a new random value and holds it until the next trigger.<br>The attenuverter sets the amount: <b>centre = no movement</b>. The further from the centre, the wider the range, and for Drift also the faster. <b>To the left</b> the values mostly stay close to the knob position with occasional outliers. <b>To the right</b> they spread over the whole range.</td></tr>
-  <tr><td><b>6</b></td><td>Sequencer <span class="new">NEW</span></td><td><span class="dot g"></span> Step sequencer (default)<br><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>Which sequencer starts when you <b>hold left for 1 s</b>. You can also switch while one is running: the other takes over at once. Both keep their own settings (chapters 8 and 9).</td></tr>
+  <tr><td><b>6</b></td><td>Sequencer <span class="new">NEW</span></td><td><span class="dot g"></span> Step sequencer (default)<br><span class="dot y"></span> Turing Machine</td><td>Which sequencer starts when you <b>hold left for 1 s</b>. You can also switch while one is running: the other takes over at once. Both keep their own settings (chapters 8 and 9).</td></tr>
   <tr><td><b>7</b></td><td>Filter</td><td><span class="dot r"></span> LPG (default)<br><span class="dot g"></span> Ladder<br><span class="dot y"></span> 303<br><span class="dot r blink"></span> High-pass<br><span class="dot g blink"></span> LP↔HP<br><span class="dot y blink"></span> Comb<br><span class="small">(striped = blinking)</span></td><td>What works on the OUT output instead of the LPG. Chapter 2 ("Filters instead of the LPG") describes the filters and how to use them.</td></tr>
   <tr><td><b>8</b></td><td>Quantizer</td><td><span class="dot r"></span> off<br><span class="dot g"></span> Phrygian<br><span class="dot y"></span> Dorian<br><span class="dot r blink"></span> Minor<br><span class="dot g blink"></span> Minor Pentatonic<br><span class="dot y blink"></span> Harmonic Minor<br><span class="dot r blink"></span> Minor seventh chord <span class="small">(fast)</span><br><span class="dot g blink"></span> Chromatic <span class="small">(fast)</span><br><span class="small">(striped = blinking)</span></td><td>Snaps V/OCT to the chosen scale and FREQUENCY to semitones. Both sequencers play in this scale. Details in the next section.</td></tr>
 </table>
@@ -437,12 +437,12 @@
 <!-- ============ 9 MODELS ============ -->
 
 <h2 class="pb">9. The Turing Machine</h2>
-<p>The Turing Machine is the second built-in sequencer. Menu <b>LED 6</b> is <span class="dot" style="background:#ff8c1a"></span> orange for it. It is a random sequencer. It keeps inventing new notes until you hear something you like. Then you freeze the notes into a loop with one knob, and it repeats. Every clock plays one note with the selected model.</p>
+<p>The Turing Machine is the second built-in sequencer. Menu <b>LED 6</b> is <span class="dot y"></span> yellow for it. It is a random sequencer. It keeps inventing new notes until you hear something you like. Then you freeze the notes into a loop with one knob, and it repeats. Every clock plays one note with the selected model.</p>
 
 <h3>9.1 A loop in one minute</h3>
 <ol>
-  <li>In the menu (both buttons) set <b>LED 6</b> to <span class="dot" style="background:#ff8c1a"></span> orange and pick a scale under <b>LED 8</b>, for example <span class="dot g"></span> Phrygian. Without a scale the notes are stepless. Both buttons save.</li>
-  <li><b>Hold left for 1 s.</b> The Turing Machine runs, and the LEDs show orange bits.</li>
+  <li>In the menu (both buttons) set <b>LED 6</b> to <span class="dot y"></span> yellow and pick a scale under <b>LED 8</b>, for example <span class="dot g"></span> Phrygian. Without a scale the notes are stepless. Both buttons save.</li>
+  <li><b>Hold left for 1 s.</b> The Turing Machine runs, and the LEDs show yellow bits.</li>
   <li>Patch a clock (for example 16ths) into <b>TRIG</b>. Without a cable it plays 16ths at 120 BPM.</li>
   <li><b>FM attenuverter</b> to the centre: every pass sounds different.</li>
   <li>When you like what you hear, turn the <b>FM attenuverter fully right</b>. All LEDs light green for a moment: the loop is frozen.</li>
@@ -455,8 +455,8 @@
   <tr><td>TIMBRE attenuverter</td><td><b>Length</b> of the loop, 1–8 steps</td><td>green bar, one LED per step</td></tr>
   <tr><td>FM attenuverter</td><td><b>Lock:</b> frozen to the right, random in the centre, frozen at double length to the left. In between, the loop changes little by little.</td><td>right: all LEDs green, left: all blinking green, in between: red bar from the middle</td></tr>
   <tr><td>MORPH attenuverter</td><td><b>Range</b>, 0 to 3 octaves above the root</td><td>red bar from the top</td></tr>
-  <tr><td>Right click</td><td>writes a <b>1</b> on the next step, into a frozen loop too</td><td>orange bit on LED 1</td></tr>
-  <tr><td>Hold right</td><td>writes a <b>0</b> on every step while you hold. After one pass the loop is empty.</td><td>orange bits disappear</td></tr>
+  <tr><td>Right click</td><td>writes a <b>1</b> on the next step, into a frozen loop too</td><td>yellow bit on LED 1</td></tr>
+  <tr><td>Hold right</td><td>writes a <b>0</b> on every step while you hold. After one pass the loop is empty.</td><td>yellow bits disappear</td></tr>
   <tr><td>Right / left double-click</td><td>next model / next bank, the loop keeps running</td><td>–</td></tr>
   <tr><td>Left click</td><td>leave the view, the Turing Machine <b>keeps running</b></td><td>the model again</td></tr>
   <tr><td>Hold left 1 s</td><td>Turing Machine <b>off</b>. Outside the view: back into the view.</td><td>–</td></tr>
@@ -1200,7 +1200,7 @@
 <ol>
   <li>Select <b>red 1 Acid</b> with a low pitch. Click left, MORPH attenuverter: short decay. Either button ends the edit.</li>
   <li>Scale <span class="dot g"></span> Phrygian (menu LED 8), 16th clock into TRIG.</li>
-  <li>Menu LED 6 on <span class="dot" style="background:#ff8c1a"></span> orange. Hold left for 1 s, length 8, range about one octave, lock in the centre. When the notes are good, turn it fully right.</li>
+  <li>Menu LED 6 on <span class="dot y"></span> yellow. Hold left for 1 s, length 8, range about one octave, lock in the centre. When the notes are good, turn it fully right.</li>
   <li>Click left and play the filter: MORPH = cutoff, HARMONICS = resonance.</li>
 </ol>
 <h3>11.15 Rolling bass</h3>
@@ -1257,7 +1257,7 @@
   <tr><td>3</td><td>MODEL CV</td><td><span class="dot r"></span> Model select</td><td><span class="dot g"></span> TWIST</td><td><span class="dot y"></span> Cutoff</td></tr>
   <tr><td>4</td><td>LEVEL CV</td><td><span class="dot r"></span> Level</td><td><span class="dot g"></span> LPG decay</td><td>–</td></tr>
   <tr><td>5</td><td>Attenuverters (unpatched)</td><td><span class="dot r"></span> Original</td><td><span class="dot y"></span> Drift</td><td><span class="dot g"></span> Step</td></tr>
-  <tr><td>6</td><td>Sequencer</td><td><span class="dot g"></span> Step sequencer</td><td><span class="dot" style="background:#ff8c1a"></span> Turing Machine</td><td>–</td></tr>
+  <tr><td>6</td><td>Sequencer</td><td><span class="dot g"></span> Step sequencer</td><td><span class="dot y"></span> Turing Machine</td><td>–</td></tr>
   <tr><td>7</td><td>Filter</td><td><span class="dot r"></span> LPG<br><i>blinking: high-pass</i></td><td><span class="dot g"></span> Ladder<br><i>blinking: LP↔HP</i></td><td><span class="dot y"></span> 303<br><i>blinking: comb</i></td></tr>
   <tr><td>8</td><td>Quantizer</td><td><span class="dot r"></span> off<br><i>blinking: Minor<br>fast: minor seventh chord</i></td><td><span class="dot g"></span> Phrygian<br><i>blinking: Minor Pentatonic<br>fast: Chromatic</i></td><td><span class="dot y"></span> Dorian<br><i>blinking: Harmonic Minor</i></td></tr>
 </table>

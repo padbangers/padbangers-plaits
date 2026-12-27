@@ -48,7 +48,7 @@ and share one manual. Only the models differ.
 
 - **One firmware, three sound sets.** Original, Alt Sounds and Techno now have the same functions. Techno replaces the
   Techno Edition.
-- **Step sequencer and Turing Machine in every set**, chosen on options menu LED 6 (green / orange). Each keeps its own
+- **Step sequencer and Turing Machine in every set**, chosen on options menu LED 6 (green / yellow). Each keeps its own
   settings.
 - **FREQUENCY picks the root** in semitones while the quantizer is on. Fine tuning is stored separately and applies to
   every root.

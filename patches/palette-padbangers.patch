@@ -1154,7 +1154,7 @@ index 0000000..2ebba2b
 +
 +#endif  // PLAITS_TURING_MACHINE_H_
 diff --git a/plaits/ui.cc b/plaits/ui.cc
-index 00a1f76..ae9fa18 100644
+index 00a1f76..8ca8161 100644
 --- a/plaits/ui.cc
 +++ b/plaits/ui.cc
 @@ -35,6 +35,7 @@
@@ -1645,7 +1645,7 @@ index 00a1f76..ae9fa18 100644
 +          };
 +          color = kAttenuverterColors[option_value % 3];
 +        } else if (i == OPTION_LIGHT_SEQUENCER) {
-+          color = seq_type_ == SEQUENCER_STEP ? LED_COLOR_GREEN : OrangeColor();
++          color = seq_type_ == SEQUENCER_STEP ? LED_COLOR_GREEN : LED_COLOR_YELLOW;
 +        } else if (i == OPTION_LIGHT_AUX_OUTPUT && patch_->aux_is_subosc()) {
 +          static const LedColor kOctaveColors[3] = {
 +            LED_COLOR_GREEN, LED_COLOR_GREEN, LED_COLOR_YELLOW
@@ -1687,7 +1687,7 @@ index 00a1f76..ae9fa18 100644
 +// steps. Values: density as a green bar and length as a yellow one (two steps
 +// per light), speed as a red one (one light per speed, blinking for triplets).
 +//
-+// Turing Machine: the eight newest bits of the register in orange, moving down
++// Turing Machine: the eight newest bits of the register in yellow, moving down
 +// one light per step. Values: length as a green bar (one light per step); lock
 +// as a red bar from the middle towards the bottom (right) or the top (left),
 +// all green once locked, all green blinking once locked at double length;
@@ -1704,7 +1704,7 @@ index 00a1f76..ae9fa18 100644
 +    if (seq_show_ <= 0) {
 +      if (turing) {
 +        on = (turing_.contents() >> i) & 1;
-+        color = OrangeColor();
++        color = LED_COLOR_YELLOW;
 +      } else {
 +        on = sequencer_.step() >= 0 && (sequencer_.step() & 7) == i;
 +      }
@@ -2314,7 +2314,7 @@ index 00a1f76..ae9fa18 100644
    cv_adc_.CopyAudioRateFm(destination, size);
    const ChannelCalibrationData& calibration =
 diff --git a/plaits/ui.h b/plaits/ui.h
-index 382d80e..d32c249 100644
+index 382d80e..6440855 100644
 --- a/plaits/ui.h
 +++ b/plaits/ui.h
 @@ -44,6 +44,9 @@
@@ -2345,7 +2345,7 @@ index 382d80e..d32c249 100644
    stmlib::HysteresisQuantizer2 chord_table_quantizer_;
  
 +  // Menu light 6 picks which of the two sequencers LEFT held switches on: the
-+  // step sequencer (green) or the Turing Machine (orange).
++  // step sequencer (green) or the Turing Machine (yellow).
 +  //
 +  // Step sequencer: TRIG is its clock, V/OCT transposes it. In its view the
 +  // TIMBRE / FM / MORPH attenuverters set density, length and speed and a

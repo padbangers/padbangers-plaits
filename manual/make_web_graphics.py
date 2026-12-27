@@ -162,7 +162,7 @@ def main(folder):
     s.line([(140, 210), (140, 196), (1060, 196), (1060, 210)], DIM, 2)
     for i, b in enumerate(bits):
         x = 140 + i * 118
-        s.rect(x, 224, 94, 94, '#3d2208' if b else CELL, 12, 'stroke="%s" stroke-width="3"' % (ORANGE if b else '#4a4a47'))
+        s.rect(x, 224, 94, 94, '#3a3000' if b else CELL, 12, 'stroke="%s" stroke-width="3"' % (YELLOW if b else '#4a4a47'))
         s.text(x + 47, 288, b, 46, WHITE if b else '#8a8a86', 'middle', 700)
         s.text(x + 47, 350, 'LED %d' % (i + 1), 19, DIM, 'middle')
         if i < 7:
@@ -239,7 +239,7 @@ def main(folder):
                 s.line([(cx, 98), (cx, 120)], color, 4, True)
             for i in range(8):
                 on = (t.reg >> i) & 1
-                s.led(cx, 152 + i * 36, ORANGE if on else None, 9)
+                s.led(cx, 152 + i * 36, YELLOW if on else None, 9)
         s.text(x0 + 175, 454, 'time →', 20, DIM, 'middle')
     bitgrid(24, 'Click: write a 1', 'it moves down and comes back', 0, {0: 1, 3: 1}, {0, 3}, CYAN)
     bitgrid(426, 'Hold: write 0s', 'after one pass the loop is empty', 0xb5b5, {c: 0 for c in range(1, 10)}, set(range(1, 10)), CYAN)
