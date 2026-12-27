@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Padbangers Plaits 1.4 – Manual</title>
+<title>Padbangers Plaits 1.5 – Manual</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 18mm 15mm; background: #ecebe6; }
   :root { --bg:#ecebe6; --bg-2:#e3e1da; --panel:#f4f3ef; --edge:#c4c2ba; --edge-dark:#a6a49c; --display:#161616; --display-2:#232323; --text:#2a2a28; --text-dim:#5f6061; --cyan:#1ec8e6; --cyan-dim:#15a6c0; --orange:#ff7a00; --red:#e30613; }
@@ -44,6 +44,7 @@
   .model td:first-child { width: 22%; font-weight: 600; background: var(--bg-2); }
   .bank { display: inline-block; padding: 1pt 6pt; border-radius: 3pt; font-weight: 600; font-size: 9pt; }
   .bank.y { background: #ffcc00; } .bank.g { background: #34c759; color: #fff; } .bank.r { background: #ff3b30; color: #fff; } .bank.or { background: #ff8c1a; color: #fff; }
+  .toc { columns: 2; }
   .toc li { margin-bottom: 1pt; }
   code, .k { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--bg-2); padding: 0 2pt; border-radius: 2pt; }
   .small { font-size: 8.5pt; color: var(--text-dim); }
@@ -61,7 +62,7 @@
 <!-- ============ COVER ============ -->
 <section class="cover">
   <div class="brandband"><img src="padbangers-logo.png" alt="Padbangers"></div>
-  <h1>Padbangers Plaits <span class="ver">1.4</span></h1>
+  <h1>Padbangers Plaits <span class="ver">1.5</span></h1>
   <div class="sub">Manual for the Padbangers firmware for Mutable Instruments Plaits</div>
   <p>This firmware is based on <b>Plaits Palette</b> by Rubato Audio, which in turn builds on the original firmware 1.2 by Émilie Gillet (Mutable Instruments). It contains 23 of the <b>24 original models</b> of Plaits 1.2 (all but Speech) plus nine more models from the Palette collection, and adds:</p>
   <ul>
@@ -74,11 +75,12 @@
     <li><b>Fourth bank (orange)</b> (since 1.2): four basic-waveform oscillators and four wavetable models. <b>Toy</b> replaces the Speech model (green 8).</li>
     <li><b>LPG and pitch range on the attenuverters</b> (since 1.2): the four big knobs stay playable meanwhile.</li>
     <li><b>Filters instead of the LPG</b> (since 1.3): ladder, 303, high-pass, LP↔HP and comb, each with resonance. The cutoff can also be controlled by CV through LEVEL or MODEL.</li>
-    <li><span class="new">NEW in 1.4</span> <b>Quantizer with scale choice:</b> V/OCT snaps to minor, Hungarian minor, minor pentatonic, Lydian or Phrygian. The sequencer plays in the same scale.</li>
+    <li><b>Quantizer with scale choice</b> (since 1.4): V/OCT snaps to minor, Hungarian minor, minor pentatonic, Lydian or Phrygian. The sequencer plays in the same scale.</li>
+    <li><span class="new">NEW in 1.5</span> <b>Matched levels:</b> the volume jumps less when you change models. Quiet models such as String Machine and Inharmonic String are louder, Chiptune is quieter. Sound and controls are the same as in 1.4.</li>
   </ul>
   <div class="meta">
-    Firmware file: <span class="k">padbangers-plaits-1.4.wav</span><br>
-    Version: 1.4 · 14 December 2026 · padbangers.com<br>
+    Firmware file: <span class="k">padbangers-plaits-1.5.wav</span><br>
+    Version: 1.5 · 27 December 2026 · padbangers.com<br>
     Based on: Plaits Palette (github.com/lylepmills/eurorack, commit 83f86ae), MIT license<br>
     Sequencer logic after DUB STAB PLAITS by Narti Live (github.com/Narti-Live/dub-base-Plaits), MIT license
   </div>
@@ -106,7 +108,7 @@
   <li>Connect the audio output of your computer or audio interface to the <b>MODEL</b> CV input of Plaits.</li>
   <li>Set the <b>FREQUENCY</b> knob to 12 o'clock. During the update it acts as the input gain.</li>
   <li>Power up the rack while holding the <b>left</b> button. Plaits starts in update mode.</li>
-  <li>Play <span class="k">padbangers-plaits-1.4.wav</span>: no effects, no equalizer, system sounds off.</li>
+  <li>Play <span class="k">padbangers-plaits-1.5.wav</span>: no effects, no equalizer, system sounds off.</li>
   <li><b>Set the level:</b> the upper 4 LEDs are the level meter (bottom to top: green, green, orange, red), the lower 4 LEDs show the progress. Set the volume so that <b>all green LEDs stay lit and the first orange LED flickers</b>. The red LED should stay off or light only rarely. If the signal is too quiet, turn up the volume on the computer or the FREQUENCY knob.
     <div class="box" style="margin-top:4pt"><span class="vu"><span style="background:#ff3b30;opacity:.25"></span><span style="background:#ff9500"></span><span class="g" style="background:#34c759"></span><span style="background:#34c759"></span></span> <b>Correct:</b> both greens lit, orange flickers, red stays off.</div></li>
   <li>When the file ends, Plaits restarts by itself.</li>
@@ -117,7 +119,7 @@
   <ul>
     <li><b>The calibration is kept.</b> The V/OCT calibration lives in its own memory area that the update does not touch.</li>
     <li><b>Coming from the original firmware</b>, all settings are reset once. The start model is Virtual Analog (green bank, LED 1).</li>
-    <li><b>Coming from Padbangers Plaits 1.0 to 1.2</b>, model, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards and the LPG is selected as the filter.</li>
+    <li><b>Coming from an older version of Padbangers Plaits</b>, model, LPG settings and tuning are kept. The <b>menu options</b> start from their default values after every update, so the sequencer is off afterwards and the LPG is selected as the filter.</li>
     <li><b>Coming from 1.0 or 1.1:</b> since 1.2 the models are numbered differently inside. If you were in the yellow bank before the update, Plaits therefore starts on the same LED of the <b>orange</b> bank. A left double-click moves on. If Speech (green 8) was selected, Toy plays there now.</li>
     <li>The firmware contains <b>no calibration procedure</b>. To recalibrate, install the original firmware 1.2 temporarily, calibrate there and switch back.</li>
     <li><b>Back to the original:</b> install <span class="k">plaits_1.2.wav</span> from the Mutable Instruments website in the same way.</li>

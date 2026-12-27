@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Padbangers Plaits 1.4 – Handbuch</title>
+<title>Padbangers Plaits 1.5 – Handbuch</title>
 <style>
   @page { size: A4; margin: 16mm 15mm 18mm 15mm; background: #ecebe6; }
   :root { --bg:#ecebe6; --bg-2:#e3e1da; --panel:#f4f3ef; --edge:#c4c2ba; --edge-dark:#a6a49c; --display:#161616; --display-2:#232323; --text:#2a2a28; --text-dim:#5f6061; --cyan:#1ec8e6; --cyan-dim:#15a6c0; --orange:#ff7a00; --red:#e30613; }
@@ -44,6 +44,7 @@
   .model td:first-child { width: 22%; font-weight: 600; background: var(--bg-2); }
   .bank { display: inline-block; padding: 1pt 6pt; border-radius: 3pt; font-weight: 600; font-size: 9pt; }
   .bank.y { background: #ffcc00; } .bank.g { background: #34c759; color: #fff; } .bank.r { background: #ff3b30; color: #fff; } .bank.or { background: #ff8c1a; color: #fff; }
+  .toc { columns: 2; }
   .toc li { margin-bottom: 1pt; }
   code, .k { font-family: "SF Mono", Menlo, monospace; font-size: 8.8pt; background: var(--bg-2); padding: 0 2pt; border-radius: 2pt; }
   .small { font-size: 8.5pt; color: var(--text-dim); }
@@ -61,7 +62,7 @@
 <!-- ============ DECKBLATT ============ -->
 <section class="cover">
   <div class="brandband"><img src="padbangers-logo.png" alt="Padbangers"></div>
-  <h1>Padbangers Plaits <span class="ver">1.4</span></h1>
+  <h1>Padbangers Plaits <span class="ver">1.5</span></h1>
   <div class="sub">Handbuch zur Padbangers-Firmware für Mutable Instruments Plaits</div>
   <p>Diese Firmware basiert auf <b>Plaits Palette</b> von Rubato Audio, das wiederum auf der Original-Firmware 1.2 von Émilie Gillet (Mutable Instruments) aufbaut. Sie enthält 23 der <b>24 Original-Modelle</b> von Plaits 1.2 (alle außer Speech) und neun weitere Modelle aus der Palette-Sammlung. Dazu kommen:</p>
   <ul>
@@ -74,11 +75,12 @@
     <li><b>Vierte Bank (Orange)</b> (seit 1.2): vier Grundform-Oszillatoren und vier Wavetable-Modelle. <b>Toy</b> ersetzt das Modell Speech (Grün 8).</li>
     <li><b>LPG und Tonhöhenbereich über die Abschwächer</b> (seit 1.2): Die vier großen Regler bleiben dabei spielbar.</li>
     <li><b>Filter statt LPG</b> (seit 1.3): Ladder, 303, Hochpass, LP↔HP und Comb, jeweils mit Resonanz. Den Cutoff steuerst du auch per CV über LEVEL oder MODEL.</li>
-    <li><span class="new">NEU in 1.4</span> <b>Quantizer mit Skalenwahl:</b> V/OCT rastet auf Moll, Ungarisch Moll, Moll-Pentatonik, Lydisch oder Phrygisch ein. Der Sequencer spielt in derselben Skala.</li>
+    <li><b>Quantizer mit Skalenwahl</b> (seit 1.4): V/OCT rastet auf Moll, Ungarisch Moll, Moll-Pentatonik, Lydisch oder Phrygisch ein. Der Sequencer spielt in derselben Skala.</li>
+    <li><span class="new">NEU in 1.5</span> <b>Angeglichene Lautstärken:</b> Beim Modellwechsel springt der Pegel weniger. Leise Modelle wie String Machine und Inharmonic String sind lauter, Chiptune ist leiser. Klang und Bedienung sind wie in 1.4.</li>
   </ul>
   <div class="meta">
-    Firmware-Datei: <span class="k">padbangers-plaits-1.4.wav</span><br>
-    Version: 1.4 · Stand: 14. Dezember 2026 · padbangers.com<br>
+    Firmware-Datei: <span class="k">padbangers-plaits-1.5.wav</span><br>
+    Version: 1.5 · Stand: 27. Dezember 2026 · padbangers.com<br>
     Grundlage: Plaits Palette (github.com/lylepmills/eurorack, Commit 83f86ae), MIT-Lizenz<br>
     Sequencer-Logik nach DUB STAB PLAITS von Narti Live (github.com/Narti-Live/dub-base-Plaits), MIT-Lizenz
   </div>
@@ -106,7 +108,7 @@
   <li>Verbinde den Audio-Ausgang deines Computers bzw. Audio-Interfaces mit dem <b>MODEL</b>-CV-Eingang von Plaits.</li>
   <li>Stelle den <b>FREQUENCY</b>-Regler auf 12 Uhr. Während des Updates dient er als Eingangsverstärkung.</li>
   <li>Schalte das Rack ein und halte dabei den <b>linken</b> Taster gedrückt. Plaits startet im Update-Modus.</li>
-  <li>Spiele <span class="k">padbangers-plaits-1.4.wav</span> ab: ohne Effekte, ohne Equalizer, mit Systemtönen aus.</li>
+  <li>Spiele <span class="k">padbangers-plaits-1.5.wav</span> ab: ohne Effekte, ohne Equalizer, mit Systemtönen aus.</li>
   <li><b>Pegel einstellen:</b> Die oberen 4 LEDs sind die Pegelanzeige (von unten nach oben: grün, grün, orange, rot), die unteren 4 LEDs zeigen den Fortschritt. Stelle die Lautstärke so ein, dass <b>alle grünen LEDs dauerhaft leuchten und die erste orange LED flackert</b>. Die rote LED sollte nicht oder nur selten aufleuchten. Ist das Signal zu leise, drehe die Lautstärke am Computer höher oder den FREQUENCY-Regler weiter auf.
     <div class="box" style="margin-top:4pt"><span class="vu"><span style="background:#ff3b30;opacity:.25"></span><span style="background:#ff9500"></span><span class="g" style="background:#34c759"></span><span style="background:#34c759"></span></span> <b>Richtig:</b> Grün und Grün leuchten, Orange flackert, Rot bleibt aus.</div></li>
   <li>Am Ende der Datei startet Plaits automatisch neu.</li>
@@ -117,7 +119,7 @@
   <ul>
     <li><b>Kalibrierung bleibt erhalten.</b> Die V/OCT-Kalibrierung liegt in einem eigenen Speicherbereich, den das Update nicht berührt.</li>
     <li><b>Kommst du von der Original-Firmware</b>, werden alle Einstellungen einmalig zurückgesetzt. Das Start-Modell ist Virtual Analog (grüne Bank, LED 1).</li>
-    <li><b>Kommst du von Padbangers Plaits 1.0 bis 1.2</b>, bleiben Modell, LPG-Einstellungen und Stimmung erhalten. Die <b>Menü-Optionen</b> beginnen nach jedem Update bei ihren Startwerten. Der Sequencer ist danach also aus, und als Filter ist der LPG gewählt.</li>
+    <li><b>Kommst du von einer älteren Version von Padbangers Plaits</b>, bleiben Modell, LPG-Einstellungen und Stimmung erhalten. Die <b>Menü-Optionen</b> beginnen nach jedem Update bei ihren Startwerten. Der Sequencer ist danach also aus, und als Filter ist der LPG gewählt.</li>
     <li><b>Kommst du von 1.0 oder 1.1:</b> Seit 1.2 sind die Modelle intern neu nummeriert. Warst du vor dem Update in der gelben Bank, startet Plaits deshalb auf derselben LED der <b>orangen</b> Bank. Mit einem Doppelklick links wechselst du weiter. War Speech (Grün 8) gewählt, klingt dort jetzt Toy.</li>
     <li>Die Firmware enthält <b>keine Kalibrier-Prozedur</b>. Wer neu kalibrieren muss, spielt vorübergehend die Original-Firmware 1.2 ein, kalibriert dort und wechselt danach zurück.</li>
     <li><b>Zurück zum Original:</b> <span class="k">plaits_1.2.wav</span> von der Mutable-Instruments-Website auf dieselbe Weise einspielen.</li>
